@@ -212,6 +212,39 @@
     #hal-dash .box .bulatan{width:40px;height:40px}
     #hal-dash .box .bulatan svg{width:20px;height:20px}
   }
+  /* ===== Format dashboard serbaguna ===== */
+  #hal-dash .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px 10px;align-items:center;background:#fff;border:1px solid #dfe5f0;border-top:4px solid #c00000;border-radius:10px;padding:10px 16px;margin-bottom:10px}
+  #hal-dash .butir{display:flex;align-items:center;gap:9px}
+  #hal-dash .butir svg{width:26px;height:26px;flex:none}
+  #hal-dash .butir b{display:block;font-size:18px;font-weight:800;line-height:1.1;color:#0f172a}
+  #hal-dash .butir span{display:block;font-size:11px;color:#64748b;font-weight:600}
+  #hal-dash .petak{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+  #hal-dash .pn{background:#fff;border:1px solid #dfe5f0;border-radius:8px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+  #hal-dash .pn h3{margin:0;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#fff;background:#1f3864;text-align:center}
+  #hal-dash .pn.merah h3{background:#c00000}
+  #hal-dash .pn>div{padding:8px 10px}
+  #hal-dash .pn .ch{position:relative;height:230px;min-height:230px;flex:1 1 auto}
+  #hal-dash .pn .ch.pendek{height:150px;min-height:150px}
+  #hal-dash .pn .ch.tinggi{height:270px;min-height:270px}
+  #hal-dash .k2{grid-column:span 2}#hal-dash .k3{grid-column:span 3}#hal-dash .k4{grid-column:span 4}#hal-dash .k6{grid-column:span 6}
+  #hal-dash .tiga{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 6px;flex:1;align-content:center}
+  #hal-dash .tiga>div{text-align:center;min-width:0}
+  #hal-dash .tiga .ch{padding:0}
+  #hal-dash .tiga span{display:block;font-size:11.5px;font-weight:700;color:#334155;margin-top:2px}
+  #hal-dash .kakiP{font-size:11.5px;color:#475569;font-weight:600;text-align:center;padding-top:0!important}
+  #hal-dash .kakiP i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 6px}
+  #hal-dash table.mini{font-size:12.5px;width:100%}
+  #hal-dash table.mini th{background:none;color:#64748b;font-size:10.5px;padding:3px 6px;border-bottom:1px solid #e2e8f0;text-align:right}
+  #hal-dash table.mini td{padding:5px 6px;border-bottom:1px solid #f1f5f9;text-align:right;white-space:nowrap}
+  #hal-dash table.mini th:first-child,#hal-dash table.mini td:first-child{text-align:left}
+  #hal-dash table.mini th:nth-child(2),#hal-dash table.mini td:nth-child(2){text-align:right}
+  #hal-dash table.mini td.bt{width:38%;padding-left:10px}
+  #hal-dash table.mini td.bt i{display:block;height:9px;border-radius:2px}
+  #hal-dash table.mini tr.total td{font-weight:800;border-bottom:none}
+  #hal-dash table.mini small{color:#64748b;font-weight:500}
+  #hal-dash .atas{border-radius:10px;margin-bottom:10px;padding:10px 16px}
+  @media (max-width:1250px){#hal-dash .k2,#hal-dash .k3{grid-column:span 6}#hal-dash .k4,#hal-dash .k6{grid-column:span 12}}
+  @media (max-width:640px){#hal-dash .k2,#hal-dash .k3{grid-column:span 12}#hal-dash .strip{gap:10px 16px}#hal-dash .strip{grid-template-columns:1fr 1fr}#pengguna{display:none}header .kanan{gap:6px}header a{padding:7px 9px}}
 </style>
 </head>
 <body>
@@ -267,44 +300,28 @@
     <div id="dMuat">Memuat data…</div>
     <div id="dGalat"></div>
     <div id="dIsi" style="display:none">
-  <div class="grid4" id="kpi1"></div>
-  <div class="grid4" id="kpi2"></div>
+    <div class="strip" id="strip"></div>
+    <div class="petak">
+      <div class="pn k4"><h3>Peserta per segmen</h3><div id="tSegmen"></div></div>
+      <div class="pn k2"><h3>Porsi program</h3><div class="ch pendek"><canvas id="cPorsi"></canvas></div><div class="kakiP" id="kPorsi"></div></div>
+      <div class="pn k4 merah"><h3>Indikator utama</h3><div class="tiga"><div><div class="ch pendek"><canvas id="cI1"></canvas></div><span>Alumni PVN terserap</span></div><div><div class="ch pendek"><canvas id="cI2"></canvas></div><span>Peserta perempuan</span></div><div><div class="ch pendek"><canvas id="cI3"></canvas></div><span>Usia di bawah 30</span></div></div></div>
+      <div class="pn k2"><h3>Asal Mamuju</h3><div class="ch pendek"><canvas id="cGauge"></canvas></div><div class="kakiP" id="kGauge"></div></div>
 
-  <h2 id="j1"></h2>
-  <div class="grid2">
-    <div class="card"><h3>Peserta per segmen</h3><div class="ch"><canvas id="cSegmen"></canvas></div></div>
-    <div class="card"><h3>Asal kabupaten (data per peserta)</h3><div class="ch"><canvas id="cKab"></canvas></div></div>
-  </div>
+      <div class="pn k3 merah"><h3>Asal kabupaten</h3><div class="ch"><canvas id="cKab"></canvas></div></div>
+      <div class="pn k3"><h3>Kelompok usia</h3><div class="ch"><canvas id="cUsia"></canvas></div></div>
+      <div class="pn k3 merah"><h3>Pendidikan terakhir</h3><div class="ch"><canvas id="cPend"></canvas></div></div>
+      <div class="pn k3"><h3>Jenis kelamin</h3><div class="ch"><canvas id="cJk"></canvas></div><div class="kakiP" id="kJk"></div></div>
 
-  <h2 id="j2"></h2>
-  <div class="grid2">
-    <div class="card"><h3>Jenis kelamin (data per peserta)</h3><div class="ch"><canvas id="cJk"></canvas></div></div>
-    <div class="card"><h3>Kelompok usia (data per peserta)</h3><div class="ch"><canvas id="cUsia"></canvas></div></div>
-  </div>
+      <div class="pn k6"><h3>10 program dengan peserta terbanyak</h3><div class="ch tinggi"><canvas id="cProg"></canvas></div></div>
+      <div class="pn k6 merah"><h3>10 kejuruan terbanyak</h3><div class="ch tinggi"><canvas id="cKej"></canvas></div></div>
 
-  <h2 id="j3"></h2>
-  <div class="grid2">
-    <div class="card"><h3>Pendidikan terakhir, urut jenjang</h3><div class="ch"><canvas id="cPend"></canvas></div></div>
-    <div class="card"><h3>10 kejuruan terbanyak (seluruh paket)</h3><div class="ch"><canvas id="cKej"></canvas></div></div>
-  </div>
-
-  <h2 id="j4"></h2>
-  <div class="card lebar"><h3>10 program dengan peserta terbanyak</h3><div class="ch"><canvas id="cProg"></canvas></div></div>
-
-  <h2 id="j5"></h2>
-  <div class="grid2">
-    <div class="card"><h3>Kebekerjaan alumni PVN 2026 per batch</h3><div class="ch"><canvas id="cKerja"></canvas></div></div>
-    <div class="card"><h3>Kebekerjaan alumni per tahun</h3><div id="dKerja"></div>
-      <div class="catatan">Terserap = bekerja + wirausaha, dihitung dari alumni yang sudah terdata.</div></div>
-  </div>
-
-  <h2 id="j6"></h2>
-  <div class="grid2">
-    <div class="card"><h3>Sertifikat BNSP per skema</h3><div class="ch"><canvas id="cBnsp"></canvas></div></div>
-    <div class="card"><h3>Jumlah peserta per tahun</h3><div class="ch"><canvas id="cTahun"></canvas></div></div>
-  </div>
-  <p class="catatan" id="sumber">Hanya angka agregat. Tidak memuat nama, NIK, nomor HP, email, atau alamat peserta.</p>
-</div>
+      <div class="pn k3 merah"><h3>Kebekerjaan PVN 2026 per batch</h3><div class="ch"><canvas id="cKerja"></canvas></div></div>
+      <div class="pn k3"><h3>Kebekerjaan per tahun</h3><div id="dKerja"></div></div>
+      <div class="pn k3 merah"><h3>Sertifikat BNSP per skema</h3><div class="ch"><canvas id="cBnsp"></canvas></div></div>
+      <div class="pn k3"><h3>Peserta per tahun</h3><div class="ch"><canvas id="cTahun"></canvas></div></div>
+    </div>
+    <p class="catatan" id="sumber">Hanya angka agregat. Tidak memuat nama, NIK, nomor HP, email, atau alamat peserta. Terserap = bekerja + wirausaha dari alumni yang sudah terdata.</p>
+    </div>
   </section>
 
   <section id="hal-paket" class="hal card">
@@ -1043,73 +1060,87 @@ function batang(id, label, nilai, opsi) {
   const horizontal = opsi.horizontal !== false;
   grafik[id] = new Chart(document.getElementById(id), {
     type: 'bar',
-    data: { labels: label, datasets: [{ data: nilai, backgroundColor: opsi.warna || '#2e7cf6', borderRadius: 4, maxBarThickness: 38 }] },
+    data: { labels: label, datasets: [{ data: nilai, backgroundColor: opsi.warna || '#2e7cf6', borderRadius: 2, maxBarThickness: 30 }] },
     options: {
       indexAxis: horizontal ? 'y' : 'x', maintainAspectRatio: false,
-      layout: { padding: { right: horizontal ? 40 : 0, top: horizontal ? 0 : 22 } },
+      layout: { padding: { right: horizontal ? 44 : 0, top: horizontal ? 0 : 22 } },
       plugins: { legend: { display: false },
-        datalabels: { anchor: 'end', align: 'end', font: { weight: 'bold', size: 13 }, formatter: v => fmtD(v) } },
-      scales: { x: { grid: { display: !horizontal }, ticks: { autoSkip: false } }, y: { grid: { display: horizontal ? false : true }, ticks: { autoSkip: false } } }
+        datalabels: { anchor: 'end', align: 'end', font: { weight: 'bold', size: 12 }, formatter: v => fmtD(v) } },
+      scales: { x: { grid: { display: !horizontal, color: '#eef1f6' }, ticks: { autoSkip: false, font: { size: 11 } } }, y: { grid: { display: horizontal ? false : true, color: '#eef1f6' }, ticks: { autoSkip: false, font: { size: 11 } } } }
     }
   });
 }
 
+const NAVY = '#1f3864', MERAH = '#c00000', EMAS = '#f2b800', BIRU = '#2e75b6', PUCAT = '#d9e2f3';
+const tengah = { id: 'tengah', afterDraw(ch) {
+  const o = ch.options.plugins.tengah; if (!o || !o.teks) return;
+  const a = ch.chartArea, x = (a.left + a.right) / 2, m = ch.getDatasetMeta(0).data[0]; if (!m) return;
+  const y = o.gauge ? m.y - 6 : (a.top + a.bottom) / 2, c = ch.ctx, uk = Math.max(13, Math.min(26, (a.right - a.left) / 6));
+  c.save(); c.textAlign = 'center'; c.textBaseline = o.gauge ? 'alphabetic' : 'middle'; c.fillStyle = '#0f172a';
+  c.font = '800 ' + uk + 'px "Plus Jakarta Sans", sans-serif'; c.fillText(o.teks, x, y); c.restore();
+} };
+Chart.register(tengah);
+Chart.defaults.locale = 'id-ID';
+function donat(id, nilai, warna, teks, opsi) {
+  opsi = opsi || {};
+  if (grafik[id]) grafik[id].destroy();
+  grafik[id] = new Chart(document.getElementById(id), { type: 'doughnut',
+    data: { labels: opsi.label || [], datasets: [{ data: nilai, backgroundColor: warna, borderWidth: 2, borderColor: '#fff' }] },
+    options: { maintainAspectRatio: false, cutout: opsi.gauge ? '68%' : '66%', rotation: opsi.gauge ? -90 : 0, circumference: opsi.gauge ? 180 : 360,
+      layout: { padding: 4 }, plugins: { legend: { display: false }, datalabels: { display: false }, tengah: { teks: teks, gauge: !!opsi.gauge },
+        tooltip: { enabled: !!opsi.label, callbacks: { label: x => ' ' + x.label + ': ' + fmtD(x.parsed) } } } } });
+}
 function tampil(d) {
-  const k = d.kpi; nKotak = 0;
+  const k = d.kpi, p = d.profil;
   document.getElementById('dPosisi').textContent = 'Data per ' + (d.posisiData || '-');
   document.getElementById('dWaktu').textContent = 'Dimuat ' + d.diperbarui;
-  const seg = {}; d.segmen.forEach(s => seg[s[0]] = s);
-  const satu = (nama, ket) => seg[nama] ? seg[nama] : [nama, 0, 0];
-  const pvnPaket = d.segmen.filter(s => s[0].indexOf('PVN') === 0).reduce((a, s) => a + s[2], 0);
-  const t3 = satu('TMT ABT Batch III'), t4 = satu('TMT ABT Batch IV'), t5 = satu('TMT ABT Batch V');
-  const per = (p, n) => n ? (p / n).toFixed(1).replace('.', ',') : '0';
-  document.getElementById('kpi1').innerHTML =
-    kotak('PVN • Nominatif', fmtD(k.pvn), pvnPaket + ' paket • ' + pct(k.pvn / k.total), '#f08a0f') +
-    kotak('TMT ABT Batch III • Peserta', fmtD(t3[1]), t3[2] + ' paket • ' + per(t3[1], t3[2]) + ' per paket', '#795aee') +
-    kotak('TMT ABT Batch IV • Lulus', fmtD(t4[1]), t4[2] + ' paket • ' + per(t4[1], t4[2]) + ' per paket', '#0fb5a2') +
-    kotak('TMT ABT Batch V • Lulus', fmtD(t5[1]), t5[2] + ' paket • ' + per(t5[1], t5[2]) + ' per paket', '#e9466e');
-  document.getElementById('kpi2').innerHTML =
-    kotak('Total peserta 2026', fmtD(k.total), k.paket + ' paket • TMT ABT ' + pct(k.porsiTmt), '#273379') +
-    kotak('Alumni PVN 2026 terserap', pct(k.terserapPersen), fmtD(k.terserapJml) + ' dari ' + fmtD(k.terdata) + ' alumni yang sudah terdata', '#c97208') +
-    kotak('Sertifikat kompetensi BNSP', fmtD(k.bnsp), k.skemaBnsp + ' skema sertifikasi', '#2e7cf6') +
-    kotak('Dilatih 2024 s.d. 2026', fmtD(k.tigaTahun), k.paketTigaTahun + ' paket pelatihan dalam tiga tahun', '#5b45c9');
+  const butir = (ikon, angka, label, warna) => '<div class="butir"><svg viewBox="0 0 24 24" style="fill:' + warna + '" aria-hidden="true"><path d="' + ikon + '"/></svg><div><b>' + angka + '</b><span>' + label + '</span></div></div>';
+  document.getElementById('strip').innerHTML =
+    butir(IKON_KOTAK[0], fmtD(k.total), 'Peserta 2026', NAVY) + butir(IKON_KOTAK[1], fmtD(k.paket), 'Paket pelatihan', MERAH) +
+    butir(IKON_KOTAK[0], fmtD(k.pvn), 'Peserta PVN', NAVY) + butir(IKON_KOTAK[0], fmtD(k.tmt), 'Peserta TMT ABT', MERAH) +
+    butir(IKON_KOTAK[2], pct(k.terserapPersen), 'Alumni PVN terserap', NAVY) + butir(IKON_KOTAK[3], fmtD(k.bnsp), 'Sertifikat BNSP', MERAH) +
+    butir(IKON_KOTAK[1], fmtD(k.tigaTahun), 'Dilatih 2024 s.d. 2026', NAVY);
 
-  const p = d.profil;
-  const mamuju = (p.kabupaten.find(x => x[0] === 'Mamuju') || [0, 0])[1];
-  const terbesar = d.segmen.slice().sort((a, b) => b[1] - a[1])[0] || ['-', 0];
-  document.getElementById('j1').textContent = pct(mamuju / p.jumlahData) + ' peserta berasal dari Mamuju • Segmen terbesar: ' + terbesar[0] + ', ' + fmtD(terbesar[1]) + ' peserta';
+  const maks = Math.max.apply(null, d.segmen.map(s => s[1]).concat([1]));
+  let t = '<table class="mini"><tr><th>Segmen</th><th>Peserta</th><th>Paket</th><th></th></tr>';
+  d.segmen.forEach(s => { t += '<tr><td>' + esc(s[0]) + '</td><td>' + fmtD(s[1]) + '</td><td>' + s[2] + '</td><td class="bt"><i style="width:' + Math.max(2, s[1] / maks * 100) + '%;background:' + (s[0].indexOf('PVN') === 0 ? NAVY : MERAH) + '"></i></td></tr>'; });
+  document.getElementById('tSegmen').innerHTML = t + '<tr class="total"><td>Total</td><td>' + fmtD(k.total) + '</td><td>' + k.paket + '</td><td></td></tr></table>';
+
+  donat('cPorsi', [k.tmt, k.pvn], [MERAH, NAVY], pct(k.porsiTmt), { label: ['TMT ABT', 'PVN'] });
+  document.getElementById('kPorsi').innerHTML = '<i style="background:' + MERAH + '"></i>TMT ABT ' + fmtD(k.tmt) + ' <i style="background:' + NAVY + '"></i>PVN ' + fmtD(k.pvn);
+  const cincin = (id, x, warna) => donat(id, [x, Math.max(0, 1 - x)], [warna, PUCAT], pct(x));
   const muda = p.usia.filter(u => u[0] === '< 20' || u[0] === '20–29').reduce((a, u) => a + u[1], 0);
-  document.getElementById('j2').textContent = pct(p.perempuan) + ' peserta perempuan • ' + pct(muda / p.jumlahData) + ' berusia di bawah 30 tahun';
-  const sma = (p.pendidikan.find(x => x[0] === 'SMA/SMK/MA') || [0, 0])[1];
-  document.getElementById('j3').textContent = pct(sma / p.jumlahData) + ' peserta lulusan SMA/SMK/MA • Kejuruan terbanyak: ' + (d.kejuruan[0] || ['-'])[0];
-  const tiga = d.program.slice(0, 3).reduce((a, x) => a + x[1], 0);
-  document.getElementById('j4').textContent = 'Program terbesar: ' + (d.program[0] || ['-'])[0] + ', ' + pct((d.program[0] || [0, 0])[1] / k.total) + ' peserta • Tiga program terbesar mencakup ' + pct(tiga / k.total);
-  document.getElementById('j5').textContent = 'Kebekerjaan alumni PVN 2026: ' + pct(k.terserapPersen) + ' terserap (' + fmtD(k.terserapJml) + ' dari ' + fmtD(k.terdata) + ' alumni terdata)';
-  document.getElementById('j6').textContent = 'Sertifikat BNSP: ' + fmtD(k.bnsp) + ' sertifikat pada ' + k.skemaBnsp + ' skema • Dilatih 2024 s.d. 2026: ' + fmtD(k.tigaTahun) + ' peserta';
+  cincin('cI1', k.terserapPersen, NAVY); cincin('cI2', p.perempuan, MERAH); cincin('cI3', p.jumlahData ? muda / p.jumlahData : 0, BIRU);
+  const mamuju = (p.kabupaten.find(x => x[0] === 'Mamuju') || [0, 0])[1], pm = p.jumlahData ? mamuju / p.jumlahData : 0;
+  donat('cGauge', [pm, 1 - pm], [EMAS, PUCAT], pct(pm), { gauge: true });
+  document.getElementById('kGauge').textContent = fmtD(mamuju) + ' dari ' + fmtD(p.jumlahData) + ' peserta terdata';
 
-  batang('cSegmen', d.segmen.map(s => s[0]), d.segmen.map(s => s[1]), { horizontal: false, warna: d.segmen.map(s => WARNA_SEG(s[0])) });
-  batang('cKab', p.kabupaten.map(x => x[0]), p.kabupaten.map(x => x[1]), { warna: '#f08a0f' });
-  batang('cJk', p.jenisKelamin.map(x => x[0]), p.jenisKelamin.map(x => x[1]), { warna: p.jenisKelamin.map(x => x[0] === 'Perempuan' ? '#e9466e' : x[0] === 'Laki-laki' ? '#2e7cf6' : '#b8c0cc') });
-  batang('cUsia', p.usia.map(x => x[0]), p.usia.map(x => x[1]), { horizontal: false, warna: p.usia.map(x => x[0] === '20–29' ? '#2e7cf6' : '#9cc0fa') });
-  batang('cPend', p.pendidikan.map(x => x[0]), p.pendidikan.map(x => x[1]), { warna: p.pendidikan.map((x, i) => i === 4 ? '#b8c0cc' : '#0fb5a2') });
-  batang('cKej', d.kejuruan.map(x => x[0]), d.kejuruan.map(x => x[1]), { warna: '#795aee' });
-  batang('cProg', d.program.map(x => x[0]), d.program.map(x => x[1]), { warna: d.program.map((x, i) => i < 3 ? '#2e7cf6' : '#9cc0fa') });
-  batang('cBnsp', d.bnsp.map(x => x[0].length > 38 ? x[0].slice(0, 36) + '…' : x[0]), d.bnsp.map(x => x[1]), { warna: '#f6bb1a' });
-  batang('cTahun', d.tahun.map(x => x[0]), d.tahun.map(x => x[1]), { horizontal: false, warna: '#273379' });
+  const kecil = { horizontal: false };
+  batang('cKab', p.kabupaten.map(x => x[0]), p.kabupaten.map(x => x[1]), { horizontal: false, warna: p.kabupaten.map((x, i) => i === 0 ? MERAH : NAVY) });
+  batang('cUsia', p.usia.map(x => x[0]), p.usia.map(x => x[1]), { horizontal: false, warna: p.usia.map(x => x[0] === '20–29' ? NAVY : BIRU) });
+  batang('cPend', p.pendidikan.map(x => x[0].indexOf('Lainnya') === 0 ? 'Lainnya' : x[0]), p.pendidikan.map(x => x[1]), { warna: p.pendidikan.map((x, i) => i === 4 ? '#b8c0cc' : NAVY) });
+  const jk = p.jenisKelamin.filter(x => x[0] === 'Perempuan' || x[0] === 'Laki-laki');
+  donat('cJk', jk.map(x => x[1]), jk.map(x => x[0] === 'Perempuan' ? MERAH : NAVY), pct(p.perempuan), { gauge: true, label: jk.map(x => x[0]) });
+  document.getElementById('kJk').innerHTML = jk.map(x => '<i style="background:' + (x[0] === 'Perempuan' ? MERAH : NAVY) + '"></i>' + x[0] + ' ' + fmtD(x[1])).join(' ');
+  batang('cProg', d.program.map(x => x[0].length > 18 ? x[0].slice(0, 17) + '…' : x[0]), d.program.map(x => x[1]), { horizontal: false, warna: d.program.map((x, i) => i < 3 ? EMAS : '#f7d667') });
+  batang('cKej', d.kejuruan.map(x => x[0].length > 30 ? x[0].slice(0, 29) + '…' : x[0]), d.kejuruan.map(x => x[1]), { warna: NAVY });
+  batang('cBnsp', d.bnsp.map(x => x[0].length > 24 ? x[0].slice(0, 23) + '…' : x[0]), d.bnsp.map(x => x[1]), { warna: EMAS });
 
-  // Kebekerjaan per batch (bertumpuk)
+  if (grafik.cTahun) grafik.cTahun.destroy();
+  grafik.cTahun = new Chart(document.getElementById('cTahun'), { type: 'line',
+    data: { labels: d.tahun.map(x => x[0]), datasets: [{ data: d.tahun.map(x => x[1]), borderColor: NAVY, backgroundColor: 'rgba(31,56,100,.12)', fill: true, tension: .3, pointRadius: 5, pointBackgroundColor: MERAH }] },
+    options: { maintainAspectRatio: false, layout: { padding: { top: 24, right: 24, left: 8 } }, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'top', font: { weight: 'bold', size: 12 }, formatter: v => fmtD(v) } },
+      scales: { y: { beginAtZero: true, grid: { color: '#eef1f6' } }, x: { grid: { display: false }, offset: true } } } });
+
   if (grafik.cKerja) grafik.cKerja.destroy();
   const kb = d.kebekerjaan;
   const ds = (label, key, warna) => ({ label: label, data: kb.map(o => o[key] || null), backgroundColor: warna });
-  grafik.cKerja = new Chart(document.getElementById('cKerja'), {
-    type: 'bar',
-    data: { labels: kb.map(o => o.segmen), datasets: [ds('Bekerja', 'bekerja', '#79c948'), ds('Wirausaha', 'wirausaha', '#6ea8ff'), ds('Belum bekerja', 'belum', '#f48ea8')] },
-    options: { indexAxis: 'y', maintainAspectRatio: false,
-      plugins: { legend: { position: 'bottom' }, datalabels: { color: '#1d273b', font: { weight: 'bold' }, formatter: v => v ? v : '' } },
-      scales: { x: { stacked: true }, y: { stacked: true, grid: { display: false } } } }
-  });
-  let h = '<table><tr><th>Tahun</th><th>Cakupan</th><th>Peserta</th><th>Terserap</th><th>%</th></tr>';
-  d.kerjaPerTahun.forEach(r => { h += '<tr><td>' + r.tahun + '</td><td>' + r.cakupan + '</td><td>' + fmtD(r.peserta) + '</td><td>' + fmtD(r.terserap) + '</td><td>' + pct(r.persen) + '</td></tr>'; });
+  grafik.cKerja = new Chart(document.getElementById('cKerja'), { type: 'bar',
+    data: { labels: kb.map(o => o.segmen.replace('PVN ', '')), datasets: [ds('Bekerja', 'bekerja', NAVY), ds('Wirausaha', 'wirausaha', BIRU), ds('Belum bekerja', 'belum', MERAH)] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, datalabels: { color: '#fff', font: { weight: 'bold', size: 11 }, formatter: v => v ? v : '' } },
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: '#eef1f6' } } } } });
+  let h = '<table class="mini"><tr><th>Tahun</th><th>Peserta</th><th>Terserap</th></tr>';
+  d.kerjaPerTahun.forEach(r => { h += '<tr><td>' + esc(r.tahun) + ' <small>' + esc(r.cakupan) + '</small></td><td>' + fmtD(r.peserta) + '</td><td><b>' + pct(r.persen) + '</b></td></tr>'; });
   document.getElementById('dKerja').innerHTML = h + '</table>';
 
   document.getElementById('dMuat').style.display = 'none';
