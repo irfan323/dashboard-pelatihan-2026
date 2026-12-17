@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Irfan">
+<title>Dashboard Pelatihan 2026 – Satpel PVP Mamuju</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<style>
+  :root{--page:#f4f6fa;--line:#dce1e7;--text:#1d273b;--muted:#667382;--primary:#206bc4;--danger:#d63939;--ok:#2fb344}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:14px/1.45 "Segoe UI",Arial,sans-serif}
+  header{background:#1d273b;color:#fff;padding:12px 24px;display:flex;align-items:center;gap:16px}
+  header h1{font-size:17px;margin:0}
+  header .kanan{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:13px}
+  header a{color:#cfe0ff}
+  main{max-width:1240px;margin:0 auto;padding:18px 24px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+  nav{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+  nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--muted)}
+  nav button.aktif{background:var(--primary);border-color:var(--primary);color:#fff}
+  button.btn{font:inherit;border-radius:6px;padding:7px 14px;cursor:pointer;border:1px solid var(--primary);background:var(--primary);color:#fff}
+  button.btn.sek{background:#fff;color:var(--text);border-color:var(--line)}
+  button.btn.bahaya{background:#fff;color:var(--danger);border-color:#f1c0c0}
+  button:disabled{opacity:.5;cursor:wait}
+  input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;background:#fff}
+  input.angka{width:80px;text-align:right}
+  label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:3px}
+  table{width:100%;border-collapse:collapse}
+  th{background:#edf1f7;color:var(--muted);font-size:11px;text-transform:uppercase;text-align:left;padding:7px 8px;position:sticky;top:0}
+  td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:middle}
+  td.r,th.r{text-align:right}
+  .tabelwrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+  .baris{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+  .form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .form .lebar{grid-column:span 2}
+  .pesan{padding:10px 14px;border-radius:6px;margin-bottom:12px;display:none}
+  .pesan.ok{background:#e9f7ec;color:#1d6b2c;display:block}
+  .pesan.galat{background:#fdecec;color:#9b1c1c;display:block}
+  .muted{color:var(--muted);font-size:12px}
+  .salah{background:#fdecec}
+  body.lg{min-height:100vh;background:radial-gradient(circle at 50% 8%,rgba(150,40,55,.85) 0,transparent 36%),radial-gradient(circle at 88% 96%,rgba(175,190,255,.95) 0,transparent 42%),radial-gradient(circle at 8% 92%,rgba(150,80,110,.8) 0,transparent 40%),linear-gradient(135deg,#2a1438 0,#1c1a44 55%,#3b3f92 100%);background-attachment:fixed}
+  body.lg header{display:none}
+  #masuk{max-width:350px;margin:9vh auto 40px;padding:34px 30px 30px;border-radius:46px;color:#fff;font-family:Montserrat,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 60px rgba(10,8,30,.45)}
+  #masuk .avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;background:rgba(255,255,255,.22);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  #masuk .avatar svg{width:92px;height:92px;fill:rgba(255,255,255,.38)}
+  #masuk .judulMasuk{text-align:center;font-size:11px;letter-spacing:2px;font-weight:600;opacity:.85;margin-bottom:6px}
+  #masuk .langkah{margin-top:20px}
+  #masuk .kecil{font-size:11.5px;color:rgba(255,255,255,.78)}
+  #masuk .isian{display:flex;align-items:center;gap:14px;border-bottom:1.5px solid rgba(255,255,255,.9);padding:0 2px 7px;margin-top:14px}
+  #masuk .isian svg{width:19px;height:19px;fill:#fff;flex:none}
+  #masuk .isian input{border:0;background:transparent;color:#fff;padding:2px 0;font:500 15px Montserrat,"Segoe UI",Arial,sans-serif;letter-spacing:.5px;outline:none;width:100%;border-radius:0;box-shadow:none;line-height:1.5;height:auto}
+  #masuk .isian input::placeholder{color:rgba(255,255,255,.92)}
+  #masuk .isian input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
+  #masuk .isian input.kode{letter-spacing:7px;font-size:18px}
+  #masuk .isian input.kode::placeholder{letter-spacing:.5px;font-size:15px}
+  #masuk .bawah{display:flex;justify-content:space-between;align-items:center;margin:18px 0 24px;font-size:11.5px}
+  #masuk .ingat{display:flex;align-items:center;gap:8px;color:#fff;font-weight:400;font-size:11.5px;margin:0;cursor:pointer}
+  #masuk .ingat input{width:14px;height:14px;margin:0;padding:0;accent-color:#2a1438}
+  #masuk a.tautan{color:#fff;font-style:italic;cursor:pointer;opacity:.9}
+  #masuk a.tautan:hover{text-decoration:underline}
+  #masuk .tombolMasuk{display:block;width:100%;border:0;border-radius:14px;padding:13px;color:#fff;cursor:pointer;font:700 13px Montserrat,"Segoe UI",Arial,sans-serif;letter-spacing:2px;background:linear-gradient(90deg,#3d0c38 0,#4a3aa8 60%,#6f80ee 100%);box-shadow:0 8px 20px rgba(20,10,50,.35)}
+  #masuk .tombolMasuk:hover{filter:brightness(1.12)}
+  #masuk .akun{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1)}
+  #masuk .akun .bulat{width:34px;height:34px;border-radius:50%;flex:none;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-weight:700}
+  #masuk #emailAkun{font-weight:600;font-size:13px;word-break:break-all}
+  #masuk .pemisah{display:flex;align-items:center;gap:10px;font-size:11px;color:rgba(255,255,255,.75);margin:22px 0 0}
+  #masuk .pemisah:before,#masuk .pemisah:after{content:"";flex:1;border-top:1px solid rgba(255,255,255,.3)}
+  #masuk .pesan{border-radius:12px;font-size:12px;margin:14px 0 0}
+  #masuk .catatanMasuk{text-align:center;margin:22px 0 0;opacity:.8}
+  body.baca #app .btn,body.baca #sPaket,body.baca #hPaket,body.baca nav button[data-hal="admin"]{display:none}
+  body.baca #hal-kerja input,body.baca #hal-bnsp input,body.baca #hal-atur input{pointer-events:none;background:#f4f6fa}
+  #modeBaca{display:none;background:#fff8e1;color:#7a5b00;padding:10px 14px;border-radius:6px;margin-bottom:12px}
+  body.baca #modeBaca{display:block}
+  #hal-dash .atas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  #hal-dash .dj{font-size:20px;font-weight:700}
+  #hal-dash .dsub{color:var(--muted);font-size:13px}
+  #hal-dash .aksi{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}
+  #hal-dash .btnD{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:6px;padding:6px 12px;cursor:pointer}
+  #hal-dash .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+  #hal-dash .box{border-radius:8px;color:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  #hal-dash .box .isi{padding:12px 16px 10px}
+  #hal-dash .box .label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.92;color:#fff;margin:0}
+  #hal-dash .box .angka{font-size:38px;font-weight:700;line-height:1.15}
+  #hal-dash .box .ket{background:rgba(0,0,0,.16);font-size:13px;padding:6px 16px}
+  #hal-dash h2{font-size:18px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--primary)}
+  #hal-dash .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  #hal-dash .card h3{font-size:15px;margin:0 0 8px}
+  #hal-dash .card .ch{position:relative;height:300px}
+  #hal-dash .card.lebar .ch{height:360px}
+  #hal-dash table{font-size:14px}
+  #hal-dash th{text-align:right;font-size:12px;padding:8px 10px;position:static}
+  #hal-dash td{text-align:right;padding:8px 10px}
+  #hal-dash th:first-child,#hal-dash td:first-child,#hal-dash th:nth-child(2),#hal-dash td:nth-child(2){text-align:left}
+  #hal-dash .catatan{color:var(--muted);font-size:12px;margin-top:6px}
+  #dMuat{padding:80px;text-align:center;color:var(--muted)}
+  #dGalat{display:none;margin:40px auto;max-width:640px;background:#fff;border:1px solid #f1c0c0;color:#a12;padding:16px;border-radius:8px}
+  @media (max-width:900px){#hal-dash .grid4{grid-template-columns:1fr 1fr}#hal-dash .grid2{grid-template-columns:1fr}}
+  .hal{display:none}.hal.aktif{display:block}
+  .modal{position:fixed;inset:0;background:rgba(29,39,59,.45);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal .card{max-width:860px;width:100%}
+  /* ===== Gaya Absensi Non-ASN ===== */
+  :root{--page:#eef3f7;--line:#e6ebf3;--text:#0f172a;--muted:#64748b;--primary:#1d3fe0;--danger:#dc2626;
+    --biru:#1d3fe0;--biru-terang:#3363ff;--hijau:#2b8727;--hijau-pucat:#f1fbef;--emas:#f5c451;--ink:#0f172a;
+    --shadow-sm:0 1px 2px rgba(20,29,69,.05);--shadow-md:0 6px 20px -8px rgba(20,29,69,.18),0 2px 6px -2px rgba(20,29,69,.08);
+    --shadow-lg:0 24px 50px -16px rgba(20,29,69,.28);--ring:0 0 0 3px rgba(51,99,255,.14);
+    --body:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+  body{font-family:var(--body);font-size:15px;line-height:1.5;color:var(--ink);min-height:100vh;background:radial-gradient(1100px 620px at 88% -8%,rgba(51,99,255,.11),transparent 60%),radial-gradient(900px 560px at -6% 108%,rgba(58,165,50,.13),transparent 55%),radial-gradient(700px 420px at 100% 100%,rgba(245,196,81,.07),transparent 60%),linear-gradient(180deg,#f4f8f8,#eef3f7 45%,#e7eef2);background-attachment:fixed}
+  header{background:none;color:var(--ink);max-width:1240px;margin:0 auto;padding:22px 24px 0}
+  header h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  header .kanan{color:var(--muted);font-weight:600}
+  header a{color:var(--biru);background:#eef4ff;padding:7px 12px;border-radius:10px;font-weight:600;font-size:12px;text-decoration:none}
+  header a:hover{background:#d9e6ff}
+  main{padding-top:14px}
+  .card{border-radius:18px;box-shadow:var(--shadow-md);padding:18px}
+  nav{display:inline-flex;gap:6px;padding:6px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+  nav button{border:none;background:transparent;border-radius:11px;font-weight:600;font-size:13px;color:#475569;padding:9px 13px}
+  nav button:hover{background:#f1f5f9}
+  nav button.aktif,nav button.aktif:hover{background:#1c2c71;color:#fff}
+  button.btn{border:none;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--biru);box-shadow:0 6px 16px -6px rgba(29,63,224,.45);transition:all .15s}
+  button.btn:hover:not(:disabled){background:#1a33b4}
+  button.btn.sek,button.btn.sek:hover:not(:disabled){background:#eef4ff;color:var(--biru);box-shadow:none}
+  button.btn.bahaya,button.btn.bahaya:hover:not(:disabled){background:#fee2e2;color:#991b1b;box-shadow:none}
+  input:not([type=checkbox]),select,textarea{font-size:14px;color:var(--ink);border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;transition:border-color .15s,box-shadow .15s}
+  input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:none;border-color:var(--biru-terang);box-shadow:var(--ring)}
+  td input:not([type=checkbox]),td select,input.angka{padding:7px 10px;border-radius:10px}
+  input.angka{width:84px}
+  label{font-weight:600;color:#334155}
+  table{font-size:13px}
+  th{background:#f8fafc;color:#475569;font-weight:700;letter-spacing:.04em;padding:11px 14px;border-bottom:1px solid #e2e8f0}
+  td{border-top:none;border-bottom:1px solid #f1f5f9;padding:10px 14px;color:#1e293b}
+  tr:hover td{background:#f8fafc}
+  .tabelwrap{border-radius:18px;background:#fff;box-shadow:var(--shadow-sm)}
+  .pesan{border-radius:12px;font-weight:600;font-size:13.5px}
+  .pesan.ok{background:#dcfce7;color:#166534}
+  .pesan.galat{background:#fee2e2;color:#991b1b}
+  #modeBaca{border-radius:12px;background:#fef3c7;color:#92400e;font-weight:600;font-size:13.5px}
+  .modal .card{box-shadow:var(--shadow-lg)}
+  #hal-dash .atas{border-radius:18px;padding:20px;color:#fff;box-shadow:var(--shadow-lg);margin-bottom:16px;background:radial-gradient(420px 220px at 100% 0,rgba(51,99,255,.35),transparent 70%),radial-gradient(360px 200px at 0 100%,rgba(95,192,84,.22),transparent 70%),linear-gradient(135deg,#1c2c71,#141d45)}
+  #hal-dash .dj{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  #hal-dash .dsub{color:#bcd3ff}
+  #hal-dash .aksi{color:rgba(255,255,255,.72);font-family:var(--mono)}
+  #hal-dash .btnD{border:none;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font:600 12px var(--body);padding:7px 12px}
+  #hal-dash .btnD:hover{background:rgba(255,255,255,.24)}
+  #hal-dash .box{border-radius:18px;box-shadow:var(--shadow-md)}
+  #hal-dash .box .angka{font-weight:800;letter-spacing:-.02em}
+  #hal-dash h2{font-size:16px;font-weight:700;border-bottom:none;padding:0;margin:26px 0 12px}
+  #hal-dash tr.total td{background:#f8fafc}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dashboard Pelatihan 2026 • Satpel PVP Mamuju</h1>
+  <div class="kanan"><span id="pengguna"></span>
+    <a href="#" id="keluar" style="display:none" onclick="keluar();return false">Keluar</a></div>
+</header>
+
+<div id="masuk">
+  <div class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.5a4.6 4.6 0 1 0 0-9.2 4.6 4.6 0 0 0 0 9.2zm0 1.8c-4.6 0-8.5 2.3-8.5 5.4V24h17v-4.3c0-3.1-3.9-5.4-8.5-5.4z"/></svg></div>
+  <div class="judulMasuk">DASHBOARD PELATIHAN 2026</div>
+  <div id="pesanMasuk" class="pesan"></div>
+  <div id="lgMemuat" class="langkah kecil" style="text-align:center">Memeriksa sesi...</div>
+  <div id="lgEmail" class="langkah" style="display:none">
+    <div class="isian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7V18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.7l-10 6.2-10-6.2z"/></svg>
+      <input id="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email admin" onkeydown="if(event.key==='Enter')kirimKode()"></div>
+    <div class="bawah"><label class="ingat"><input type="checkbox" id="ingat" checked> Ingat saya</label></div>
+    <button class="tombolMasuk" id="tKirim" onclick="kirimKode()">KIRIM KODE</button>
+  </div>
+  <div id="lgKode" class="langkah" style="display:none">
+    <div class="kecil">Kode dikirim ke <span id="keEmail"></span></div>
+    <div class="isian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1zM9 7a3 3 0 0 1 6 0v2H9V7zm3 6a1.7 1.7 0 0 1 .9 3.1V18h-1.8v-1.9A1.7 1.7 0 0 1 12 13z"/></svg>
+      <input id="kode" class="kode" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="Kode dari email" aria-label="Kode dari email" onkeydown="if(event.key==='Enter')verifikasi()"></div>
+    <div class="bawah"><a class="tautan" onclick="gantiEmail()">Ganti email</a><a class="tautan" onclick="kirimKode()">Kirim ulang kode?</a></div>
+    <button class="tombolMasuk" id="tVerif" onclick="verifikasi()">MASUK</button>
+  </div>
+  <p class="kecil catatanMasuk">Hanya untuk operator. Data pribadi peserta tidak dimasukkan di sini.</p>
+</div>
+
+<main id="app" style="display:none">
+  <div id="pesan" class="pesan"></div>
+  <div id="modeBaca">Mode lihat saja. Akun Anda berperan pengguna, jadi data tidak bisa diubah.</div>
+  <nav>
+    <button data-hal="dash" class="aktif">Dashboard</button>
+    <button data-hal="paket">Data paket</button>
+    <button data-hal="kerja">Kebekerjaan</button>
+    <button data-hal="bnsp">Sertifikat BNSP</button>
+    <button data-hal="atur">Pengaturan</button>
+    <button data-hal="admin">Akun</button>
+    <button data-hal="log">Riwayat perubahan</button>
+  </nav>
+
+  <section id="hal-dash" class="hal aktif">
+    <div class="atas"><div><div class="dj">Dashboard PVN dan TMT ABT 2026</div><div class="dsub">Satpel PVP Mamuju, BBPVP Makassar • Kementerian Ketenagakerjaan RI • <span id="dPosisi">Data per …</span></div></div>
+      <div class="aksi"><span id="dWaktu"></span><button class="btnD" onclick="muatDash()">Muat ulang</button></div></div>
+    <div id="dMuat">Memuat data…</div>
+    <div id="dGalat"></div>
+    <div id="dIsi" style="display:none">
+  <div class="grid4" id="kpi1"></div>
+  <div class="grid4" id="kpi2"></div>
+
+  <h2 id="j1"></h2>
+  <div class="grid2">
+    <div class="card"><h3>Peserta per segmen</h3><div class="ch"><canvas id="cSegmen"></canvas></div></div>
+    <div class="card"><h3>Asal kabupaten (data per peserta)</h3><div class="ch"><canvas id="cKab"></canvas></div></div>
+  </div>
+
+  <h2 id="j2"></h2>
+  <div class="grid2">
+    <div class="card"><h3>Jenis kelamin (data per peserta)</h3><div class="ch"><canvas id="cJk"></canvas></div></div>
+    <div class="card"><h3>Kelompok usia (data per peserta)</h3><div class="ch"><canvas id="cUsia"></canvas></div></div>
+  </div>
+
+  <h2 id="j3"></h2>
+  <div class="grid2">
+    <div class="card"><h3>Pendidikan terakhir, urut jenjang</h3><div class="ch"><canvas id="cPend"></canvas></div></div>
+    <div class="card"><h3>10 kejuruan terbanyak (seluruh paket)</h3><div class="ch"><canvas id="cKej"></canvas></div></div>
+  </div>
+
+  <h2 id="j4"></h2>
+  <div class="card lebar"><h3>10 program dengan peserta terbanyak</h3><div class="ch"><canvas id="cProg"></canvas></div></div>
+
+  <h2 id="j5"></h2>
+  <div class="grid2">
+    <div class="card"><h3>Kebekerjaan alumni PVN 2026 per batch</h3><div class="ch"><canvas id="cKerja"></canvas></div></div>
+    <div class="card"><h3>Kebekerjaan alumni per tahun</h3><div id="dKerja"></div>
+      <div class="catatan">Terserap = bekerja + wirausaha, dihitung dari alumni yang sudah terdata.</div></div>
+  </div>
+
+  <h2 id="j6"></h2>
+  <div class="grid2">
+    <div class="card"><h3>Sertifikat BNSP per skema</h3><div class="ch"><canvas id="cBnsp"></canvas></div></div>
+    <div class="card"><h3>Jumlah peserta per tahun</h3><div class="ch"><canvas id="cTahun"></canvas></div></div>
+  </div>
+  <p class="catatan" id="sumber">Hanya angka agregat. Tidak memuat nama, NIK, nomor HP, email, atau alamat peserta.</p>
+</div>
+  </section>
+
+  <section id="hal-paket" class="hal card">
+    <div class="baris">
+      <div style="width:220px"><label>Segmen</label><select id="fSegmen" onchange="isiPaket()"></select></div>
+      <div style="flex:1;min-width:200px"><label>Cari lembaga / program</label><input id="fCari" oninput="isiPaket()"></div>
+      <button class="btn" onclick="bukaForm()">+ Tambah paket</button>
+    </div>
+    <div class="muted" id="ringkasPaket" style="margin-bottom:8px"></div>
+    <div class="tabelwrap"><table id="tPaket"></table></div>
+  </section>
+
+  <section id="hal-kerja" class="hal card">
+    <p class="muted" style="margin-top:0">Isi jumlah alumni per status. Bekerja + wirausaha + belum bekerja + belum terisi harus sama dengan jumlah peserta. Kosongkan semua kolom bila data kebekerjaan belum ada.</p>
+    <div class="tabelwrap"><table id="tKerja"></table></div>
+    <div style="margin-top:12px"><button class="btn" id="sKerja" onclick="simpanKerja()">Simpan kebekerjaan</button></div>
+  </section>
+
+  <section id="hal-bnsp" class="hal card">
+    <p class="muted" style="margin-top:0">Jumlah sertifikat per skema. Kosongkan nama skema untuk menghapus baris. Perubahan tersimpan di Supabase dan masuk ke Google Sheets paling lambat 1 jam. Grafik di Sheets membaca baris 2 s.d. 10.</p>
+    <div class="tabelwrap"><table id="tBnsp"></table></div>
+    <div style="margin-top:12px"><button class="btn" id="sBnsp" onclick="simpanBnsp()">Simpan sertifikat</button></div>
+  </section>
+
+  <section id="hal-atur" class="hal card">
+    <div class="baris">
+      <div style="width:260px"><label>Posisi data (tampil di judul dashboard)</label><input id="posisi" placeholder="16 Desember 2026"></div>
+      <button class="btn" id="sPosisi" onclick="simpanPosisi()">Simpan</button>
+    </div>
+  </section>
+
+  <section id="hal-admin" class="hal card">
+    <p class="muted" style="margin-top:0">Daftarkan email yang boleh masuk. Admin bisa mengubah data dan mengelola akun, pengguna hanya bisa melihat data. Semua masuk dengan kode yang dikirim ke emailnya. Untuk mengganti peran, daftarkan ulang email yang sama dengan peran baru.</p>
+    <div class="baris">
+      <div style="flex:1;min-width:220px"><label>Email</label><input id="aEmail" type="email" placeholder="nama@contoh.com"></div>
+      <div style="width:240px"><label>Nama / jabatan (opsional)</label><input id="aNama"></div>
+      <div style="width:190px"><label>Peran</label><select id="aPeran"><option value="pengguna">Pengguna (lihat saja)</option><option value="admin">Admin (ubah data)</option></select></div>
+      <button class="btn" id="sAdmin" onclick="tambahAdmin()">+ Daftarkan email</button>
+    </div>
+    <div class="tabelwrap"><table id="tAdmin"></table></div>
+  </section>
+
+  <section id="hal-log" class="hal card">
+    <p class="muted" style="margin-top:0">50 perubahan terakhir. Lengkapnya tersimpan di Supabase (tabel log_perubahan).</p>
+    <div class="tabelwrap"><table id="tLog"></table></div>
+  </section>
+</main>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <h3 style="margin-top:0" id="judulForm">Tambah paket</h3>
+    <div id="pesanForm" class="pesan"></div>
+    <div class="form">
+      <div><label>Program pelatihan</label><select id="x_program_pelatihan" onchange="saringSegmen()"></select></div>
+      <div><label>Segmen</label><select id="x_segmen"></select></div>
+      <div class="lebar"><label>Lembaga</label><input id="x_lembaga"></div>
+      <div class="lebar"><label>Program</label><input id="x_program" list="dProgram"></div>
+      <div class="lebar"><label>Kejuruan</label><input id="x_kejuruan" list="dKejuruan"></div>
+      <div><label>Jumlah peserta</label><input id="x_peserta" type="number" min="1" max="100"></div>
+      <div><label>Jumlah lulus</label><input id="x_lulus" type="number" min="0" max="100"></div>
+      <div><label>Pembukaan</label><input id="x_pembukaan" placeholder="mis. 16 November"></div>
+      <div><label>Sumber</label><input id="x_sumber" placeholder="mis. Nominatif lembaga"></div>
+      <div class="lebar"><label>Catatan</label><input id="x_catatan"></div>
+    </div>
+    <datalist id="dProgram"></datalist><datalist id="dKejuruan"></datalist>
+    <div style="margin-top:14px;display:flex;gap:8px">
+      <button class="btn" id="sPaket" onclick="simpanPaket()">Simpan</button>
+      <button class="btn sek" onclick="tutupForm()">Batal</button>
+      <button class="btn bahaya" id="hPaket" style="margin-left:auto" onclick="hapusPaket()">Hapus paket</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== CONFIG =====================
+const CONFIG = {
+  supabaseUrl: 'https://sppwoscukdrlwaoxbkev.supabase.co',
+  // Kunci publishable memang boleh tampil di halaman. Akses data dijaga aturan RLS di Supabase.
+  supabaseKunci: 'sb_publishable_VYsACsPm8qhJx8qDmp2SJg_ZOjYdvKV',
+  zonaWaktu: 'Asia/Makassar',
+  barisBnsp: { awal: 2, akhir: 11 },
+  segmen: ['PVN Batch I', 'PVN Batch II', 'PVN Non Batch', 'PVN Batch IV', 'PVN Batch V',
+           'TMT ABT Batch III', 'TMT ABT Batch IV', 'TMT ABT Batch V'],
+  programPelatihan: ['PVN', 'TMT ABT'],
+  urutanUsia: ['< 20', '20–29', '30–39', '40–49', '50+', 'Tidak diketahui'],
+  kolomPaket: ['id', 'program_pelatihan', 'segmen', 'pembukaan', 'lembaga', 'program', 'kejuruan', 'peserta', 'lulus', 'sumber', 'catatan']
+};
+// ==================================================
+const SB = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKunci);
+const kosong_ = v => v === null || v === undefined ? '' : v;
+
+/** Mengubah galat Supabase menjadi pesan yang bisa dibaca operator. */
+function galat_(e) {
+  const m = String(e && e.message || e || 'Terjadi kesalahan.');
+  if (/JWT|session|not authenticated|invalid claim|Auth session missing/i.test(m)) return new Error('Sesi habis. Silakan masuk lagi.');
+  if (/row-level security|permission denied/i.test(m)) return new Error('Akun Anda tidak berhak melakukan perubahan ini.');
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return new Error('Tidak bisa terhubung ke Supabase. Periksa sambungan internet.');
+  return new Error(m);
+}
+function periksa_(res) { if (res.error) throw galat_(res.error); return res.data; }
+
+/** Ambil semua baris (bertahap per 1000 baris). */
+async function ambil_(tabel, kolom, urut) {
+  const hasil = [];
+  for (let mulai = 0; ; mulai += 1000) {
+    const bagian = periksa_(await SB.from(tabel).select(kolom || '*').order(urut, { ascending: true }).range(mulai, mulai + 999));
+    hasil.push.apply(hasil, bagian);
+    if (bagian.length < 1000) return hasil;
+  }
+}
+
+function waktu_(iso, denganJam) {
+  const b = {}; new Intl.DateTimeFormat('en-GB', { timeZone: CONFIG.zonaWaktu, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
+    .formatToParts(new Date(iso)).forEach(p => b[p.type] = p.value);
+  return b.day + '/' + b.month + '/' + b.year + (denganJam ? ' ' + b.hour + ':' + b.minute : '');
+}
+
+async function sayaSiapa_() {
+  const s = periksa_(await SB.auth.getSession()).session;
+  if (!s) throw new Error('Sesi habis. Silakan masuk lagi.');
+  const email = String(s.user.email || '').toLowerCase();
+  const r = periksa_(await SB.from('admin_email').select('email,peran,aktif').eq('email', email));
+  if (!r.length || !r[0].aktif) { await SB.auth.signOut(); throw new Error('Sesi habis. Email ini tidak terdaftar sebagai admin atau pengguna.'); }
+  return { email: email, peran: r[0].peran === 'pengguna' ? 'pengguna' : 'admin' };
+}
+async function wajibAdmin_() {
+  const s = await sayaSiapa_();
+  if (s.peran !== 'admin') throw new Error('Akun Anda berperan pengguna (lihat saja). Perubahan hanya bisa dilakukan admin.');
+  return s;
+}
+
+async function bacaSemua_() {
+  const h = await Promise.all([ambil_('paket', '*', 'id'), ambil_('kebekerjaan', '*', 'baris'), ambil_('pengaturan', '*', 'kunci'),
+    ambil_('kebekerjaan_tahun', '*', 'urutan'), ambil_('bnsp', '*', 'baris'), ambil_('antar_tahun', '*', 'tahun')]);
+  const paket = h[0], kerja = h[1], pesertaPaket = {}, pengaturan = {};
+  paket.forEach(p => { pesertaPaket[p.segmen] = (pesertaPaket[p.segmen] || 0) + (Number(p.peserta) || 0); });
+  kerja.forEach(r => { if (r.peserta_dari_paket) r.peserta = pesertaPaket[r.segmen] || 0; });
+  h[2].forEach(r => { pengaturan[r.kunci] = r.nilai; });
+  return { paket: paket, kerja: kerja, kerjaTahun: h[3], bnsp: h[4], antar: h[5], posisiData: pengaturan.posisi_data || '' };
+}
+
+function kerja2026_(kerja) {
+  const t = { peserta: 0, bekerja: 0, wirausaha: 0, belum: 0, belum_terisi: 0 };
+  kerja.forEach(r => {
+    if (r.bekerja === null && r.wirausaha === null && r.belum === null) return;
+    Object.keys(t).forEach(k => { t[k] += Number(r[k]) || 0; });
+  });
+  return t;
+}
+
+/** Perhitungan agregat dashboard (sama dengan versi Apps Script). */
+function hitungDashboard_(paket, peserta, kerja, kerjaTahun, bnsp, antar) {
+  const n = v => { const x = Number(v); return isFinite(x) ? x : 0; };
+  const hitung = (rows, key, nilai) => {
+    const m = {};
+    rows.forEach(r => { const k = String(r[key] || '').trim() || 'Tidak tercatat'; m[k] = (m[k] || 0) + (nilai ? n(r[nilai]) : 1); });
+    return m;
+  };
+  const urut = (m, batas) => Object.keys(m).map(k => [k, m[k]]).sort((a, b) => b[1] - a[1]).slice(0, batas || 999);
+
+  const paketBersih = paket.filter(r => String(r.segmen || '').trim() !== '');
+  const perSegmen = hitung(paketBersih, 'segmen', 'peserta');
+  const paketPerSegmen = hitung(paketBersih, 'segmen');
+  const totalPeserta = paketBersih.reduce((s, r) => s + n(r.peserta), 0);
+  const perProgramPelatihan = hitung(paketBersih, 'program_pelatihan', 'peserta');
+  const segmen = CONFIG.segmen.filter(s => perSegmen[s]).concat(Object.keys(perSegmen).filter(s => CONFIG.segmen.indexOf(s) < 0))
+    .map(s => [s, perSegmen[s], paketPerSegmen[s]]);
+  const bukanCek = (r, k) => String(r[k] || '').indexOf('PERLU CEK') < 0;
+  const kejuruan = urut(hitung(paketBersih.filter(r => bukanCek(r, 'kejuruan')), 'kejuruan', 'peserta'), 10);
+  const program = urut(hitung(paketBersih.filter(r => bukanCek(r, 'program')), 'program', 'peserta'), 10);
+
+  const jk = hitung(peserta, 'jenis_kelamin');
+  const usiaM = hitung(peserta, 'kelompok_usia');
+  const usia = CONFIG.urutanUsia.map(u => [u, usiaM[u] || 0]);
+  const kab = urut(hitung(peserta, 'kabupaten_nik'));
+  const pendM = hitung(peserta, 'pendidikan');
+  const grup = [['SD/SMP', ['SD', 'SMP']], ['SMA/SMK/MA', ['SMA/SMK/MA']], ['D1–D3', ['D1', 'D2', 'D3']], ['D4/S1/S2', ['D4', 'S1', 'S2', 'S3']]];
+  const dipakai = {};
+  const pendidikan = grup.map(g => [g[0], g[1].reduce((s, k) => { dipakai[k] = 1; return s + (pendM[k] || 0); }, 0)]);
+  pendidikan.push(['Lainnya/tidak tercatat', Object.keys(pendM).reduce((s, k) => dipakai[k] ? s : s + pendM[k], 0)]);
+
+  const kerjaSeg = {};
+  kerja.forEach(r => {
+    const s = String(r[0] || '').trim();
+    if (!s || r[3] === '' && r[4] === '' && r[5] === '') return;
+    const o = kerjaSeg[s] || (kerjaSeg[s] = { segmen: s, peserta: 0, bekerja: 0, wirausaha: 0, belum: 0, belumTerisi: 0 });
+    o.peserta += n(r[2]); o.bekerja += n(r[3]); o.wirausaha += n(r[4]); o.belum += n(r[5]); o.belumTerisi += n(r[6]);
+  });
+  const kebekerjaan = Object.keys(kerjaSeg).map(k => {
+    const o = kerjaSeg[k]; const terdata = o.peserta - o.belumTerisi;
+    o.terdata = terdata; o.terserap = terdata > 0 ? (o.bekerja + o.wirausaha) / terdata : null;
+    return o;
+  });
+  const tot = kebekerjaan.reduce((t, o) => { t.peserta += o.peserta; t.terdata += o.terdata; t.terserapJml += o.bekerja + o.wirausaha; return t; },
+    { peserta: 0, terdata: 0, terserapJml: 0 });
+
+  const kerjaPerTahun = kerjaTahun.filter(r => r[0] !== '' && r[1] !== '').map(r => {
+    const terdata = n(r[2]) - n(r[6]);
+    const terserap = r[3] === '' && r[4] === '' ? n(r[2]) - n(r[5]) - n(r[6]) : n(r[3]) + n(r[4]);
+    return { tahun: String(r[0]), cakupan: String(r[1]), peserta: n(r[2]), terserap: terserap, persen: terdata > 0 ? terserap / terdata : null };
+  });
+
+  const skema = bnsp.filter(r => String(r[0]).trim() !== '').map(r => [String(r[0]), n(r[1])]).sort((a, b) => b[1] - a[1]);
+  const totalBnsp = skema.reduce((s, r) => s + r[1], 0);
+
+  const tahun = antar.map(r => { const t = String(r[0]); return t === '2026' ? [t, totalPeserta, paketBersih.length] : [t, n(r[1]), n(r[2])]; });
+  const totalTigaTahun = tahun.reduce((s, r) => s + r[1], 0);
+  const paketTigaTahun = tahun.reduce((s, r) => s + r[2], 0);
+
+  const persen = (a, b) => b > 0 ? a / b : 0;
+  return {
+    kpi: { total: totalPeserta, paket: paketBersih.length, pvn: perProgramPelatihan['PVN'] || 0, tmt: perProgramPelatihan['TMT ABT'] || 0,
+      porsiTmt: persen(perProgramPelatihan['TMT ABT'] || 0, totalPeserta), terserapPersen: persen(tot.terserapJml, tot.terdata),
+      terserapJml: tot.terserapJml, terdata: tot.terdata, bnsp: totalBnsp, skemaBnsp: skema.length, tigaTahun: totalTigaTahun, paketTigaTahun: paketTigaTahun },
+    segmen: segmen,
+    profil: { jumlahData: peserta.length, perempuan: persen(jk['Perempuan'] || 0, peserta.length), jenisKelamin: urut(jk), usia: usia, kabupaten: kab, pendidikan: pendidikan },
+    kejuruan: kejuruan, program: program, kebekerjaan: kebekerjaan, kerjaPerTahun: kerjaPerTahun, bnsp: skema, tahun: tahun
+  };
+}
+
+function normalEmail_(e) {
+  e = String(e || '').trim().toLowerCase();
+  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) || e.length > 120) throw new Error('Format email tidak benar.');
+  return e;
+}
+function angkaAtauKosong_(v, nama) {
+  if (v === '' || v === null || v === undefined) return '';
+  const x = Number(String(v).replace(',', '.'));
+  if (!isFinite(x) || x < 0 || Math.floor(x) !== x) throw new Error('Isian ' + nama + ' harus bilangan bulat 0 atau lebih.');
+  return x;
+}
+function validasiPaket_(d) {
+  const x = {};
+  const wajib = { program_pelatihan: 'Program pelatihan', segmen: 'Segmen', lembaga: 'Lembaga', program: 'Program', kejuruan: 'Kejuruan' };
+  Object.keys(wajib).forEach(k => { x[k] = String(d[k] || '').trim(); if (!x[k]) throw new Error(wajib[k] + ' wajib diisi.'); });
+  if (CONFIG.programPelatihan.indexOf(x.program_pelatihan) < 0) throw new Error('Program pelatihan harus PVN atau TMT ABT.');
+  if (x.segmen.indexOf(x.program_pelatihan) !== 0) throw new Error('Segmen "' + x.segmen + '" tidak cocok dengan program pelatihan ' + x.program_pelatihan + '.');
+  x.peserta = angkaAtauKosong_(d.peserta, 'jumlah peserta');
+  if (x.peserta === '' || x.peserta < 1 || x.peserta > 100) throw new Error('Jumlah peserta harus 1 s.d. 100.');
+  x.lulus = angkaAtauKosong_(d.lulus, 'jumlah lulus');
+  if (x.lulus !== '' && x.lulus > x.peserta) throw new Error('Jumlah lulus (' + x.lulus + ') melebihi peserta (' + x.peserta + ').');
+  x.pembukaan = String(d.pembukaan || '').trim();
+  x.sumber = String(d.sumber || '').trim();
+  x.catatan = String(d.catatan || '').trim();
+  ['lembaga', 'program', 'kejuruan', 'sumber', 'catatan', 'pembukaan'].forEach(k => {
+    if (/\d{10,}/.test(x[k].replace(/[\s.-]/g, ''))) throw new Error('Isian "' + k + '" berisi deretan angka panjang (seperti NIK/HP). Data pribadi tidak boleh dimasukkan.');
+  });
+  return x;
+}
+
+// ---------- Fungsi yang dipanggil halaman (nama sama dengan versi Apps Script) ----------
+const PESAN_KODE = 'Bila email ini terdaftar, email masuk sudah dikirim. Periksa kotak masuk (atau folder Spam), lalu ketik kode dari email itu atau klik tautan di dalamnya.';
+const api = {
+  async adminKirimKode(emailIsian) {
+    const email = normalEmail_(emailIsian);
+    const r = await SB.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
+    if (r.error) {
+      const m = String(r.error.message || ''), kode = r.error.code || '', st = r.error.status;
+      if (/after \d+ seconds/i.test(m)) throw new Error('Kode baru saja dikirim. Tunggu 1 menit sebelum minta kode lagi.');
+      if (st === 429 || /rate limit/i.test(m)) throw new Error('Terlalu banyak permintaan kode. Coba lagi beberapa saat lagi.');
+      if (/Failed to fetch|NetworkError|Load failed/i.test(m)) throw galat_(r.error);
+      // Email yang tidak terdaftar ditolak database. Jawaban disamakan supaya daftar akun tidak bisa ditebak.
+      if (!/Database error|not allowed|Signups/i.test(m) && kode !== 'unexpected_failure') throw new Error('Kode tidak terkirim: ' + m);
+    }
+    return { pesan: PESAN_KODE };
+  },
+  async adminVerifikasiKode(emailIsian, kodeIsian) {
+    const email = normalEmail_(emailIsian);
+    const kode = String(kodeIsian || '').replace(/\D/g, '');
+    if (kode.length < 6) throw new Error('Isi kode dari email dulu.');
+    const r = await SB.auth.verifyOtp({ email: email, token: kode, type: 'email' });
+    if (r.error) {
+      if (/Failed to fetch|NetworkError|Load failed/i.test(r.error.message)) throw galat_(r.error);
+      throw new Error('Kode salah atau sudah habis waktunya. Periksa lagi atau minta kode baru.');
+    }
+    const s = await sayaSiapa_();
+    SB.rpc('catat_masuk').then(() => {}, () => {});
+    return { token: 'supabase', pengguna: s.email };
+  },
+  async adminKeluar() { await SB.auth.signOut(); return true; },
+
+  async adminAmbilData() {
+    const saya = await sayaSiapa_();
+    const h = await Promise.all([bacaSemua_(),
+      SB.from('log_perubahan').select('waktu,pengguna,aksi,rincian').order('waktu', { ascending: false }).limit(50),
+      saya.peran === 'admin' ? SB.from('admin_email').select('email,nama,peran,aktif,pemilik,ditambah_oleh,dibuat').order('dibuat', { ascending: true }) : { data: [] }]);
+    const d = h[0];
+    const adaBnsp = {};
+    d.bnsp.forEach(r => { adaBnsp[r.baris] = r; });
+    const bnsp = [];
+    for (let b = CONFIG.barisBnsp.awal; b <= CONFIG.barisBnsp.akhir; b++) { const r = adaBnsp[b] || {}; bnsp.push({ baris: b, skema: kosong_(r.skema), jumlah: kosong_(r.jumlah) }); }
+    const akun = periksa_(h[2]).filter(r => r.aktif).map(r => ({ email: r.email, nama: r.pemilik ? 'Pemilik aplikasi' : kosong_(r.nama), peran: r.peran === 'pengguna' ? 'pengguna' : 'admin',
+      pemilik: !!r.pemilik, ditambah: r.pemilik ? '' : waktu_(r.dibuat) + (r.ditambah_oleh ? ' oleh ' + r.ditambah_oleh : '') }));
+    akun.sort((a, b) => (b.pemilik ? 1 : 0) - (a.pemilik ? 1 : 0));
+    return {
+      paket: d.paket.map(p => { const o = {}; CONFIG.kolomPaket.forEach(k => { o[k] = kosong_(p[k]); }); return o; }),
+      kerja: d.kerja.map(r => ({ baris: r.baris, segmen: r.segmen, program: r.program, peserta: kosong_(r.peserta), pesertaRumus: !!r.peserta_dari_paket,
+        bekerja: kosong_(r.bekerja), wirausaha: kosong_(r.wirausaha), belum: kosong_(r.belum), belumTerisi: kosong_(r.belum_terisi) })),
+      bnsp: bnsp,
+      posisiData: d.posisiData,
+      log: periksa_(h[1]).map(r => [waktu_(r.waktu, true), kosong_(r.pengguna), r.aksi, kosong_(r.rincian)]),
+      admin: akun,
+      saya: saya.email,
+      peran: saya.peran,
+      pilihan: { segmen: CONFIG.segmen, programPelatihan: CONFIG.programPelatihan }
+    };
+  },
+
+  async getDashboardData() {
+    const h = await Promise.all([bacaSemua_(), ambil_('peserta_profil', 'jenis_kelamin,pendidikan,kelompok_usia,kabupaten_nik', 'id')]);
+    const d = h[0];
+    const kerja = d.kerja.map(r => [r.segmen, r.program, kosong_(r.peserta), kosong_(r.bekerja), kosong_(r.wirausaha), kosong_(r.belum), kosong_(r.belum_terisi)]);
+    const k26 = kerja2026_(d.kerja);
+    const kerjaTahun = d.kerjaTahun.map(r => [r.tahun, r.cakupan, kosong_(r.peserta), kosong_(r.bekerja), kosong_(r.wirausaha), kosong_(r.belum), kosong_(r.belum_terisi)])
+      .concat([['2026', 'PVN', k26.peserta, k26.bekerja, k26.wirausaha, k26.belum, k26.belum_terisi]]);
+    const bnsp = d.bnsp.map(r => [kosong_(r.skema), kosong_(r.jumlah)]);
+    const antar = d.antar.filter(r => r.tahun !== '2026').map(r => [r.tahun, r.peserta, r.paket]).concat([['2026', 0, 0]]);
+    const hasil = hitungDashboard_(d.paket, h[1], kerja, kerjaTahun, bnsp, antar);
+    hasil.posisiData = d.posisiData;
+    hasil.diperbarui = waktu_(new Date().toISOString(), true);
+    return hasil;
+  },
+
+  async adminSimpanPaket(token, d) {
+    await wajibAdmin_();
+    const x = validasiPaket_(d);
+    const isi = {};
+    CONFIG.kolomPaket.slice(1).forEach(k => { isi[k] = x[k] === '' ? null : x[k]; });
+    if (d.id) {
+      const r = periksa_(await SB.from('paket').update(isi).eq('id', Number(d.id)).select('id'));
+      if (!r.length) throw new Error('Paket dengan id ' + d.id + ' tidak ditemukan.');
+    } else {
+      periksa_(await SB.from('paket').insert(isi).select('id'));
+    }
+    return api.adminAmbilData();
+  },
+  async adminHapusPaket(token, id) {
+    await wajibAdmin_();
+    const r = periksa_(await SB.from('paket').delete().eq('id', Number(id)).select('id'));
+    if (!r.length) throw new Error('Paket dengan id ' + id + ' tidak ditemukan.');
+    return api.adminAmbilData();
+  },
+  async adminSimpanKebekerjaan(token, rows) {
+    await wajibAdmin_();
+    const d = await bacaSemua_();
+    const per = {};
+    d.kerja.forEach(r => { per[r.baris] = r; });
+    const ubah = [];
+    rows.forEach(r => {
+      const b = Number(r.baris), lama = per[b];
+      if (!lama) throw new Error('Baris kebekerjaan tidak sah.');
+      const nil = ['bekerja', 'wirausaha', 'belum', 'belumTerisi'].map(k => angkaAtauKosong_(r[k], k));
+      let peserta = Number(lama.peserta) || 0;
+      const isi = { bekerja: nil[0] === '' ? null : nil[0], wirausaha: nil[1] === '' ? null : nil[1], belum: nil[2] === '' ? null : nil[2], belum_terisi: nil[3] === '' ? null : nil[3] };
+      if (!lama.peserta_dari_paket && r.peserta !== undefined && r.peserta !== '') { peserta = angkaAtauKosong_(r.peserta, 'peserta'); isi.peserta = peserta; }
+      const terisi = nil.filter(v => v !== '');
+      const jml = terisi.reduce((s, v) => s + v, 0);
+      if (terisi.length && jml !== peserta) throw new Error(lama.segmen + ' (' + lama.program + '): bekerja + wirausaha + belum bekerja + belum terisi = ' + jml + ', harus sama dengan jumlah peserta ' + peserta + '.');
+      const lamaStr = [lama.bekerja, lama.wirausaha, lama.belum, lama.belum_terisi].map(kosong_).join('/');
+      if (lamaStr !== nil.join('/') || isi.peserta !== undefined && isi.peserta !== lama.peserta) ubah.push([b, isi]);
+    });
+    for (const u of ubah) {
+      const r = periksa_(await SB.from('kebekerjaan').update(u[1]).eq('baris', u[0]).select('baris'));
+      if (!r.length) throw new Error('Baris kebekerjaan ' + u[0] + ' tidak tersimpan.');
+    }
+    return api.adminAmbilData();
+  },
+  async adminSimpanBnsp(token, rows) {
+    await wajibAdmin_();
+    const lama = {};
+    (await ambil_('bnsp', '*', 'baris')).forEach(r => { lama[r.baris] = r; });
+    const ubah = [];
+    rows.forEach(r => {
+      const b = Number(r.baris);
+      if (b < CONFIG.barisBnsp.awal || b > CONFIG.barisBnsp.akhir) throw new Error('Baris BNSP tidak sah.');
+      const skema = String(r.skema || '').trim();
+      const jumlah = skema ? angkaAtauKosong_(r.jumlah, 'jumlah sertifikat') : '';
+      if (skema && jumlah === '') throw new Error('Jumlah sertifikat untuk "' + skema + '" belum diisi.');
+      const l = lama[b] || {};
+      if (kosong_(l.skema) + '=' + kosong_(l.jumlah) !== skema + '=' + jumlah) ubah.push([b, { skema: skema || null, jumlah: jumlah === '' ? null : jumlah }]);
+    });
+    for (const u of ubah) {
+      const r = periksa_(await SB.from('bnsp').update(u[1]).eq('baris', u[0]).select('baris'));
+      if (!r.length) throw new Error('Baris BNSP ' + u[0] + ' tidak tersimpan.');
+    }
+    return api.adminAmbilData();
+  },
+  async adminSimpanPosisiData(token, teks) {
+    await wajibAdmin_();
+    const t = String(teks || '').trim();
+    if (!/^\d{1,2} \S+ \d{4}$/.test(t)) throw new Error('Tulis tanggal seperti: 16 Desember 2026');
+    const r = periksa_(await SB.from('pengaturan').update({ nilai: t }).eq('kunci', 'posisi_data').select('kunci'));
+    if (!r.length) throw new Error('Posisi data tidak tersimpan.');
+    return api.adminAmbilData();
+  },
+  async adminTambahAdmin(token, emailIsian, nama, peran) {
+    const saya = await wajibAdmin_();
+    const email = normalEmail_(emailIsian);
+    nama = String(nama || '').trim().slice(0, 80) || null;
+    peran = peran === 'pengguna' ? 'pengguna' : 'admin';
+    if (email === saya.email) throw new Error('Anda tidak bisa mengubah peran akun Anda sendiri.');
+    const ada = periksa_(await SB.from('admin_email').select('email,pemilik').eq('email', email));
+    if (ada.length && ada[0].pemilik) throw new Error('Pemilik aplikasi sudah otomatis menjadi admin.');
+    if (ada.length) {
+      const r = periksa_(await SB.from('admin_email').update({ nama: nama, peran: peran }).eq('email', email).select('email'));
+      if (!r.length) throw new Error('Akun ini tidak bisa diubah.');
+    } else {
+      periksa_(await SB.from('admin_email').insert({ email: email, nama: nama, peran: peran }).select('email'));
+    }
+    return api.adminAmbilData();
+  },
+  async adminHapusAdmin(token, emailIsian) {
+    const saya = await wajibAdmin_();
+    const email = normalEmail_(emailIsian);
+    if (email === saya.email) throw new Error('Anda tidak bisa menghapus akun Anda sendiri.');
+    const r = periksa_(await SB.from('admin_email').delete().eq('email', email).select('email'));
+    if (!r.length) throw new Error('Akun ini tidak bisa dihapus (pemilik aplikasi atau sudah tidak ada).');
+    return api.adminAmbilData();
+  }
+};
+
+// ---------- Halaman ----------
+let token = '';
+let data = null, idEdit = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = x => x === '' || x === null || x === undefined ? '' : Number(x).toLocaleString('id-ID');
+
+function pesan(teks, jenis, el) { const p = $(el || 'pesan'); p.className = 'pesan ' + jenis; p.textContent = teks; if (jenis === 'ok') setTimeout(() => p.className = 'pesan', 4000); }
+function panggil(fn, args, ok, tombol, elPesan) {
+  if (tombol) $(tombol).disabled = true;
+  Promise.resolve().then(() => api[fn].apply(null, args)).then(h => { if (tombol) $(tombol).disabled = false; ok(h); }, e => {
+    e = galat_(e);
+    if (tombol) $(tombol).disabled = false;
+    if (/Sesi habis/.test(e.message)) { token = ''; tampilMasuk(); pesan(e.message, 'galat', 'pesanMasuk'); return; }
+    pesan(e.message, 'galat', elPesan);
+  });
+}
+
+function langkah(id) { ['lgMemuat', 'lgEmail', 'lgKode'].forEach(x => $(x).style.display = x === id ? 'block' : 'none'); }
+function tampilMasuk() {
+  document.body.classList.add('lg');
+  try { const e = localStorage.getItem('emailAdmin'); if (e && !$('email').value) $('email').value = e; } catch (e) {}
+  $('masuk').style.display = 'block'; $('app').style.display = 'none'; $('keluar').style.display = 'none'; $('pengguna').textContent = '';
+  langkah('lgEmail');
+}
+function berhasil(h) {
+  token = h.token; $('kode').value = '';
+  $('pengguna').textContent = h.pengguna; $('pesanMasuk').className = 'pesan'; mulai();
+}
+function kirimKode() {
+  const e = $('email').value.trim();
+  if (!e) { pesan('Isi email dulu.', 'galat', 'pesanMasuk'); return; }
+  panggil('adminKirimKode', [e], h => {
+    $('keEmail').textContent = e; langkah('lgKode'); $('kode').focus();
+    const p = $('pesanMasuk'); p.className = 'pesan ok'; p.textContent = h.pesan;
+  }, 'tKirim', 'pesanMasuk');
+}
+function ingat() { try { if ($('ingat').checked) localStorage.setItem('emailAdmin', $('email').value.trim()); else localStorage.removeItem('emailAdmin'); } catch (e) {} }
+function verifikasi() { ingat(); panggil('adminVerifikasiKode', [$('email').value.trim(), $('kode').value], berhasil, 'tVerif', 'pesanMasuk'); }
+function gantiEmail() { $('pesanMasuk').className = 'pesan'; langkah('lgEmail'); $('email').focus(); }
+function keluar() { panggil('adminKeluar', [token], () => { token = ''; tampilMasuk(); }); }
+function mulai() {
+  document.body.classList.remove('lg');
+  $('masuk').style.display = 'none'; $('app').style.display = 'block'; $('keluar').style.display = 'inline';
+  panggil('adminAmbilData', [token], terima);
+  muatDash();
+}
+
+function terima(d) {
+  data = d;
+  const seg = ['Semua segmen'].concat(d.pilihan.segmen);
+  const pilih = $('fSegmen').value;
+  $('fSegmen').innerHTML = seg.map(s => '<option>' + esc(s) + '</option>').join('');
+  if (pilih) $('fSegmen').value = pilih;
+  $('x_program_pelatihan').innerHTML = d.pilihan.programPelatihan.map(s => '<option>' + esc(s) + '</option>').join('');
+  const uniq = k => [...new Set(d.paket.map(p => p[k]).filter(v => v && String(v).indexOf('PERLU CEK') < 0))].sort();
+  $('dProgram').innerHTML = uniq('program').map(v => '<option value="' + esc(v) + '">').join('');
+  $('dKejuruan').innerHTML = uniq('kejuruan').map(v => '<option value="' + esc(v) + '">').join('');
+  $('posisi').value = d.posisiData;
+  $('pengguna').textContent = d.saya + (d.peran === 'admin' ? ' (admin)' : ' (pengguna)');
+  document.body.classList.toggle('baca', d.peran !== 'admin');
+  isiPaket(); isiKerja(); isiBnsp(); isiAdmin(); isiLog();
+}
+
+function isiPaket() {
+  const s = $('fSegmen').value, q = $('fCari').value.toLowerCase();
+  const rows = data.paket.filter(p => (s === 'Semua segmen' || !s || p.segmen === s) &&
+    (!q || (p.lembaga + ' ' + p.program + ' ' + p.kejuruan).toLowerCase().indexOf(q) >= 0));
+  const total = rows.reduce((a, p) => a + (Number(p.peserta) || 0), 0);
+  $('ringkasPaket').textContent = rows.length + ' paket • ' + fmt(total) + ' peserta';
+  let h = '<tr><th>ID</th><th>Segmen</th><th>Pembukaan</th><th>Lembaga</th><th>Program</th><th>Kejuruan</th><th class="r">Peserta</th><th class="r">Lulus</th><th></th></tr>';
+  rows.forEach(p => {
+    h += '<tr><td>' + esc(p.id) + '</td><td>' + esc(p.segmen) + '</td><td>' + esc(p.pembukaan) + '</td><td>' + esc(p.lembaga) + '</td><td>' + esc(p.program) +
+      '</td><td>' + esc(p.kejuruan) + '</td><td class="r">' + fmt(p.peserta) + '</td><td class="r">' + fmt(p.lulus) +
+      '</td><td><button class="btn sek" onclick="bukaForm(' + Number(p.id) + ')">Ubah</button></td></tr>';
+  });
+  $('tPaket').innerHTML = h;
+}
+
+function saringSegmen(nilai) {
+  const pp = $('x_program_pelatihan').value;
+  $('x_segmen').innerHTML = data.pilihan.segmen.filter(s => s.indexOf(pp) === 0).map(s => '<option>' + esc(s) + '</option>').join('');
+  if (nilai) $('x_segmen').value = nilai;
+}
+const KOLOM = ['program_pelatihan', 'segmen', 'lembaga', 'program', 'kejuruan', 'peserta', 'lulus', 'pembukaan', 'sumber', 'catatan'];
+function bukaForm(id) {
+  idEdit = id || null; $('pesanForm').className = 'pesan';
+  const p = id ? data.paket.find(x => Number(x.id) === id) : { program_pelatihan: 'TMT ABT', segmen: $('fSegmen').value !== 'Semua segmen' ? $('fSegmen').value : '' };
+  if (p.segmen && p.segmen.indexOf('PVN') === 0) p.program_pelatihan = 'PVN';
+  KOLOM.forEach(k => { if (k !== 'segmen') $('x_' + k).value = p[k] === undefined ? '' : p[k]; });
+  saringSegmen(p.segmen);
+  $('judulForm').textContent = id ? 'Ubah paket #' + id : 'Tambah paket';
+  $('hPaket').style.display = id ? 'inline-block' : 'none';
+  $('modal').style.display = 'flex';
+}
+function tutupForm() { $('modal').style.display = 'none'; }
+function simpanPaket() {
+  const d = { id: idEdit }; KOLOM.forEach(k => d[k] = $('x_' + k).value);
+  panggil('adminSimpanPaket', [token, d], h => { tutupForm(); terima(h); pesan(idEdit ? 'Paket #' + idEdit + ' tersimpan.' : 'Paket baru tersimpan.', 'ok'); }, 'sPaket', 'pesanForm');
+}
+function hapusPaket() {
+  if (!idEdit || !confirm('Hapus paket #' + idEdit + '? Baris dihapus dari tab Data Paket dan tercatat di riwayat.')) return;
+  const id = idEdit;
+  panggil('adminHapusPaket', [token, id], h => { tutupForm(); terima(h); pesan('Paket #' + id + ' dihapus.', 'ok'); }, 'hPaket', 'pesanForm');
+}
+
+function isiKerja() {
+  let h = '<tr><th>Segmen</th><th>Program</th><th class="r">Peserta</th><th class="r">Bekerja</th><th class="r">Wirausaha</th><th class="r">Belum bekerja</th><th class="r">Belum terisi</th><th class="r">Selisih</th></tr>';
+  data.kerja.forEach((r, i) => {
+    if (!r.segmen) return;
+    const inp = (k, v) => '<input class="angka" type="number" min="0" data-i="' + i + '" data-k="' + k + '" value="' + esc(v) + '" oninput="cekKerja(' + i + ')">';
+    h += '<tr id="kr' + i + '"><td>' + esc(r.segmen) + '</td><td>' + esc(r.program) + '</td><td class="r">' +
+      (r.pesertaRumus ? fmt(r.peserta) + ' <span class="muted">(dari Data Paket)</span>' : inp('peserta', r.peserta)) + '</td><td class="r">' +
+      inp('bekerja', r.bekerja) + '</td><td class="r">' + inp('wirausaha', r.wirausaha) + '</td><td class="r">' + inp('belum', r.belum) +
+      '</td><td class="r">' + inp('belumTerisi', r.belumTerisi) + '</td><td class="r" id="ks' + i + '"></td></tr>';
+  });
+  $('tKerja').innerHTML = h;
+  data.kerja.forEach((r, i) => r.segmen && cekKerja(i));
+}
+function nilaiKerja(i) {
+  const o = { baris: data.kerja[i].baris };
+  document.querySelectorAll('#tKerja input[data-i="' + i + '"]').forEach(el => o[el.dataset.k] = el.value);
+  return o;
+}
+function cekKerja(i) {
+  const o = nilaiKerja(i), r = data.kerja[i];
+  const isi = ['bekerja', 'wirausaha', 'belum', 'belumTerisi'].filter(k => o[k] !== '');
+  const peserta = r.pesertaRumus ? Number(r.peserta) : Number(o.peserta || 0);
+  const sel = isi.length ? peserta - isi.reduce((a, k) => a + Number(o[k]), 0) : '';
+  $('ks' + i).textContent = sel === '' ? '' : sel;
+  $('kr' + i).className = sel !== '' && sel !== 0 ? 'salah' : '';
+}
+function simpanKerja() {
+  const rows = data.kerja.map((r, i) => r.segmen ? nilaiKerja(i) : null).filter(Boolean);
+  panggil('adminSimpanKebekerjaan', [token, rows], h => { terima(h); pesan('Kebekerjaan tersimpan.', 'ok'); }, 'sKerja');
+}
+
+function isiBnsp() {
+  let h = '<tr><th>Baris</th><th>Skema sertifikasi</th><th class="r">Sertifikat</th></tr>';
+  data.bnsp.forEach((r, i) => {
+    h += '<tr><td class="muted">' + r.baris + '</td><td><input data-b="' + r.baris + '" data-k="skema" value="' + esc(r.skema) + '"></td>' +
+      '<td class="r"><input class="angka" type="number" min="0" data-b="' + r.baris + '" data-k="jumlah" value="' + esc(r.jumlah) + '"></td></tr>';
+  });
+  const tot = data.bnsp.reduce((a, r) => a + (Number(r.jumlah) || 0), 0);
+  $('tBnsp').innerHTML = h + '<tr><td></td><td><b>Total</b></td><td class="r"><b>' + fmt(tot) + '</b></td></tr>';
+}
+function simpanBnsp() {
+  const rows = data.bnsp.map(r => {
+    const o = { baris: r.baris };
+    document.querySelectorAll('#tBnsp input[data-b="' + r.baris + '"]').forEach(el => o[el.dataset.k] = el.value);
+    return o;
+  });
+  panggil('adminSimpanBnsp', [token, rows], h => { terima(h); pesan('Sertifikat BNSP tersimpan.', 'ok'); }, 'sBnsp');
+}
+
+function simpanPosisi() { panggil('adminSimpanPosisiData', [token, $('posisi').value], h => { terima(h); pesan('Posisi data tersimpan.', 'ok'); }, 'sPosisi'); }
+
+function isiAdmin() {
+  let h = '<tr><th>Email</th><th>Nama / jabatan</th><th>Peran</th><th>Ditambahkan</th><th></th></tr>';
+  data.admin.forEach(r => {
+    const tombol = r.pemilik ? '<span class="muted">Pemilik</span>' : r.email === data.saya ? '<span class="muted">Anda</span>' :
+      '<button class="btn bahaya" onclick="hapusAdmin(\'' + esc(r.email) + '\')">Hapus</button>';
+    h += '<tr><td>' + esc(r.email) + '</td><td>' + esc(r.nama) + '</td><td>' + (r.peran === 'admin' ? 'Admin' : 'Pengguna') + '</td><td>' + esc(r.ditambah) + '</td><td class="r">' + tombol + '</td></tr>';
+  });
+  $('tAdmin').innerHTML = h;
+}
+function tambahAdmin() {
+  panggil('adminTambahAdmin', [token, $('aEmail').value, $('aNama').value, $('aPeran').value], h => {
+    $('aEmail').value = ''; $('aNama').value = ''; terima(h); pesan('Email didaftarkan. Ia bisa masuk dengan kode yang dikirim ke emailnya.', 'ok');
+  }, 'sAdmin');
+}
+function hapusAdmin(e) {
+  if (!confirm('Hapus ' + e + ' dari daftar akun? Sesi yang sedang terbuka ikut berakhir.')) return;
+  panggil('adminHapusAdmin', [token, e], h => { terima(h); pesan(e + ' dihapus dari daftar akun.', 'ok'); });
+}
+
+function isiLog() {
+  let h = '<tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Rincian</th></tr>';
+  data.log.forEach(r => { h += '<tr><td style="white-space:nowrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+  $('tLog').innerHTML = h;
+}
+
+// ---------- Dashboard (tab pertama) ----------
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
+Chart.defaults.font.size = 13;
+Chart.defaults.color = '#0f172a';
+const WARNA_SEG = s => s.indexOf('PVN') === 0 ? '#f08a0f' : s.indexOf('Batch III') > 0 ? '#795aee' : s.indexOf('Batch IV') > 0 ? '#0fb5a2' : '#e9466e';
+const fmtD = x => Number(x || 0).toLocaleString('id-ID');
+const pct = x => x === null || x === undefined ? '–' : (x * 100).toFixed(1).replace('.', ',') + '%';
+const grafik = {};
+
+function kotak(label, angka, ket, warna) {
+  return '<div class="box" style="background:' + warna + '"><div class="isi"><div class="label">' + label +
+    '</div><div class="angka">' + angka + '</div></div><div class="ket">' + ket + '</div></div>';
+}
+
+function batang(id, label, nilai, opsi) {
+  opsi = opsi || {};
+  if (grafik[id]) grafik[id].destroy();
+  const horizontal = opsi.horizontal !== false;
+  grafik[id] = new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: { labels: label, datasets: [{ data: nilai, backgroundColor: opsi.warna || '#2e7cf6', borderRadius: 4, maxBarThickness: 38 }] },
+    options: {
+      indexAxis: horizontal ? 'y' : 'x', maintainAspectRatio: false,
+      layout: { padding: { right: horizontal ? 40 : 0, top: horizontal ? 0 : 22 } },
+      plugins: { legend: { display: false },
+        datalabels: { anchor: 'end', align: 'end', font: { weight: 'bold', size: 13 }, formatter: v => fmtD(v) } },
+      scales: { x: { grid: { display: !horizontal }, ticks: { autoSkip: false } }, y: { grid: { display: horizontal ? false : true }, ticks: { autoSkip: false } } }
+    }
+  });
+}
+
+function tampil(d) {
+  const k = d.kpi;
+  document.getElementById('dPosisi').textContent = 'Data per ' + (d.posisiData || '-');
+  document.getElementById('dWaktu').textContent = 'Dimuat ' + d.diperbarui;
+  const seg = {}; d.segmen.forEach(s => seg[s[0]] = s);
+  const satu = (nama, ket) => seg[nama] ? seg[nama] : [nama, 0, 0];
+  const pvnPaket = d.segmen.filter(s => s[0].indexOf('PVN') === 0).reduce((a, s) => a + s[2], 0);
+  const t3 = satu('TMT ABT Batch III'), t4 = satu('TMT ABT Batch IV'), t5 = satu('TMT ABT Batch V');
+  const per = (p, n) => n ? (p / n).toFixed(1).replace('.', ',') : '0';
+  document.getElementById('kpi1').innerHTML =
+    kotak('PVN • Nominatif', fmtD(k.pvn), pvnPaket + ' paket • ' + pct(k.pvn / k.total), '#f08a0f') +
+    kotak('TMT ABT Batch III • Peserta', fmtD(t3[1]), t3[2] + ' paket • ' + per(t3[1], t3[2]) + ' per paket', '#795aee') +
+    kotak('TMT ABT Batch IV • Lulus', fmtD(t4[1]), t4[2] + ' paket • ' + per(t4[1], t4[2]) + ' per paket', '#0fb5a2') +
+    kotak('TMT ABT Batch V • Lulus', fmtD(t5[1]), t5[2] + ' paket • ' + per(t5[1], t5[2]) + ' per paket', '#e9466e');
+  document.getElementById('kpi2').innerHTML =
+    kotak('Total peserta 2026', fmtD(k.total), k.paket + ' paket • TMT ABT ' + pct(k.porsiTmt), '#273379') +
+    kotak('Alumni PVN 2026 terserap', pct(k.terserapPersen), fmtD(k.terserapJml) + ' dari ' + fmtD(k.terdata) + ' alumni yang sudah terdata', '#c97208') +
+    kotak('Sertifikat kompetensi BNSP', fmtD(k.bnsp), k.skemaBnsp + ' skema sertifikasi', '#2e7cf6') +
+    kotak('Dilatih 2024 s.d. 2026', fmtD(k.tigaTahun), k.paketTigaTahun + ' paket pelatihan dalam tiga tahun', '#5b45c9');
+
+  const p = d.profil;
+  const mamuju = (p.kabupaten.find(x => x[0] === 'Mamuju') || [0, 0])[1];
+  const terbesar = d.segmen.slice().sort((a, b) => b[1] - a[1])[0] || ['-', 0];
+  document.getElementById('j1').textContent = pct(mamuju / p.jumlahData) + ' peserta berasal dari Mamuju • Segmen terbesar: ' + terbesar[0] + ', ' + fmtD(terbesar[1]) + ' peserta';
+  const muda = p.usia.filter(u => u[0] === '< 20' || u[0] === '20–29').reduce((a, u) => a + u[1], 0);
+  document.getElementById('j2').textContent = pct(p.perempuan) + ' peserta perempuan • ' + pct(muda / p.jumlahData) + ' berusia di bawah 30 tahun';
+  const sma = (p.pendidikan.find(x => x[0] === 'SMA/SMK/MA') || [0, 0])[1];
+  document.getElementById('j3').textContent = pct(sma / p.jumlahData) + ' peserta lulusan SMA/SMK/MA • Kejuruan terbanyak: ' + (d.kejuruan[0] || ['-'])[0];
+  const tiga = d.program.slice(0, 3).reduce((a, x) => a + x[1], 0);
+  document.getElementById('j4').textContent = 'Program terbesar: ' + (d.program[0] || ['-'])[0] + ', ' + pct((d.program[0] || [0, 0])[1] / k.total) + ' peserta • Tiga program terbesar mencakup ' + pct(tiga / k.total);
+  document.getElementById('j5').textContent = 'Kebekerjaan alumni PVN 2026: ' + pct(k.terserapPersen) + ' terserap (' + fmtD(k.terserapJml) + ' dari ' + fmtD(k.terdata) + ' alumni terdata)';
+  document.getElementById('j6').textContent = 'Sertifikat BNSP: ' + fmtD(k.bnsp) + ' sertifikat pada ' + k.skemaBnsp + ' skema • Dilatih 2024 s.d. 2026: ' + fmtD(k.tigaTahun) + ' peserta';
+
+  batang('cSegmen', d.segmen.map(s => s[0]), d.segmen.map(s => s[1]), { horizontal: false, warna: d.segmen.map(s => WARNA_SEG(s[0])) });
+  batang('cKab', p.kabupaten.map(x => x[0]), p.kabupaten.map(x => x[1]), { warna: '#f08a0f' });
+  batang('cJk', p.jenisKelamin.map(x => x[0]), p.jenisKelamin.map(x => x[1]), { warna: p.jenisKelamin.map(x => x[0] === 'Perempuan' ? '#e9466e' : x[0] === 'Laki-laki' ? '#2e7cf6' : '#b8c0cc') });
+  batang('cUsia', p.usia.map(x => x[0]), p.usia.map(x => x[1]), { horizontal: false, warna: p.usia.map(x => x[0] === '20–29' ? '#2e7cf6' : '#9cc0fa') });
+  batang('cPend', p.pendidikan.map(x => x[0]), p.pendidikan.map(x => x[1]), { warna: p.pendidikan.map((x, i) => i === 4 ? '#b8c0cc' : '#0fb5a2') });
+  batang('cKej', d.kejuruan.map(x => x[0]), d.kejuruan.map(x => x[1]), { warna: '#795aee' });
+  batang('cProg', d.program.map(x => x[0]), d.program.map(x => x[1]), { warna: d.program.map((x, i) => i < 3 ? '#2e7cf6' : '#9cc0fa') });
+  batang('cBnsp', d.bnsp.map(x => x[0].length > 38 ? x[0].slice(0, 36) + '…' : x[0]), d.bnsp.map(x => x[1]), { warna: '#f6bb1a' });
+  batang('cTahun', d.tahun.map(x => x[0]), d.tahun.map(x => x[1]), { horizontal: false, warna: '#273379' });
+
+  // Kebekerjaan per batch (bertumpuk)
+  if (grafik.cKerja) grafik.cKerja.destroy();
+  const kb = d.kebekerjaan;
+  const ds = (label, key, warna) => ({ label: label, data: kb.map(o => o[key] || null), backgroundColor: warna });
+  grafik.cKerja = new Chart(document.getElementById('cKerja'), {
+    type: 'bar',
+    data: { labels: kb.map(o => o.segmen), datasets: [ds('Bekerja', 'bekerja', '#79c948'), ds('Wirausaha', 'wirausaha', '#6ea8ff'), ds('Belum bekerja', 'belum', '#f48ea8')] },
+    options: { indexAxis: 'y', maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' }, datalabels: { color: '#1d273b', font: { weight: 'bold' }, formatter: v => v ? v : '' } },
+      scales: { x: { stacked: true }, y: { stacked: true, grid: { display: false } } } }
+  });
+  let h = '<table><tr><th>Tahun</th><th>Cakupan</th><th>Peserta</th><th>Terserap</th><th>%</th></tr>';
+  d.kerjaPerTahun.forEach(r => { h += '<tr><td>' + r.tahun + '</td><td>' + r.cakupan + '</td><td>' + fmtD(r.peserta) + '</td><td>' + fmtD(r.terserap) + '</td><td>' + pct(r.persen) + '</td></tr>'; });
+  document.getElementById('dKerja').innerHTML = h + '</table>';
+
+  document.getElementById('dMuat').style.display = 'none';
+  document.getElementById('dIsi').style.display = 'block';
+}
+
+function muatDash() {
+  document.getElementById('dGalat').style.display = 'none';
+  api.getDashboardData().then(tampil, function (e) {
+    e = galat_(e);
+    if (/Sesi habis/.test(e.message)) return;
+    document.getElementById('dMuat').style.display = 'none';
+    const g = document.getElementById('dGalat'); g.style.display = 'block'; g.textContent = 'Gagal memuat data: ' + e.message;
+  });
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('aktif', x === b));
+  document.querySelectorAll('.hal').forEach(x => x.classList.toggle('aktif', x.id === 'hal-' + b.dataset.hal));
+});
+// Sesi Supabase disimpan di peramban, jadi tidak perlu masuk ulang tiap membuka halaman.
+langkah('lgMemuat'); document.body.classList.add('lg');
+SB.auth.getSession().then(r => { if (r.data && r.data.session) { token = 'supabase'; mulai(); } else tampilMasuk(); }, () => tampilMasuk());
+</script>
+</body>
+</html>
