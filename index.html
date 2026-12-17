@@ -152,11 +152,61 @@
   #hal-dash .box .angka{font-weight:800;letter-spacing:-.02em}
   #hal-dash h2{font-size:16px;font-weight:700;border-bottom:none;padding:0;margin:26px 0 12px}
   #hal-dash tr.total td{background:#f8fafc}
+  /* ===== Tampilan admin: menu samping biru tua, panel terang ===== */
+  body:not(.lg){background:linear-gradient(180deg,#0b1437,#101c4d 55%,#0a1130);background-attachment:fixed;padding-left:236px}
+  body:not(.lg)::before{content:"";position:fixed;left:236px;top:0;right:0;bottom:0;background:linear-gradient(180deg,#f5f7fd,#eef2fa);border-radius:30px 0 0 30px;z-index:-1}
+  header{max-width:none;padding:22px 30px 0}
+  header h1{font-size:24px;font-weight:800;letter-spacing:.01em;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  header h1 small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+  main{max-width:none;padding:14px 30px 40px}
+  nav{position:fixed;left:0;top:0;bottom:0;width:236px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:20px 12px;margin:0;background:none;border:none;border-radius:0;overflow-y:auto}
+  nav .merek{display:flex;align-items:center;gap:10px;color:#fff;padding:4px 8px 20px}
+  nav .merek svg{width:38px;height:38px;fill:#fff;flex:none}
+  nav .merek b{display:block;font-size:15px;font-weight:800;letter-spacing:.03em;line-height:1.15}
+  nav .merek span{display:block;font-size:13px;font-weight:800;color:#4f8dff;letter-spacing:.03em}
+  nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:#c9d3f2;font-size:14px;font-weight:600;padding:11px 14px;border-radius:12px}
+  nav button svg{width:19px;height:19px;fill:currentColor;flex:none}
+  nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+  nav button.aktif,nav button.aktif:hover{background:linear-gradient(90deg,#2f6bff,#1d3fe0);color:#fff;box-shadow:0 8px 18px -8px rgba(47,107,255,.8)}
+  nav .kutipan{margin-top:auto;padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#aab6dc;font-size:12px;line-height:1.5}
+  nav .kutipan b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+  #hal-dash .box{background:linear-gradient(135deg,var(--w),color-mix(in srgb,var(--w) 68%,#0b1437));box-shadow:0 14px 26px -14px var(--w)}
+  #hal-dash .box .isi{display:flex;align-items:center;gap:14px;padding:16px 16px 12px}
+  #hal-dash .box .bulatan{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}
+  #hal-dash .box .bulatan svg{width:26px;height:26px;fill:#fff}
+  #hal-dash .box{display:flex;flex-direction:column}
+  #hal-dash .box .isi{flex:1}
+  #hal-dash .box .label{font-size:11px}
+  #hal-dash .box .angka{font-size:32px}
+  #hal-dash .box .ket{background:rgba(0,0,0,.14);font-size:12.5px}
+  #hal-dash .atas{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--line);padding:14px 18px}
+  #hal-dash .dj{font-size:16px}
+  #hal-dash .dsub{color:var(--muted)}
+  #hal-dash .aksi{color:var(--muted)}
+  #hal-dash .btnD{background:#eef4ff;color:var(--biru)}
+  #hal-dash .btnD:hover{background:#d9e6ff}
+  #hal-dash h2{font-size:15px;color:#334155}
+  .card{border:1px solid #e9edf6}
+  @media (max-width:899.98px){
+    body:not(.lg){padding-left:0}
+    body:not(.lg)::before{left:0;top:64px;border-radius:24px 24px 0 0}
+    nav{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:10px;gap:6px;z-index:5;background:#0b1437;margin:0 -16px 14px}
+    nav .merek,nav .kutipan{display:none}
+    nav button{width:auto;white-space:nowrap;padding:9px 12px;font-size:13px}
+    header{padding:14px 16px 0;color:#fff}
+    header h1{color:#fff;font-size:18px}
+    header h1 small{display:none}
+    header .kanan{color:#c9d3f2}
+    main{padding:0 16px 30px}
+    #hal-dash .box .angka{font-size:26px}
+    #hal-dash .box .bulatan{width:40px;height:40px}
+    #hal-dash .box .bulatan svg{width:20px;height:20px}
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Dashboard Pelatihan 2026 • Satpel PVP Mamuju</h1>
+  <h1><span id="judulHal">RINGKASAN</span><small id="subHal">Kinerja pelatihan sekilas pandang</small></h1>
   <div class="kanan"><span id="pengguna"></span>
     <a href="#" id="keluar" style="display:none" onclick="keluar();return false">Keluar</a></div>
 </header>
@@ -186,13 +236,15 @@
   <div id="pesan" class="pesan"></div>
   <div id="modeBaca">Mode lihat saja. Akun Anda berperan pengguna, jadi data tidak bisa diubah.</div>
   <nav>
-    <button data-hal="dash" class="aktif">Dashboard</button>
-    <button data-hal="paket">Data paket</button>
-    <button data-hal="kerja">Kebekerjaan</button>
-    <button data-hal="bnsp">Sertifikat BNSP</button>
-    <button data-hal="atur">Pengaturan</button>
-    <button data-hal="admin">Pengguna</button>
-    <button data-hal="log">Riwayat perubahan</button>
+    <div class="merek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.900V17h2V9zM5 13.200V17c0 1.700 3.100 3 7 3s7-1.300 7-3v-3.800l-7 3.800z"/></svg><div><b>DASHBOARD</b><span>PELATIHAN 2026</span></div></div>
+    <button data-hal="dash" data-judul="Ringkasan|Kinerja pelatihan sekilas pandang" class="aktif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ringkasan</button>
+    <button data-hal="paket" data-judul="Data paket|Paket pelatihan per segmen dan lembaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg>Data paket</button>
+    <button data-hal="kerja" data-judul="Kebekerjaan|Status alumni per segmen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1zm1 3h4V6h-4z"/></svg>Kebekerjaan</button>
+    <button data-hal="bnsp" data-judul="Sertifikat BNSP|Sertifikat kompetensi per skema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 1 3.5 10.9V22l-3.5-2-3.5 2v-9.100A6 6 0 0 1 12 2zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Sertifikat BNSP</button>
+    <button data-hal="atur" data-judul="Pengaturan|Posisi data dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.500a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm9 3.5-2.2.700a7 7 0 0 1-.6 1.400l1.1 2-1.9 1.9-2-1.100a7 7 0 0 1-1.4.600L13.3 20h-2.600l-.7-2.200a7 7 0 0 1-1.4-.600l-2 1.1-1.9-1.9 1.1-2a7 7 0 0 1-.6-1.400L3 12.300v-2.600l2.2-.700a7 7 0 0 1 .6-1.400l-1.1-2 1.9-1.9 2 1.100a7 7 0 0 1 1.4-.600L10.7 2h2.600l.7 2.200a7 7 0 0 1 1.4.600l2-1.1 1.9 1.9-1.1 2a7 7 0 0 1 .6 1.400l2.2.700z"/></svg>Pengaturan</button>
+    <button data-hal="admin" data-judul="Pengguna|Kelola akun admin dan pengguna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.9 0-7 2-7 4.500V20h14v-2.500C16 15 12.9 13 9 13zm8-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm1 2.200c1.8.8 3 2.2 3 4.300V20h3v-2.500c0-2.2-2.6-3.9-6-4.300z"/></svg>Pengguna</button>
+    <button data-hal="log" data-judul="Riwayat|50 perubahan terakhir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2 9v2h8v-2zm0 4v2h8v-2z"/></svg>Riwayat perubahan</button>
+    <div class="kutipan"><b>Satpel PVP Mamuju</b>BBPVP Makassar<br>Kementerian Ketenagakerjaan RI</div>
   </nav>
 
   <section id="hal-dash" class="hal aktif">
@@ -883,9 +935,15 @@ const fmtD = x => Number(x || 0).toLocaleString('id-ID');
 const pct = x => x === null || x === undefined ? '–' : (x * 100).toFixed(1).replace('.', ',') + '%';
 const grafik = {};
 
+const IKON_KOTAK = ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.9 0-7 2-7 4.500V20h14v-2.500C16 15 12.9 13 9 13zm8-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm1 2.200c1.8.8 3 2.2 3 4.300V20h3v-2.500c0-2.2-2.6-3.9-6-4.300z',
+  'M12 3 1 9l11 6 9-4.900V17h2V9zM5 13.200V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.800l-7 3.800z',
+  'M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1zm1 3h4V6h-4z',
+  'M12 2a6 6 0 0 1 3.5 10.900V22l-3.5-2-3.5 2v-9.100A6 6 0 0 1 12 2zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'];
+let nKotak = 0;
 function kotak(label, angka, ket, warna) {
-  return '<div class="box" style="background:' + warna + '"><div class="isi"><div class="label">' + label +
-    '</div><div class="angka">' + angka + '</div></div><div class="ket">' + ket + '</div></div>';
+  const i = nKotak++, ikon = i < 4 ? (i === 0 ? IKON_KOTAK[0] : IKON_KOTAK[1]) : IKON_KOTAK[[0, 2, 3, 1][i - 4]];
+  return '<div class="box" style="--w:' + warna + '"><div class="isi"><div class="bulatan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ikon + '"/></svg></div><div><div class="label">' + label +
+    '</div><div class="angka">' + angka + '</div></div></div><div class="ket">' + ket + '</div></div>';
 }
 
 function batang(id, label, nilai, opsi) {
@@ -906,7 +964,7 @@ function batang(id, label, nilai, opsi) {
 }
 
 function tampil(d) {
-  const k = d.kpi;
+  const k = d.kpi; nKotak = 0;
   document.getElementById('dPosisi').textContent = 'Data per ' + (d.posisiData || '-');
   document.getElementById('dWaktu').textContent = 'Dimuat ' + d.diperbarui;
   const seg = {}; d.segmen.forEach(s => seg[s[0]] = s);
@@ -980,6 +1038,7 @@ function muatDash() {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('aktif', x === b));
   document.querySelectorAll('.hal').forEach(x => x.classList.toggle('aktif', x.id === 'hal-' + b.dataset.hal));
+  const j = b.dataset.judul.split('|'); $('judulHal').textContent = j[0].toUpperCase(); $('subHal').textContent = j[1]; window.scrollTo(0, 0);
 });
 // Sesi Supabase disimpan di peramban, jadi tidak perlu masuk ulang tiap membuka halaman.
 langkah('lgMemuat'); document.body.classList.add('lg');
