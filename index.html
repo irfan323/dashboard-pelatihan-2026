@@ -152,6 +152,10 @@
   #hal-dash .box .angka{font-weight:800;letter-spacing:-.02em}
   #hal-dash h2{font-size:16px;font-weight:700;border-bottom:none;padding:0;margin:26px 0 12px}
   #hal-dash tr.total td{background:#f8fafc}
+  header .kanan a{white-space:nowrap}
+  #tAdmin .btn{padding:7px 10px;font-size:12.5px}
+  #tAdmin td{padding:9px 10px}
+  .modal{z-index:30}
   /* ===== Tampilan admin: menu samping biru tua, panel terang ===== */
   body:not(.lg){background:linear-gradient(180deg,#0b1437,#101c4d 55%,#0a1130);background-attachment:fixed;padding-left:236px}
   body:not(.lg)::before{content:"";position:fixed;left:236px;top:0;right:0;bottom:0;background:linear-gradient(180deg,#f5f7fd,#eef2fa);border-radius:30px 0 0 30px;z-index:-1}
@@ -214,6 +218,7 @@
 <header>
   <button id="tMenu" aria-label="Buka menu" onclick="document.body.classList.toggle('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button><h1><span id="judulHal">RINGKASAN</span><small id="subHal">Kinerja pelatihan sekilas pandang</small></h1>
   <div class="kanan"><span id="pengguna"></span>
+    <a href="#" onclick="bukaSandi();return false">Ganti sandi</a>
     <a href="#" id="keluar" style="display:none" onclick="keluar();return false">Keluar</a></div>
 </header>
 
@@ -224,9 +229,11 @@
   <div id="lgMemuat" class="langkah kecil" style="text-align:center">Memeriksa sesi...</div>
   <div id="lgEmail" class="langkah" style="display:none">
     <div class="isian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7V18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.7l-10 6.2-10-6.2z"/></svg>
-      <input id="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email admin" onkeydown="if(event.key==='Enter')kirimKode()"></div>
-    <div class="bawah"><label class="ingat"><input type="checkbox" id="ingat" checked> Ingat saya</label></div>
-    <button class="tombolMasuk" id="tKirim" onclick="kirimKode()">KIRIM KODE</button>
+      <input id="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email admin" onkeydown="if(event.key==='Enter')$('sandi').focus()"></div>
+    <div class="isian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1zM9 7a3 3 0 0 1 6 0v2H9V7zm3 6a1.7 1.7 0 0 1 .9 3.1V18h-1.8v-1.9A1.7 1.7 0 0 1 12 13z"/></svg>
+      <input id="sandi" type="password" autocomplete="current-password" placeholder="Sandi" aria-label="Sandi" onkeydown="if(event.key==='Enter')masukSandi()"></div>
+    <div class="bawah"><label class="ingat"><input type="checkbox" id="ingat" checked> Ingat saya</label><a class="tautan" id="tKirim" onclick="kirimKode()">Masuk tanpa sandi?</a></div>
+    <button class="tombolMasuk" id="tMasuk" onclick="masukSandi()">MASUK</button>
   </div>
   <div id="lgKode" class="langkah" style="display:none">
     <div class="kecil">Kode dikirim ke <span id="keEmail"></span></div>
@@ -331,11 +338,12 @@
 
   <section id="hal-admin" class="hal card">
     <h3 style="margin:0 0 4px">Kelola pengguna</h3>
-    <p class="muted" style="margin-top:0">Hanya admin yang melihat halaman ini. Admin bisa mengubah data dan mengelola pengguna, sedangkan pengguna hanya bisa melihat. Akun yang dinonaktifkan tidak bisa masuk sampai diaktifkan lagi.</p>
+    <p class="muted" style="margin-top:0">Hanya admin yang melihat halaman ini. Admin bisa mengubah data dan mengelola pengguna, sedangkan pengguna hanya bisa melihat. Akun yang dinonaktifkan tidak bisa masuk sampai diaktifkan lagi. Sandi diatur lewat tombol Atur sandi dan tidak pernah ditampilkan.</p>
     <div class="muted" id="ringkasAkun" style="margin-bottom:10px"></div>
     <div class="baris">
       <div style="flex:1;min-width:220px"><label>Email</label><input id="aEmail" type="email" placeholder="nama@contoh.com"></div>
       <div style="width:240px"><label>Nama / jabatan (opsional)</label><input id="aNama"></div>
+      <div style="width:190px"><label>Sandi awal (opsional)</label><input id="aSandi" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></div>
       <div style="width:190px"><label>Peran</label><select id="aPeran"><option value="pengguna">Pengguna (lihat saja)</option><option value="admin">Admin (ubah data)</option></select></div>
       <button class="btn" id="sAdmin" onclick="tambahAdmin()">+ Tambah pengguna</button>
     </div>
@@ -369,6 +377,20 @@
       <button class="btn" id="sPaket" onclick="simpanPaket()">Simpan</button>
       <button class="btn sek" onclick="tutupForm()">Batal</button>
       <button class="btn bahaya" id="hPaket" style="margin-left:auto" onclick="hapusPaket()">Hapus paket</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalSandi">
+  <div class="card" style="max-width:420px">
+    <h3 style="margin-top:0" id="judulSandi">Atur sandi</h3>
+    <p class="muted" style="margin-top:0">Untuk <b id="untukSandi"></b>. Minimal 8 karakter. Sandi tidak ditampilkan lagi setelah disimpan.</p>
+    <div id="pesanSandi" class="pesan"></div>
+    <div style="margin-bottom:10px"><label>Sandi baru</label><input id="s1" type="password" autocomplete="new-password"></div>
+    <div><label>Ulangi sandi baru</label><input id="s2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')simpanSandi()"></div>
+    <div style="margin-top:14px;display:flex;gap:8px">
+      <button class="btn" id="sSandi" onclick="simpanSandi()">Simpan sandi</button>
+      <button class="btn sek" onclick="tutupSandi()">Batal</button>
     </div>
   </div>
 </div>
@@ -520,6 +542,26 @@ function hitungDashboard_(paket, peserta, kerja, kerjaTahun, bnsp, antar) {
   };
 }
 
+/** Sandi sendiri diganti lewat sesi sendiri; sandi orang lain lewat layanan kelola-sandi (hanya admin). */
+async function aturSandi_(saya, email, sandi, ulang) {
+  sandi = String(sandi || '');
+  if (sandi.length < 8) throw new Error('Sandi minimal 8 karakter.');
+  if (sandi.length > 72) throw new Error('Sandi maksimal 72 karakter.');
+  if (ulang !== undefined && sandi !== String(ulang)) throw new Error('Ulangi sandi tidak sama.');
+  if (email === saya.email) {
+    const r = await SB.auth.updateUser({ password: sandi });
+    if (r.error) throw new Error('Sandi tidak tersimpan: ' + r.error.message);
+    return;
+  }
+  if (saya.peran !== 'admin') throw new Error('Hanya admin yang bisa mengatur sandi pengguna lain.');
+  const r = await SB.functions.invoke('kelola-sandi', { body: { email: email, sandi: sandi } });
+  if (r.error) {
+    let m = '';
+    try { m = (await r.error.context.json()).galat || ''; } catch (e) {}
+    throw new Error(m || 'Layanan sandi tidak bisa dihubungi. Coba lagi.');
+  }
+}
+
 function normalEmail_(e) {
   e = String(e || '').trim().toLowerCase();
   if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) || e.length > 120) throw new Error('Format email tidak benar.');
@@ -578,6 +620,25 @@ const api = {
     const s = await sayaSiapa_();
     SB.rpc('catat_masuk').then(() => {}, () => {});
     return { token: 'supabase', pengguna: s.email };
+  },
+  async adminMasukSandi(emailIsian, sandi) {
+    const email = normalEmail_(emailIsian);
+    if (!sandi) throw new Error('Isi sandi dulu.');
+    const r = await SB.auth.signInWithPassword({ email: email, password: String(sandi) });
+    if (r.error) {
+      if (/Failed to fetch|NetworkError|Load failed/i.test(r.error.message)) throw galat_(r.error);
+      if (r.error.status === 429) throw new Error('Terlalu banyak percobaan. Coba lagi beberapa saat lagi.');
+      throw new Error('Email atau sandi salah. Bila belum punya sandi, minta admin mengaturnya atau masuk tanpa sandi.');
+    }
+    const s = await sayaSiapa_();
+    SB.rpc('catat_masuk').then(() => {}, () => {});
+    return { token: 'supabase', pengguna: s.email };
+  },
+  async adminAturSandi(token, emailIsian, sandi, ulang) {
+    const saya = await sayaSiapa_();
+    const email = normalEmail_(emailIsian);
+    await aturSandi_(saya, email, sandi, ulang);
+    return saya.peran === 'admin' ? api.adminAmbilData() : null;
   },
   async adminKeluar() { await SB.auth.signOut(); return true; },
 
@@ -698,7 +759,7 @@ const api = {
     if (!r.length) throw new Error('Posisi data tidak tersimpan.');
     return api.adminAmbilData();
   },
-  async adminTambahAdmin(token, emailIsian, nama, peran) {
+  async adminTambahAdmin(token, emailIsian, nama, peran, sandi) {
     const saya = await wajibAdmin_();
     const email = normalEmail_(emailIsian);
     nama = String(nama || '').trim().slice(0, 80) || null;
@@ -711,6 +772,10 @@ const api = {
       if (!r.length) throw new Error('Akun ini tidak bisa diubah.');
     } else {
       periksa_(await SB.from('admin_email').insert({ email: email, nama: nama, peran: peran }).select('email'));
+    }
+    if (sandi) {
+      try { await aturSandi_(saya, email, sandi); }
+      catch (e) { throw new Error('Pengguna tersimpan, tetapi sandinya belum: ' + e.message + ' Atur lagi lewat tombol Atur sandi.'); }
     }
     return api.adminAmbilData();
   },
@@ -772,6 +837,24 @@ function kirimKode() {
     $('keEmail').textContent = e; langkah('lgKode'); $('kode').focus();
     const p = $('pesanMasuk'); p.className = 'pesan ok'; p.textContent = h.pesan;
   }, 'tKirim', 'pesanMasuk');
+}
+function masukSandi() {
+  const e = $('email').value.trim(), s = $('sandi').value;
+  if (!e) { pesan('Isi email dulu.', 'galat', 'pesanMasuk'); return; }
+  ingat();
+  panggil('adminMasukSandi', [e, s], h => { $('sandi').value = ''; berhasil(h); }, 'tMasuk', 'pesanMasuk');
+}
+let emailSandi = '';
+function bukaSandi(e) {
+  emailSandi = e || (data && data.saya) || '';
+  $('judulSandi').textContent = data && emailSandi === data.saya ? 'Ganti sandi saya' : 'Atur sandi';
+  $('untukSandi').textContent = emailSandi; $('s1').value = ''; $('s2').value = ''; $('pesanSandi').className = 'pesan';
+  $('modalSandi').style.display = 'flex'; $('s1').focus();
+}
+function tutupSandi() { $('modalSandi').style.display = 'none'; $('s1').value = ''; $('s2').value = ''; }
+function simpanSandi() {
+  const e = emailSandi;
+  panggil('adminAturSandi', [token, e, $('s1').value, $('s2').value], h => { tutupSandi(); if (h) terima(h); pesan('Sandi untuk ' + e + ' tersimpan.', 'ok'); }, 'sSandi', 'pesanSandi');
 }
 function ingat() { try { if ($('ingat').checked) localStorage.setItem('emailAdmin', $('email').value.trim()); else localStorage.removeItem('emailAdmin'); } catch (e) {} }
 function verifikasi() { ingat(); panggil('adminVerifikasiKode', [$('email').value.trim(), $('kode').value], berhasil, 'tVerif', 'pesanMasuk'); }
@@ -904,7 +987,8 @@ function isiAdmin() {
       '<select style="width:150px" onchange="ubahAkun(\'' + esc(r.email) + '\',{peran:this.value})"><option value="pengguna"' + (r.peran === 'admin' ? '' : ' selected') +
       '>Pengguna</option><option value="admin"' + (r.peran === 'admin' ? ' selected' : '') + '>Admin</option></select>';
     const status = '<span class="lencana ' + (r.aktif ? 'ya' : 'tidak') + '">' + (r.aktif ? 'Aktif' : 'Nonaktif') + '</span>';
-    const tombol = r.pemilik ? '<span class="muted">Pemilik</span>' : r.email === data.saya ? '<span class="muted">Anda</span>' :
+    const bSandi = '<button class="btn sek" onclick="bukaSandi(\'' + esc(r.email) + '\')">' + (r.email === data.saya ? 'Ganti sandi saya' : 'Atur sandi') + '</button> ';
+    const tombol = r.email === data.saya ? bSandi : r.pemilik ? '<span class="muted">Pemilik</span>' : !r.aktif ? '<button class="btn sek" onclick="ubahAkun(\'' + esc(r.email) + '\',{aktif:true})">Aktifkan</button> <button class="btn bahaya" onclick="hapusAdmin(\'' + esc(r.email) + '\')">Hapus</button>' : bSandi +
       '<button class="btn sek" onclick="ubahAkun(\'' + esc(r.email) + '\',{aktif:' + (r.aktif ? 'false' : 'true') + '})">' + (r.aktif ? 'Nonaktifkan' : 'Aktifkan') + '</button> ' +
       '<button class="btn bahaya" onclick="hapusAdmin(\'' + esc(r.email) + '\')">Hapus</button>';
     h += '<tr><td>' + esc(r.email) + '</td><td>' + esc(r.nama) + '</td><td>' + peran + '</td><td>' + status + '</td><td style="white-space:nowrap">' + (esc(r.terakhir) || '<span class="muted">Belum pernah</span>') +
@@ -917,8 +1001,8 @@ function ubahAkun(e, ubah) {
   if (data) setTimeout(() => { if ($('pesan').className.indexOf('galat') >= 0) isiAdmin(); }, 1500);
 }
 function tambahAdmin() {
-  panggil('adminTambahAdmin', [token, $('aEmail').value, $('aNama').value, $('aPeran').value], h => {
-    $('aEmail').value = ''; $('aNama').value = ''; terima(h); pesan('Pengguna ditambahkan. Ia bisa masuk lewat email masuk yang dikirim ke alamatnya.', 'ok');
+  panggil('adminTambahAdmin', [token, $('aEmail').value, $('aNama').value, $('aPeran').value, $('aSandi').value], h => {
+    $('aEmail').value = ''; $('aNama').value = ''; $('aSandi').value = ''; terima(h); pesan('Pengguna ditambahkan. Ia bisa masuk dengan email dan sandi yang Anda atur.', 'ok');
   }, 'sAdmin');
 }
 function hapusAdmin(e) {
