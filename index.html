@@ -212,6 +212,7 @@
     #hal-dash .box .bulatan{width:40px;height:40px}
     #hal-dash .box .bulatan svg{width:20px;height:20px}
   }
+  body.input nav button[data-hal="admin"],body.input #hPaket{display:none!important}
   /* ===== Format dashboard serbaguna ===== */
   #hal-dash .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px 10px;align-items:center;background:#fff;border:1px solid #dfe5f0;border-top:4px solid #c00000;border-radius:10px;padding:10px 16px;margin-bottom:10px}
   #hal-dash .butir{display:flex;align-items:center;gap:9px}
@@ -355,13 +356,13 @@
 
   <section id="hal-admin" class="hal card">
     <h3 style="margin:0 0 4px">Kelola pengguna</h3>
-    <p class="muted" style="margin-top:0">Hanya admin yang melihat halaman ini. Admin bisa mengubah data dan mengelola pengguna, sedangkan pengguna hanya bisa melihat. Akun yang dinonaktifkan tidak bisa masuk sampai diaktifkan lagi. Sandi diatur lewat tombol Atur sandi dan tidak pernah ditampilkan.</p>
+    <p class="muted" style="margin-top:0">Hanya admin yang melihat halaman ini. Admin bisa semuanya. Petugas input data bisa menambah dan mengubah data, tetapi tidak menghapus paket dan tidak mengelola pengguna. Pengguna hanya bisa melihat. Akun yang dinonaktifkan tidak bisa masuk sampai diaktifkan lagi. Sandi diatur lewat tombol Atur sandi dan tidak pernah ditampilkan.</p>
     <div class="muted" id="ringkasAkun" style="margin-bottom:10px"></div>
     <div class="baris">
       <div style="flex:1;min-width:220px"><label>Email</label><input id="aEmail" type="email" placeholder="nama@contoh.com"></div>
       <div style="width:240px"><label>Nama / jabatan (opsional)</label><input id="aNama"></div>
       <div style="width:190px"><label>Sandi awal (opsional)</label><input id="aSandi" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></div>
-      <div style="width:190px"><label>Peran</label><select id="aPeran"><option value="pengguna">Pengguna (lihat saja)</option><option value="admin">Admin (ubah data)</option></select></div>
+      <div style="width:190px"><label>Peran</label><select id="aPeran"><option value="pengguna">Pengguna (lihat saja)</option><option value="input">Input data (isi dan ubah data)</option><option value="admin">Admin (semua)</option></select></div>
       <button class="btn" id="sAdmin" onclick="tambahAdmin()">+ Tambah pengguna</button>
     </div>
     <div class="tabelwrap"><table id="tAdmin"></table></div>
@@ -462,11 +463,18 @@ async function sayaSiapa_() {
   const email = String(s.user.email || '').toLowerCase();
   const r = periksa_(await SB.from('admin_email').select('email,peran,aktif').eq('email', email));
   if (!r.length || !r[0].aktif) { await SB.auth.signOut(); throw new Error('Sesi habis. Email ini tidak terdaftar sebagai admin atau pengguna.'); }
-  return { email: email, peran: r[0].peran === 'pengguna' ? 'pengguna' : 'admin' };
+  return { email: email, peran: peran_(r[0].peran) };
+}
+/** Peran yang dikenal: admin (semua), input (isi dan ubah data), pengguna (lihat saja). Nilai lain dianggap pengguna. */
+function peran_(p) { return p === 'admin' || p === 'input' ? p : 'pengguna'; }
+async function wajibTulis_() {
+  const s = await sayaSiapa_();
+  if (s.peran !== 'admin' && s.peran !== 'input') throw new Error('Akun Anda berperan pengguna (lihat saja). Data hanya bisa diubah admin atau petugas input data.');
+  return s;
 }
 async function wajibAdmin_() {
   const s = await sayaSiapa_();
-  if (s.peran !== 'admin') throw new Error('Akun Anda berperan pengguna (lihat saja). Perubahan hanya bisa dilakukan admin.');
+  if (s.peran !== 'admin') throw new Error('Hanya admin yang bisa melakukan ini.');
   return s;
 }
 
@@ -672,7 +680,7 @@ const api = {
     for (let b = CONFIG.barisBnsp.awal; b <= CONFIG.barisBnsp.akhir; b++) { const r = adaBnsp[b] || {}; bnsp.push({ baris: b, skema: kosong_(r.skema), jumlah: kosong_(r.jumlah) }); }
     const terakhir = {};
     periksa_(h[3]).forEach(r => { if (!terakhir[r.pengguna]) terakhir[r.pengguna] = waktu_(r.waktu, true); });
-    const akun = periksa_(h[2]).map(r => ({ email: r.email, aktif: !!r.aktif, terakhir: terakhir[r.email] || '', nama: r.pemilik ? 'Pemilik aplikasi' : kosong_(r.nama), peran: r.peran === 'pengguna' ? 'pengguna' : 'admin',
+    const akun = periksa_(h[2]).map(r => ({ email: r.email, aktif: !!r.aktif, terakhir: terakhir[r.email] || '', nama: r.pemilik ? 'Pemilik aplikasi' : kosong_(r.nama), peran: peran_(r.peran),
       pemilik: !!r.pemilik, ditambah: r.pemilik ? '' : waktu_(r.dibuat) + (r.ditambah_oleh ? ' oleh ' + r.ditambah_oleh : '') }));
     akun.sort((a, b) => (b.pemilik ? 1 : 0) - (a.pemilik ? 1 : 0));
     return {
@@ -705,7 +713,7 @@ const api = {
   },
 
   async adminSimpanPaket(token, d) {
-    await wajibAdmin_();
+    await wajibTulis_();
     const x = validasiPaket_(d);
     const isi = {};
     CONFIG.kolomPaket.slice(1).forEach(k => { isi[k] = x[k] === '' ? null : x[k]; });
@@ -724,7 +732,7 @@ const api = {
     return api.adminAmbilData();
   },
   async adminSimpanKebekerjaan(token, rows) {
-    await wajibAdmin_();
+    await wajibTulis_();
     const d = await bacaSemua_();
     const per = {};
     d.kerja.forEach(r => { per[r.baris] = r; });
@@ -749,7 +757,7 @@ const api = {
     return api.adminAmbilData();
   },
   async adminSimpanBnsp(token, rows) {
-    await wajibAdmin_();
+    await wajibTulis_();
     const lama = {};
     (await ambil_('bnsp', '*', 'baris')).forEach(r => { lama[r.baris] = r; });
     const ubah = [];
@@ -769,7 +777,7 @@ const api = {
     return api.adminAmbilData();
   },
   async adminSimpanPosisiData(token, teks) {
-    await wajibAdmin_();
+    await wajibTulis_();
     const t = String(teks || '').trim();
     if (!/^\d{1,2} \S+ \d{4}$/.test(t)) throw new Error('Tulis tanggal seperti: 16 Desember 2026');
     const r = periksa_(await SB.from('pengaturan').update({ nilai: t }).eq('kunci', 'posisi_data').select('kunci'));
@@ -780,7 +788,7 @@ const api = {
     const saya = await wajibAdmin_();
     const email = normalEmail_(emailIsian);
     nama = String(nama || '').trim().slice(0, 80) || null;
-    peran = peran === 'pengguna' ? 'pengguna' : 'admin';
+    peran = peran_(peran);
     if (email === saya.email) throw new Error('Anda tidak bisa mengubah peran akun Anda sendiri.');
     const ada = periksa_(await SB.from('admin_email').select('email,pemilik').eq('email', email));
     if (ada.length && ada[0].pemilik) throw new Error('Pemilik aplikasi sudah otomatis menjadi admin.');
@@ -801,7 +809,7 @@ const api = {
     const email = normalEmail_(emailIsian);
     if (email === saya.email) throw new Error('Anda tidak bisa mengubah akun Anda sendiri.');
     const isi = {};
-    if (ubah && ubah.peran !== undefined) isi.peran = ubah.peran === 'pengguna' ? 'pengguna' : 'admin';
+    if (ubah && ubah.peran !== undefined) isi.peran = peran_(ubah.peran);
     if (ubah && ubah.aktif !== undefined) isi.aktif = !!ubah.aktif;
     if (!Object.keys(isi).length) throw new Error('Tidak ada yang diubah.');
     const r = periksa_(await SB.from('admin_email').update(isi).eq('email', email).select('email'));
@@ -895,8 +903,9 @@ function terima(d) {
   $('dProgram').innerHTML = uniq('program').map(v => '<option value="' + esc(v) + '">').join('');
   $('dKejuruan').innerHTML = uniq('kejuruan').map(v => '<option value="' + esc(v) + '">').join('');
   $('posisi').value = d.posisiData;
-  $('pengguna').textContent = d.saya + (d.peran === 'admin' ? ' (admin)' : ' (pengguna)');
-  document.body.classList.toggle('baca', d.peran !== 'admin');
+  $('pengguna').textContent = d.saya + ' (' + ({ admin: 'admin', input: 'input data' }[d.peran] || 'pengguna') + ')';
+  document.body.classList.toggle('baca', d.peran === 'pengguna');
+  document.body.classList.toggle('input', d.peran === 'input');
   isiPaket(); isiKerja(); isiBnsp(); isiAdmin(); isiLog();
 }
 
@@ -996,13 +1005,13 @@ function simpanPosisi() { panggil('adminSimpanPosisiData', [token, $('posisi').v
 function isiAdmin() {
   const a = data.admin;
   $('ringkasAkun').textContent = a.length + ' akun • ' + a.filter(r => r.peran === 'admin' && r.aktif).length + ' admin aktif • ' +
-    a.filter(r => r.peran !== 'admin' && r.aktif).length + ' pengguna aktif • ' + a.filter(r => !r.aktif).length + ' nonaktif';
+    a.filter(r => r.peran === 'input' && r.aktif).length + ' input data aktif • ' + a.filter(r => r.peran === 'pengguna' && r.aktif).length + ' pengguna aktif • ' + a.filter(r => !r.aktif).length + ' nonaktif';
   let h = '<tr><th>Email</th><th>Nama / jabatan</th><th>Peran</th><th>Status</th><th>Terakhir masuk</th><th>Ditambahkan</th><th></th></tr>';
   a.forEach(r => {
     const tetap = r.pemilik || r.email === data.saya;
-    const peran = tetap ? (r.peran === 'admin' ? 'Admin' : 'Pengguna') :
-      '<select style="width:150px" onchange="ubahAkun(\'' + esc(r.email) + '\',{peran:this.value})"><option value="pengguna"' + (r.peran === 'admin' ? '' : ' selected') +
-      '>Pengguna</option><option value="admin"' + (r.peran === 'admin' ? ' selected' : '') + '>Admin</option></select>';
+    const NAMA_PERAN = { admin: 'Admin', input: 'Input data', pengguna: 'Pengguna' };
+    const peran = tetap ? NAMA_PERAN[r.peran] :
+      '<select style="width:150px" onchange="ubahAkun(\'' + esc(r.email) + '\',{peran:this.value})">' + ['pengguna', 'input', 'admin'].map(k => '<option value="' + k + '"' + (r.peran === k ? ' selected' : '') + '>' + NAMA_PERAN[k] + '</option>').join('') + '</select>';
     const status = '<span class="lencana ' + (r.aktif ? 'ya' : 'tidak') + '">' + (r.aktif ? 'Aktif' : 'Nonaktif') + '</span>';
     const bSandi = '<button class="btn sek" onclick="bukaSandi(\'' + esc(r.email) + '\')">' + (r.email === data.saya ? 'Ganti sandi saya' : 'Atur sandi') + '</button> ';
     const tombol = r.email === data.saya ? bSandi : r.pemilik ? '<span class="muted">Pemilik</span>' : !r.aktif ? '<button class="btn sek" onclick="ubahAkun(\'' + esc(r.email) + '\',{aktif:true})">Aktifkan</button> <button class="btn bahaya" onclick="hapusAdmin(\'' + esc(r.email) + '\')">Hapus</button>' : bSandi +
