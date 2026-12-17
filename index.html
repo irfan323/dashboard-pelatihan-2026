@@ -212,7 +212,7 @@
     #hal-dash .box .bulatan{width:40px;height:40px}
     #hal-dash .box .bulatan svg{width:20px;height:20px}
   }
-  body.input nav button[data-hal="admin"],body.input #hPaket{display:none!important}
+  body.input nav button[data-hal="admin"],body.input #hPaket,body.input .hProg{display:none!important}
   /* ===== Format dashboard serbaguna ===== */
   #hal-dash .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px 10px;align-items:center;background:#fff;border:1px solid #dfe5f0;border-top:4px solid #c00000;border-radius:10px;padding:10px 16px;margin-bottom:10px}
   #hal-dash .butir{display:flex;align-items:center;gap:9px}
@@ -286,8 +286,9 @@
   <nav>
     <div class="merek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.900V17h2V9zM5 13.200V17c0 1.700 3.100 3 7 3s7-1.300 7-3v-3.800l-7 3.800z"/></svg><div><b>DASHBOARD</b><span>PELATIHAN 2026</span></div></div>
     <button data-hal="dash" data-judul="Ringkasan|Kinerja pelatihan sekilas pandang" class="aktif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ringkasan</button>
-    <button data-hal="paket" data-judul="Data paket|Paket pelatihan per segmen dan lembaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg>Data paket</button>
-    <button data-hal="kerja" data-judul="Kebekerjaan|Status alumni per segmen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1zm1 3h4V6h-4z"/></svg>Kebekerjaan</button>
+    <button data-hal="paket" data-judul="Data paket|Paket pelatihan per batch, angkatan dan lembaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg>Data paket</button>
+    <button data-hal="program" data-judul="Program|Daftar pilihan program pelatihan dan kejuruan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v3H4zm5 0h11v3H9zM4 10.500h3v3H4zm5 0h11v3H9zM4 16h3v3H4zm5 0h11v3H9z"/></svg>Program</button>
+    <button data-hal="kerja" data-judul="Kebekerjaan|Status alumni per batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1zm1 3h4V6h-4z"/></svg>Kebekerjaan</button>
     <button data-hal="bnsp" data-judul="Sertifikat BNSP|Sertifikat kompetensi per skema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 1 3.5 10.9V22l-3.5-2-3.5 2v-9.100A6 6 0 0 1 12 2zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Sertifikat BNSP</button>
     <button data-hal="atur" data-judul="Pengaturan|Posisi data dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.500a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm9 3.5-2.2.700a7 7 0 0 1-.6 1.400l1.1 2-1.9 1.9-2-1.100a7 7 0 0 1-1.4.600L13.3 20h-2.600l-.7-2.200a7 7 0 0 1-1.4-.600l-2 1.1-1.9-1.9 1.1-2a7 7 0 0 1-.6-1.400L3 12.300v-2.600l2.2-.700a7 7 0 0 1 .6-1.400l-1.1-2 1.9-1.9 2 1.100a7 7 0 0 1 1.4-.600L10.7 2h2.600l.7 2.200a7 7 0 0 1 1.4.600l2-1.1 1.9 1.9-1.1 2a7 7 0 0 1 .6 1.400l2.2.700z"/></svg>Pengaturan</button>
     <button data-hal="admin" data-judul="Pengguna|Kelola akun admin dan pengguna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.9 0-7 2-7 4.500V20h14v-2.500C16 15 12.9 13 9 13zm8-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm1 2.200c1.8.8 3 2.2 3 4.300V20h3v-2.500c0-2.2-2.6-3.9-6-4.300z"/></svg>Pengguna</button>
@@ -303,7 +304,7 @@
     <div id="dIsi" style="display:none">
     <div class="strip" id="strip"></div>
     <div class="petak">
-      <div class="pn k4"><h3>Peserta per segmen</h3><div id="tSegmen"></div></div>
+      <div class="pn k4"><h3>Peserta per batch</h3><div id="tSegmen"></div></div>
       <div class="pn k2"><h3>Porsi program</h3><div class="ch pendek"><canvas id="cPorsi"></canvas></div><div class="kakiP" id="kPorsi"></div></div>
       <div class="pn k4 merah"><h3>Indikator utama</h3><div class="tiga"><div><div class="ch pendek"><canvas id="cI1"></canvas></div><span>Alumni PVN terserap</span></div><div><div class="ch pendek"><canvas id="cI2"></canvas></div><span>Peserta perempuan</span></div><div><div class="ch pendek"><canvas id="cI3"></canvas></div><span>Usia di bawah 30</span></div></div></div>
       <div class="pn k2"><h3>Asal Mamuju</h3><div class="ch pendek"><canvas id="cGauge"></canvas></div><div class="kakiP" id="kGauge"></div></div>
@@ -327,12 +328,24 @@
 
   <section id="hal-paket" class="hal card">
     <div class="baris">
-      <div style="width:220px"><label>Segmen</label><select id="fSegmen" onchange="isiPaket()"></select></div>
+      <div style="width:220px"><label>Batch</label><select id="fSegmen" onchange="isiPaket()"></select></div>
       <div style="flex:1;min-width:200px"><label>Cari lembaga / program</label><input id="fCari" oninput="isiPaket()"></div>
       <button class="btn" onclick="bukaForm()">+ Tambah paket</button>
     </div>
     <div class="muted" id="ringkasPaket" style="margin-bottom:8px"></div>
     <div class="tabelwrap"><table id="tPaket"></table></div>
+  </section>
+
+  <section id="hal-program" class="hal card">
+    <p class="muted" style="margin-top:0">Daftar ini menjadi pilihan Program saat menambah atau mengubah paket. Mengubah atau menghapus di sini tidak mengubah paket yang sudah tercatat.</p>
+    <div class="baris">
+      <div style="flex:2;min-width:220px"><label>Nama program</label><input id="gNama" maxlength="120" placeholder="mis. Peracikan Minuman Kopi"></div>
+      <div style="flex:1;min-width:180px"><label>Kejuruan</label><input id="gKejuruan" list="dKejuruan" maxlength="80" placeholder="mis. Pariwisata"></div>
+      <button class="btn" id="sProgram" onclick="simpanProgram()">+ Tambah program</button>
+      <button class="btn sek" id="bProgram" style="display:none" onclick="ubahProgram()">Batal</button>
+    </div>
+    <div class="muted" id="ringkasProgram" style="margin-bottom:8px"></div>
+    <div class="tabelwrap"><table id="tProgram"></table></div>
   </section>
 
   <section id="hal-kerja" class="hal card">
@@ -379,10 +392,12 @@
     <h3 style="margin-top:0" id="judulForm">Tambah paket</h3>
     <div id="pesanForm" class="pesan"></div>
     <div class="form">
-      <div><label>Program pelatihan</label><select id="x_program_pelatihan" onchange="saringSegmen()"></select></div>
-      <div><label>Segmen</label><select id="x_segmen"></select></div>
+      <div><label>Program pelatihan</label><select id="x_program_pelatihan"></select></div>
+      <div><label>Batch</label><input id="x_batch" list="dBatch" placeholder="mis. Batch V atau Non Batch" maxlength="30"></div>
+      <div><label>Angkatan</label><input id="x_angkatan" placeholder="mis. I atau 2" maxlength="30"></div>
+      <div></div>
       <div class="lebar"><label>Lembaga</label><input id="x_lembaga"></div>
-      <div class="lebar"><label>Program</label><input id="x_program" list="dProgram"></div>
+      <div class="lebar"><label>Program (tambah pilihan lewat menu Program)</label><select id="x_program" onchange="pilihProgram()"></select></div>
       <div class="lebar"><label>Kejuruan</label><input id="x_kejuruan" list="dKejuruan"></div>
       <div><label>Jumlah peserta</label><input id="x_peserta" type="number" min="1" max="100"></div>
       <div><label>Jumlah lulus</label><input id="x_lulus" type="number" min="0" max="100"></div>
@@ -390,7 +405,7 @@
       <div><label>Sumber</label><input id="x_sumber" placeholder="mis. Nominatif lembaga"></div>
       <div class="lebar"><label>Catatan</label><input id="x_catatan"></div>
     </div>
-    <datalist id="dProgram"></datalist><datalist id="dKejuruan"></datalist>
+    <datalist id="dBatch"></datalist><datalist id="dKejuruan"></datalist>
     <div style="margin-top:14px;display:flex;gap:8px">
       <button class="btn" id="sPaket" onclick="simpanPaket()">Simpan</button>
       <button class="btn sek" onclick="tutupForm()">Batal</button>
@@ -425,7 +440,8 @@ const CONFIG = {
            'TMT ABT Batch III', 'TMT ABT Batch IV', 'TMT ABT Batch V'],
   programPelatihan: ['PVN', 'TMT ABT'],
   urutanUsia: ['< 20', '20–29', '30–39', '40–49', '50+', 'Tidak diketahui'],
-  kolomPaket: ['id', 'program_pelatihan', 'segmen', 'pembukaan', 'lembaga', 'program', 'kejuruan', 'peserta', 'lulus', 'sumber', 'catatan']
+  batchBaku: ['Batch I', 'Batch II', 'Batch III', 'Batch IV', 'Batch V', 'Batch VI', 'Non Batch'],
+  kolomPaket: ['id', 'program_pelatihan', 'segmen', 'batch', 'angkatan', 'pembukaan', 'lembaga', 'program', 'kejuruan', 'peserta', 'lulus', 'sumber', 'catatan']
 };
 // ==================================================
 const SB = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKunci);
@@ -480,12 +496,12 @@ async function wajibAdmin_() {
 
 async function bacaSemua_() {
   const h = await Promise.all([ambil_('paket', '*', 'id'), ambil_('kebekerjaan', '*', 'baris'), ambil_('pengaturan', '*', 'kunci'),
-    ambil_('kebekerjaan_tahun', '*', 'urutan'), ambil_('bnsp', '*', 'baris'), ambil_('antar_tahun', '*', 'tahun')]);
+    ambil_('kebekerjaan_tahun', '*', 'urutan'), ambil_('bnsp', '*', 'baris'), ambil_('antar_tahun', '*', 'tahun'), ambil_('program', 'id,nama,kejuruan', 'nama')]);
   const paket = h[0], kerja = h[1], pesertaPaket = {}, pengaturan = {};
   paket.forEach(p => { pesertaPaket[p.segmen] = (pesertaPaket[p.segmen] || 0) + (Number(p.peserta) || 0); });
   kerja.forEach(r => { if (r.peserta_dari_paket) r.peserta = pesertaPaket[r.segmen] || 0; });
   h[2].forEach(r => { pengaturan[r.kunci] = r.nilai; });
-  return { paket: paket, kerja: kerja, kerjaTahun: h[3], bnsp: h[4], antar: h[5], posisiData: pengaturan.posisi_data || '' };
+  return { paket: paket, kerja: kerja, kerjaTahun: h[3], bnsp: h[4], antar: h[5], program: h[6], posisiData: pengaturan.posisi_data || '' };
 }
 
 function kerja2026_(kerja) {
@@ -600,10 +616,14 @@ function angkaAtauKosong_(v, nama) {
 }
 function validasiPaket_(d) {
   const x = {};
-  const wajib = { program_pelatihan: 'Program pelatihan', segmen: 'Segmen', lembaga: 'Lembaga', program: 'Program', kejuruan: 'Kejuruan' };
+  const wajib = { program_pelatihan: 'Program pelatihan', batch: 'Batch', lembaga: 'Lembaga', program: 'Program', kejuruan: 'Kejuruan' };
   Object.keys(wajib).forEach(k => { x[k] = String(d[k] || '').trim(); if (!x[k]) throw new Error(wajib[k] + ' wajib diisi.'); });
   if (CONFIG.programPelatihan.indexOf(x.program_pelatihan) < 0) throw new Error('Program pelatihan harus PVN atau TMT ABT.');
-  if (x.segmen.indexOf(x.program_pelatihan) !== 0) throw new Error('Segmen "' + x.segmen + '" tidak cocok dengan program pelatihan ' + x.program_pelatihan + '.');
+  x.batch = x.batch.replace(/\s+/g, ' ');
+  if (x.batch.indexOf(x.program_pelatihan + ' ') === 0) x.batch = x.batch.slice(x.program_pelatihan.length + 1);
+  if (x.batch.length > 30) throw new Error('Batch paling panjang 30 huruf.');
+  x.angkatan = String(d.angkatan || '').trim();
+  if (x.angkatan.length > 30) throw new Error('Angkatan paling panjang 30 huruf.');
   x.peserta = angkaAtauKosong_(d.peserta, 'jumlah peserta');
   if (x.peserta === '' || x.peserta < 1 || x.peserta > 100) throw new Error('Jumlah peserta harus 1 s.d. 100.');
   x.lulus = angkaAtauKosong_(d.lulus, 'jumlah lulus');
@@ -611,7 +631,7 @@ function validasiPaket_(d) {
   x.pembukaan = String(d.pembukaan || '').trim();
   x.sumber = String(d.sumber || '').trim();
   x.catatan = String(d.catatan || '').trim();
-  ['lembaga', 'program', 'kejuruan', 'sumber', 'catatan', 'pembukaan'].forEach(k => {
+  ['lembaga', 'program', 'kejuruan', 'sumber', 'catatan', 'pembukaan', 'batch', 'angkatan'].forEach(k => {
     if (/\d{10,}/.test(x[k].replace(/[\s.-]/g, ''))) throw new Error('Isian "' + k + '" berisi deretan angka panjang (seperti NIK/HP). Data pribadi tidak boleh dimasukkan.');
   });
   return x;
@@ -693,7 +713,9 @@ const api = {
       admin: akun,
       saya: saya.email,
       peran: saya.peran,
-      pilihan: { segmen: CONFIG.segmen, programPelatihan: CONFIG.programPelatihan }
+      pilihan: { segmen: CONFIG.segmen.concat([...new Set(d.paket.map(p => p.segmen))].filter(s => s && CONFIG.segmen.indexOf(s) < 0).sort()),
+        batch: CONFIG.batchBaku.concat([...new Set(d.paket.map(p => p.batch))].filter(s => s && CONFIG.batchBaku.indexOf(s) < 0).sort()),
+        program: d.program.map(r => ({ id: r.id, nama: r.nama, kejuruan: r.kejuruan })), programPelatihan: CONFIG.programPelatihan }
     };
   },
 
@@ -716,13 +738,36 @@ const api = {
     await wajibTulis_();
     const x = validasiPaket_(d);
     const isi = {};
-    CONFIG.kolomPaket.slice(1).forEach(k => { isi[k] = x[k] === '' ? null : x[k]; });
+    CONFIG.kolomPaket.slice(1).filter(k => k !== 'segmen').forEach(k => { isi[k] = x[k] === '' ? null : x[k]; });
     if (d.id) {
       const r = periksa_(await SB.from('paket').update(isi).eq('id', Number(d.id)).select('id'));
       if (!r.length) throw new Error('Paket dengan id ' + d.id + ' tidak ditemukan.');
     } else {
       periksa_(await SB.from('paket').insert(isi).select('id'));
     }
+    return api.adminAmbilData();
+  },
+  async adminSimpanProgram(token, d) {
+    await wajibTulis_();
+    const nama = String(d.nama || '').trim().replace(/\s+/g, ' '), kejuruan = String(d.kejuruan || '').trim().replace(/\s+/g, ' ');
+    if (!nama) throw new Error('Nama program wajib diisi.');
+    if (!kejuruan) throw new Error('Kejuruan wajib diisi.');
+    if (nama.length > 120 || kejuruan.length > 80) throw new Error('Nama program atau kejuruan terlalu panjang.');
+    if (/\d{10,}/.test((nama + kejuruan).replace(/[\s.-]/g, ''))) throw new Error('Isian berisi deretan angka panjang (seperti NIK/HP). Data pribadi tidak boleh dimasukkan.');
+    const ada = (await bacaSemua_()).program.find(r => r.nama.toLowerCase() === nama.toLowerCase());
+    if (ada && Number(ada.id) !== Number(d.id)) throw new Error('Program "' + ada.nama + '" sudah ada di daftar.');
+    if (d.id) {
+      const r = periksa_(await SB.from('program').update({ nama: nama, kejuruan: kejuruan }).eq('id', Number(d.id)).select('id'));
+      if (!r.length) throw new Error('Program tidak ditemukan.');
+    } else {
+      periksa_(await SB.from('program').insert({ nama: nama, kejuruan: kejuruan }).select('id'));
+    }
+    return api.adminAmbilData();
+  },
+  async adminHapusProgram(token, id) {
+    await wajibAdmin_();
+    const r = periksa_(await SB.from('program').delete().eq('id', Number(id)).select('id'));
+    if (!r.length) throw new Error('Program tidak ditemukan.');
     return api.adminAmbilData();
   },
   async adminHapusPaket(token, id) {
@@ -894,48 +939,81 @@ function mulai() {
 
 function terima(d) {
   data = d;
-  const seg = ['Semua segmen'].concat(d.pilihan.segmen);
+  const seg = ['Semua batch'].concat(d.pilihan.segmen);
   const pilih = $('fSegmen').value;
   $('fSegmen').innerHTML = seg.map(s => '<option>' + esc(s) + '</option>').join('');
   if (pilih) $('fSegmen').value = pilih;
   $('x_program_pelatihan').innerHTML = d.pilihan.programPelatihan.map(s => '<option>' + esc(s) + '</option>').join('');
   const uniq = k => [...new Set(d.paket.map(p => p[k]).filter(v => v && String(v).indexOf('PERLU CEK') < 0))].sort();
-  $('dProgram').innerHTML = uniq('program').map(v => '<option value="' + esc(v) + '">').join('');
-  $('dKejuruan').innerHTML = uniq('kejuruan').map(v => '<option value="' + esc(v) + '">').join('');
+  $('dBatch').innerHTML = d.pilihan.batch.map(v => '<option value="' + esc(v) + '">').join('');
+  $('dKejuruan').innerHTML = [...new Set(uniq('kejuruan').concat(d.pilihan.program.map(r => r.kejuruan)))].sort().map(v => '<option value="' + esc(v) + '">').join('');
   $('posisi').value = d.posisiData;
   $('pengguna').textContent = d.saya + ' (' + ({ admin: 'admin', input: 'input data' }[d.peran] || 'pengguna') + ')';
   document.body.classList.toggle('baca', d.peran === 'pengguna');
   document.body.classList.toggle('input', d.peran === 'input');
-  isiPaket(); isiKerja(); isiBnsp(); isiAdmin(); isiLog();
+  isiPaket(); isiProgram(); isiKerja(); isiBnsp(); isiAdmin(); isiLog();
 }
 
 function isiPaket() {
   const s = $('fSegmen').value, q = $('fCari').value.toLowerCase();
-  const rows = data.paket.filter(p => (s === 'Semua segmen' || !s || p.segmen === s) &&
-    (!q || (p.lembaga + ' ' + p.program + ' ' + p.kejuruan).toLowerCase().indexOf(q) >= 0));
+  const rows = data.paket.filter(p => (s === 'Semua batch' || !s || p.segmen === s) &&
+    (!q || (p.lembaga + ' ' + p.program + ' ' + p.kejuruan + ' ' + p.angkatan).toLowerCase().indexOf(q) >= 0));
   const total = rows.reduce((a, p) => a + (Number(p.peserta) || 0), 0);
   $('ringkasPaket').textContent = rows.length + ' paket • ' + fmt(total) + ' peserta';
-  let h = '<tr><th>ID</th><th>Segmen</th><th>Pembukaan</th><th>Lembaga</th><th>Program</th><th>Kejuruan</th><th class="r">Peserta</th><th class="r">Lulus</th><th></th></tr>';
+  let h = '<tr><th>ID</th><th>Batch</th><th>Angkatan</th><th>Pembukaan</th><th>Lembaga</th><th>Program</th><th>Kejuruan</th><th class="r">Peserta</th><th class="r">Lulus</th><th></th></tr>';
   rows.forEach(p => {
-    h += '<tr><td>' + esc(p.id) + '</td><td>' + esc(p.segmen) + '</td><td>' + esc(p.pembukaan) + '</td><td>' + esc(p.lembaga) + '</td><td>' + esc(p.program) +
+    h += '<tr><td>' + esc(p.id) + '</td><td>' + esc(p.segmen) + '</td><td>' + esc(p.angkatan) + '</td><td>' + esc(p.pembukaan) + '</td><td>' + esc(p.lembaga) + '</td><td>' + esc(p.program) +
       '</td><td>' + esc(p.kejuruan) + '</td><td class="r">' + fmt(p.peserta) + '</td><td class="r">' + fmt(p.lulus) +
       '</td><td><button class="btn sek" onclick="bukaForm(' + Number(p.id) + ')">Ubah</button></td></tr>';
   });
   $('tPaket').innerHTML = h;
 }
 
-function saringSegmen(nilai) {
-  const pp = $('x_program_pelatihan').value;
-  $('x_segmen').innerHTML = data.pilihan.segmen.filter(s => s.indexOf(pp) === 0).map(s => '<option>' + esc(s) + '</option>').join('');
-  if (nilai) $('x_segmen').value = nilai;
+function isiPilihanProgram(nilai) {
+  const daftar = data.pilihan.program.map(r => r.nama);
+  if (nilai && daftar.indexOf(nilai) < 0) daftar.push(nilai);
+  $('x_program').innerHTML = '<option value="">Pilih program</option>' + daftar.map(v => '<option>' + esc(v) + '</option>').join('');
+  $('x_program').value = nilai || '';
 }
-const KOLOM = ['program_pelatihan', 'segmen', 'lembaga', 'program', 'kejuruan', 'peserta', 'lulus', 'pembukaan', 'sumber', 'catatan'];
+function pilihProgram() {
+  const r = data.pilihan.program.find(x => x.nama === $('x_program').value);
+  if (r) $('x_kejuruan').value = r.kejuruan;
+}
+let idProgram = null;
+function isiProgram() {
+  const jml = {};
+  data.paket.forEach(p => { jml[p.program] = (jml[p.program] || 0) + 1; });
+  let h = '<tr><th>Program</th><th>Kejuruan</th><th class="r">Dipakai paket</th><th></th></tr>';
+  data.pilihan.program.forEach(r => {
+    h += '<tr><td>' + esc(r.nama) + '</td><td>' + esc(r.kejuruan) + '</td><td class="r">' + fmt(jml[r.nama] || 0) + '</td><td><button class="btn sek" onclick="ubahProgram(' + Number(r.id) + ')">Ubah</button> ' +
+      '<button class="btn sek hProg" onclick="hapusProgram(' + Number(r.id) + ')">Hapus</button></td></tr>';
+  });
+  $('tProgram').innerHTML = h;
+  $('ringkasProgram').textContent = data.pilihan.program.length + ' program dalam daftar pilihan';
+}
+function ubahProgram(id) {
+  const r = id ? data.pilihan.program.find(x => Number(x.id) === id) : null;
+  idProgram = r ? Number(r.id) : null;
+  $('gNama').value = r ? r.nama : ''; $('gKejuruan').value = r ? r.kejuruan : '';
+  $('sProgram').textContent = r ? 'Simpan perubahan' : '+ Tambah program';
+  $('bProgram').style.display = r ? 'inline-block' : 'none';
+  if (r) $('gNama').focus();
+}
+function simpanProgram() {
+  const id = idProgram;
+  panggil('adminSimpanProgram', [token, { id: id, nama: $('gNama').value, kejuruan: $('gKejuruan').value }], h => { terima(h); ubahProgram(); pesan(id ? 'Program diubah.' : 'Program baru ditambahkan.', 'ok'); }, 'sProgram');
+}
+function hapusProgram(id) {
+  const r = data.pilihan.program.find(x => Number(x.id) === id);
+  if (!r || !confirm('Hapus "' + r.nama + '" dari daftar pilihan program? Paket yang sudah memakai program ini tidak berubah.')) return;
+  panggil('adminHapusProgram', [token, id], h => { terima(h); ubahProgram(); pesan('Program dihapus dari daftar.', 'ok'); });
+}
+const KOLOM = ['program_pelatihan', 'batch', 'angkatan', 'lembaga', 'program', 'kejuruan', 'peserta', 'lulus', 'pembukaan', 'sumber', 'catatan'];
 function bukaForm(id) {
   idEdit = id || null; $('pesanForm').className = 'pesan';
-  const p = id ? data.paket.find(x => Number(x.id) === id) : { program_pelatihan: 'TMT ABT', segmen: $('fSegmen').value !== 'Semua segmen' ? $('fSegmen').value : '' };
-  if (p.segmen && p.segmen.indexOf('PVN') === 0) p.program_pelatihan = 'PVN';
-  KOLOM.forEach(k => { if (k !== 'segmen') $('x_' + k).value = p[k] === undefined ? '' : p[k]; });
-  saringSegmen(p.segmen);
+  const p = id ? data.paket.find(x => Number(x.id) === id) : (() => { const f = $('fSegmen').value, pp = f.indexOf('PVN') === 0 ? 'PVN' : 'TMT ABT'; return { program_pelatihan: pp, batch: f && f !== 'Semua batch' ? f.slice(pp.length + 1) : '' }; })();
+  isiPilihanProgram(p.program);
+  KOLOM.forEach(k => { $('x_' + k).value = p[k] === undefined ? '' : p[k]; });
   $('judulForm').textContent = id ? 'Ubah paket #' + id : 'Tambah paket';
   $('hPaket').style.display = id ? 'inline-block' : 'none';
   $('modal').style.display = 'flex';
@@ -952,7 +1030,7 @@ function hapusPaket() {
 }
 
 function isiKerja() {
-  let h = '<tr><th>Segmen</th><th>Program</th><th class="r">Peserta</th><th class="r">Bekerja</th><th class="r">Wirausaha</th><th class="r">Belum bekerja</th><th class="r">Belum terisi</th><th class="r">Selisih</th></tr>';
+  let h = '<tr><th>Batch</th><th>Program</th><th class="r">Peserta</th><th class="r">Bekerja</th><th class="r">Wirausaha</th><th class="r">Belum bekerja</th><th class="r">Belum terisi</th><th class="r">Selisih</th></tr>';
   data.kerja.forEach((r, i) => {
     if (!r.segmen) return;
     const inp = (k, v) => '<input class="angka" type="number" min="0" data-i="' + i + '" data-k="' + k + '" value="' + esc(v) + '" oninput="cekKerja(' + i + ')">';
@@ -1111,7 +1189,7 @@ function tampil(d) {
     butir(IKON_KOTAK[1], fmtD(k.tigaTahun), 'Dilatih 2024 s.d. 2026', NAVY);
 
   const maks = Math.max.apply(null, d.segmen.map(s => s[1]).concat([1]));
-  let t = '<table class="mini"><tr><th>Segmen</th><th>Peserta</th><th>Paket</th><th></th></tr>';
+  let t = '<table class="mini"><tr><th>Batch</th><th>Peserta</th><th>Paket</th><th></th></tr>';
   d.segmen.forEach(s => { t += '<tr><td>' + esc(s[0]) + '</td><td>' + fmtD(s[1]) + '</td><td>' + s[2] + '</td><td class="bt"><i style="width:' + Math.max(2, s[1] / maks * 100) + '%;background:' + (s[0].indexOf('PVN') === 0 ? NAVY : MERAH) + '"></i></td></tr>'; });
   document.getElementById('tSegmen').innerHTML = t + '<tr class="total"><td>Total</td><td>' + fmtD(k.total) + '</td><td>' + k.paket + '</td><td></td></tr></table>';
 
