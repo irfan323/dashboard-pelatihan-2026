@@ -103,6 +103,8 @@
   .hal{display:none}.hal.aktif{display:block}
   .modal{position:fixed;inset:0;background:rgba(29,39,59,.45);display:none;align-items:center;justify-content:center;padding:20px}
   .modal .card{max-width:860px;width:100%}
+  .lencana{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .lencana.ya{background:#dcfce7;color:#166534}.lencana.tidak{background:#e2e8f0;color:#475569}
   /* ===== Gaya Absensi Non-ASN ===== */
   :root{--page:#eef3f7;--line:#e6ebf3;--text:#0f172a;--muted:#64748b;--primary:#1d3fe0;--danger:#dc2626;
     --biru:#1d3fe0;--biru-terang:#3363ff;--hijau:#2b8727;--hijau-pucat:#f1fbef;--emas:#f5c451;--ink:#0f172a;
@@ -189,7 +191,7 @@
     <button data-hal="kerja">Kebekerjaan</button>
     <button data-hal="bnsp">Sertifikat BNSP</button>
     <button data-hal="atur">Pengaturan</button>
-    <button data-hal="admin">Akun</button>
+    <button data-hal="admin">Pengguna</button>
     <button data-hal="log">Riwayat perubahan</button>
   </nav>
 
@@ -269,12 +271,14 @@
   </section>
 
   <section id="hal-admin" class="hal card">
-    <p class="muted" style="margin-top:0">Daftarkan email yang boleh masuk. Admin bisa mengubah data dan mengelola akun, pengguna hanya bisa melihat data. Semua masuk dengan kode yang dikirim ke emailnya. Untuk mengganti peran, daftarkan ulang email yang sama dengan peran baru.</p>
+    <h3 style="margin:0 0 4px">Kelola pengguna</h3>
+    <p class="muted" style="margin-top:0">Hanya admin yang melihat halaman ini. Admin bisa mengubah data dan mengelola pengguna, sedangkan pengguna hanya bisa melihat. Akun yang dinonaktifkan tidak bisa masuk sampai diaktifkan lagi.</p>
+    <div class="muted" id="ringkasAkun" style="margin-bottom:10px"></div>
     <div class="baris">
       <div style="flex:1;min-width:220px"><label>Email</label><input id="aEmail" type="email" placeholder="nama@contoh.com"></div>
       <div style="width:240px"><label>Nama / jabatan (opsional)</label><input id="aNama"></div>
       <div style="width:190px"><label>Peran</label><select id="aPeran"><option value="pengguna">Pengguna (lihat saja)</option><option value="admin">Admin (ubah data)</option></select></div>
-      <button class="btn" id="sAdmin" onclick="tambahAdmin()">+ Daftarkan email</button>
+      <button class="btn" id="sAdmin" onclick="tambahAdmin()">+ Tambah pengguna</button>
     </div>
     <div class="tabelwrap"><table id="tAdmin"></table></div>
   </section>
@@ -522,13 +526,16 @@ const api = {
     const saya = await sayaSiapa_();
     const h = await Promise.all([bacaSemua_(),
       SB.from('log_perubahan').select('waktu,pengguna,aksi,rincian').order('waktu', { ascending: false }).limit(50),
-      saya.peran === 'admin' ? SB.from('admin_email').select('email,nama,peran,aktif,pemilik,ditambah_oleh,dibuat').order('dibuat', { ascending: true }) : { data: [] }]);
+      saya.peran === 'admin' ? SB.from('admin_email').select('email,nama,peran,aktif,pemilik,ditambah_oleh,dibuat').order('dibuat', { ascending: true }) : { data: [] },
+      saya.peran === 'admin' ? SB.from('log_perubahan').select('pengguna,waktu').eq('aksi', 'Masuk').order('waktu', { ascending: false }).limit(300) : { data: [] }]);
     const d = h[0];
     const adaBnsp = {};
     d.bnsp.forEach(r => { adaBnsp[r.baris] = r; });
     const bnsp = [];
     for (let b = CONFIG.barisBnsp.awal; b <= CONFIG.barisBnsp.akhir; b++) { const r = adaBnsp[b] || {}; bnsp.push({ baris: b, skema: kosong_(r.skema), jumlah: kosong_(r.jumlah) }); }
-    const akun = periksa_(h[2]).filter(r => r.aktif).map(r => ({ email: r.email, nama: r.pemilik ? 'Pemilik aplikasi' : kosong_(r.nama), peran: r.peran === 'pengguna' ? 'pengguna' : 'admin',
+    const terakhir = {};
+    periksa_(h[3]).forEach(r => { if (!terakhir[r.pengguna]) terakhir[r.pengguna] = waktu_(r.waktu, true); });
+    const akun = periksa_(h[2]).map(r => ({ email: r.email, aktif: !!r.aktif, terakhir: terakhir[r.email] || '', nama: r.pemilik ? 'Pemilik aplikasi' : kosong_(r.nama), peran: r.peran === 'pengguna' ? 'pengguna' : 'admin',
       pemilik: !!r.pemilik, ditambah: r.pemilik ? '' : waktu_(r.dibuat) + (r.ditambah_oleh ? ' oleh ' + r.ditambah_oleh : '') }));
     akun.sort((a, b) => (b.pemilik ? 1 : 0) - (a.pemilik ? 1 : 0));
     return {
@@ -646,6 +653,18 @@ const api = {
     } else {
       periksa_(await SB.from('admin_email').insert({ email: email, nama: nama, peran: peran }).select('email'));
     }
+    return api.adminAmbilData();
+  },
+  async adminUbahAkun(token, emailIsian, ubah) {
+    const saya = await wajibAdmin_();
+    const email = normalEmail_(emailIsian);
+    if (email === saya.email) throw new Error('Anda tidak bisa mengubah akun Anda sendiri.');
+    const isi = {};
+    if (ubah && ubah.peran !== undefined) isi.peran = ubah.peran === 'pengguna' ? 'pengguna' : 'admin';
+    if (ubah && ubah.aktif !== undefined) isi.aktif = !!ubah.aktif;
+    if (!Object.keys(isi).length) throw new Error('Tidak ada yang diubah.');
+    const r = periksa_(await SB.from('admin_email').update(isi).eq('email', email).select('email'));
+    if (!r.length) throw new Error('Akun ini tidak bisa diubah (pemilik aplikasi atau sudah tidak ada).');
     return api.adminAmbilData();
   },
   async adminHapusAdmin(token, emailIsian) {
@@ -816,17 +835,31 @@ function simpanBnsp() {
 function simpanPosisi() { panggil('adminSimpanPosisiData', [token, $('posisi').value], h => { terima(h); pesan('Posisi data tersimpan.', 'ok'); }, 'sPosisi'); }
 
 function isiAdmin() {
-  let h = '<tr><th>Email</th><th>Nama / jabatan</th><th>Peran</th><th>Ditambahkan</th><th></th></tr>';
-  data.admin.forEach(r => {
+  const a = data.admin;
+  $('ringkasAkun').textContent = a.length + ' akun • ' + a.filter(r => r.peran === 'admin' && r.aktif).length + ' admin aktif • ' +
+    a.filter(r => r.peran !== 'admin' && r.aktif).length + ' pengguna aktif • ' + a.filter(r => !r.aktif).length + ' nonaktif';
+  let h = '<tr><th>Email</th><th>Nama / jabatan</th><th>Peran</th><th>Status</th><th>Terakhir masuk</th><th>Ditambahkan</th><th></th></tr>';
+  a.forEach(r => {
+    const tetap = r.pemilik || r.email === data.saya;
+    const peran = tetap ? (r.peran === 'admin' ? 'Admin' : 'Pengguna') :
+      '<select style="width:150px" onchange="ubahAkun(\'' + esc(r.email) + '\',{peran:this.value})"><option value="pengguna"' + (r.peran === 'admin' ? '' : ' selected') +
+      '>Pengguna</option><option value="admin"' + (r.peran === 'admin' ? ' selected' : '') + '>Admin</option></select>';
+    const status = '<span class="lencana ' + (r.aktif ? 'ya' : 'tidak') + '">' + (r.aktif ? 'Aktif' : 'Nonaktif') + '</span>';
     const tombol = r.pemilik ? '<span class="muted">Pemilik</span>' : r.email === data.saya ? '<span class="muted">Anda</span>' :
+      '<button class="btn sek" onclick="ubahAkun(\'' + esc(r.email) + '\',{aktif:' + (r.aktif ? 'false' : 'true') + '})">' + (r.aktif ? 'Nonaktifkan' : 'Aktifkan') + '</button> ' +
       '<button class="btn bahaya" onclick="hapusAdmin(\'' + esc(r.email) + '\')">Hapus</button>';
-    h += '<tr><td>' + esc(r.email) + '</td><td>' + esc(r.nama) + '</td><td>' + (r.peran === 'admin' ? 'Admin' : 'Pengguna') + '</td><td>' + esc(r.ditambah) + '</td><td class="r">' + tombol + '</td></tr>';
+    h += '<tr><td>' + esc(r.email) + '</td><td>' + esc(r.nama) + '</td><td>' + peran + '</td><td>' + status + '</td><td style="white-space:nowrap">' + (esc(r.terakhir) || '<span class="muted">Belum pernah</span>') +
+      '</td><td>' + esc(r.ditambah) + '</td><td class="r" style="white-space:nowrap">' + tombol + '</td></tr>';
   });
   $('tAdmin').innerHTML = h;
 }
+function ubahAkun(e, ubah) {
+  panggil('adminUbahAkun', [token, e, ubah], h => { terima(h); pesan(ubah.aktif === undefined ? 'Peran ' + e + ' diubah.' : e + (ubah.aktif ? ' diaktifkan.' : ' dinonaktifkan.'), 'ok'); });
+  if (data) setTimeout(() => { if ($('pesan').className.indexOf('galat') >= 0) isiAdmin(); }, 1500);
+}
 function tambahAdmin() {
   panggil('adminTambahAdmin', [token, $('aEmail').value, $('aNama').value, $('aPeran').value], h => {
-    $('aEmail').value = ''; $('aNama').value = ''; terima(h); pesan('Email didaftarkan. Ia bisa masuk dengan kode yang dikirim ke emailnya.', 'ok');
+    $('aEmail').value = ''; $('aNama').value = ''; terima(h); pesan('Pengguna ditambahkan. Ia bisa masuk lewat email masuk yang dikirim ke alamatnya.', 'ok');
   }, 'sAdmin');
 }
 function hapusAdmin(e) {
