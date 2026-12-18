@@ -213,6 +213,19 @@
     #hal-dash .box .bulatan svg{width:20px;height:20px}
   }
   body.input nav button[data-hal="admin"],body.input #hPaket,body.input .hProg{display:none!important}
+  body.baca #app .btn.tetap{display:inline-block}
+  th.urut{cursor:pointer;user-select:none;white-space:nowrap}th.urut:hover{color:#1d3fe0}
+  tr.jumlah td{font-weight:700;background:#f8fafc;border-top:2px solid #e2e8f0;position:sticky;bottom:0}
+  #hal-dash .aksi{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  @page{size:A4 landscape;margin:8mm}
+  @media print{
+    html,body{background:#fff!important}
+    nav,#tMenu,header,.aksi,#pesan,#modeBaca,.modal{display:none!important}
+    body,#app,main{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;box-shadow:none!important;border-radius:0!important;background:#fff!important}
+    .hal:not(#hal-dash){display:none!important}#hal-dash{display:block!important}
+    #hal-dash .pn,#hal-dash .strip,#hal-dash .atas{break-inside:avoid;box-shadow:none!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
   /* ===== Format dashboard serbaguna ===== */
   #hal-dash .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px 10px;align-items:center;background:#fff;border:1px solid #dfe5f0;border-top:4px solid #c00000;border-radius:10px;padding:10px 16px;margin-bottom:10px}
   #hal-dash .butir{display:flex;align-items:center;gap:9px}
@@ -298,7 +311,7 @@
 
   <section id="hal-dash" class="hal aktif">
     <div class="atas"><div><div class="dj">Dashboard PVN dan TMT ABT 2026</div><div class="dsub">Satpel PVP Mamuju, BBPVP Makassar • Kementerian Ketenagakerjaan RI • <span id="dPosisi">Data per …</span></div></div>
-      <div class="aksi"><span id="dWaktu"></span><button class="btnD" onclick="muatDash()">Muat ulang</button></div></div>
+      <div class="aksi"><span id="dWaktu"></span><button class="btnD" onclick="window.print()">Cetak / PDF</button><button class="btnD" onclick="muatDash()">Muat ulang</button></div></div>
     <div id="dMuat">Memuat data…</div>
     <div id="dGalat"></div>
     <div id="dIsi" style="display:none">
@@ -331,6 +344,7 @@
       <div style="width:220px"><label>Batch</label><select id="fSegmen" onchange="isiPaket()"></select></div>
       <div style="flex:1;min-width:200px"><label>Cari lembaga / program</label><input id="fCari" oninput="isiPaket()"></div>
       <button class="btn" onclick="bukaForm()">+ Tambah paket</button>
+      <button class="btn sek tetap" id="uPaket" onclick="unduhPaket()">Unduh CSV</button>
     </div>
     <div class="muted" id="ringkasPaket" style="margin-bottom:8px"></div>
     <div class="tabelwrap"><table id="tPaket"></table></div>
@@ -954,19 +968,45 @@ function terima(d) {
   isiPaket(); isiProgram(); isiKerja(); isiBnsp(); isiAdmin(); isiLog();
 }
 
+let urutPaket = { k: 'id', naik: true }, barisPaket = [];
+const KOLOM_TABEL = [['id', 'ID', 1], ['segmen', 'Batch'], ['angkatan', 'Angkatan'], ['pembukaan', 'Pembukaan'], ['lembaga', 'Lembaga'], ['program', 'Program'], ['kejuruan', 'Kejuruan'], ['peserta', 'Peserta', 1], ['lulus', 'Lulus', 1]];
+function urutkanPaket(k) { urutPaket = { k: k, naik: urutPaket.k === k ? !urutPaket.naik : true }; isiPaket(); }
 function isiPaket() {
   const s = $('fSegmen').value, q = $('fCari').value.toLowerCase();
   const rows = data.paket.filter(p => (s === 'Semua batch' || !s || p.segmen === s) &&
     (!q || (p.lembaga + ' ' + p.program + ' ' + p.kejuruan + ' ' + p.angkatan).toLowerCase().indexOf(q) >= 0));
+  const kol = KOLOM_TABEL.find(c => c[0] === urutPaket.k) || KOLOM_TABEL[0], arah = urutPaket.naik ? 1 : -1;
+  rows.sort((a, b) => {
+    const x = a[kol[0]], y = b[kol[0]];
+    if (x === '' || y === '') return x === y ? Number(a.id) - Number(b.id) : (x === '' ? 1 : -1);
+    const c = kol[2] ? Number(x) - Number(y) : String(x).localeCompare(String(y), 'id', { numeric: true });
+    return (c || Number(a.id) - Number(b.id)) * arah;
+  });
+  barisPaket = rows;
   const total = rows.reduce((a, p) => a + (Number(p.peserta) || 0), 0);
-  $('ringkasPaket').textContent = rows.length + ' paket • ' + fmt(total) + ' peserta';
-  let h = '<tr><th>ID</th><th>Batch</th><th>Angkatan</th><th>Pembukaan</th><th>Lembaga</th><th>Program</th><th>Kejuruan</th><th class="r">Peserta</th><th class="r">Lulus</th><th></th></tr>';
+  const lulus = rows.reduce((a, p) => a + (Number(p.lulus) || 0), 0);
+  const adaLulus = rows.some(p => p.lulus !== '');
+  $('ringkasPaket').textContent = rows.length + ' paket • ' + fmt(total) + ' peserta' + (adaLulus ? ' • ' + fmt(lulus) + ' lulus' : '');
+  let h = '<tr>' + KOLOM_TABEL.map(c => '<th class="urut' + (c[2] ? ' r' : '') + '" onclick="urutkanPaket(\'' + c[0] + '\')" title="Klik untuk mengurutkan">' + c[1] +
+    (urutPaket.k === c[0] ? (urutPaket.naik ? ' ▲' : ' ▼') : '') + '</th>').join('') + '<th></th></tr>';
   rows.forEach(p => {
     h += '<tr><td>' + esc(p.id) + '</td><td>' + esc(p.segmen) + '</td><td>' + esc(p.angkatan) + '</td><td>' + esc(p.pembukaan) + '</td><td>' + esc(p.lembaga) + '</td><td>' + esc(p.program) +
       '</td><td>' + esc(p.kejuruan) + '</td><td class="r">' + fmt(p.peserta) + '</td><td class="r">' + fmt(p.lulus) +
       '</td><td><button class="btn sek" onclick="bukaForm(' + Number(p.id) + ')">Ubah</button></td></tr>';
   });
+  if (rows.length) h += '<tr class="jumlah"><td colspan="7">Jumlah ' + rows.length + ' paket</td><td class="r">' + fmt(total) + '</td><td class="r">' + (adaLulus ? fmt(lulus) : '') + '</td><td></td></tr>';
+  else h += '<tr><td colspan="10" class="muted" style="text-align:center;padding:22px">Tidak ada paket yang cocok dengan saringan.</td></tr>';
   $('tPaket').innerHTML = h;
+}
+function unduhPaket() {
+  const sel = v => { let t = String(v === null || v === undefined ? '' : v); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  const kepala = ['ID', 'Program pelatihan', 'Batch', 'Angkatan', 'Pembukaan', 'Lembaga', 'Program', 'Kejuruan', 'Peserta', 'Lulus'];
+  const kunci = ['id', 'program_pelatihan', 'batch', 'angkatan', 'pembukaan', 'lembaga', 'program', 'kejuruan', 'peserta', 'lulus'];
+  const isi = [kepala.map(sel).join(';')].concat(barisPaket.map(p => kunci.map(k => sel(p[k])).join(';'))).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + isi], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'Data paket pelatihan 2026 (' + barisPaket.length + ' paket).csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 function isiPilihanProgram(nilai) {
