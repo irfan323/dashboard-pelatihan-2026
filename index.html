@@ -214,6 +214,9 @@
   }
   body.input nav button[data-hal="admin"],body.input #hPaket,body.input .hProg{display:none!important}
   body.baca #app .btn.tetap{display:inline-block}
+  #hal-dash[data-saring="PVN"] .hanyaSemua,#hal-dash[data-saring="TMT ABT"] .hanyaSemua,#hal-dash[data-saring="TMT ABT"] .hanyaPvn{display:none!important}
+  #hal-dash select.btnD{appearance:auto;padding:6px 8px;width:auto;flex:none}
+  #hal-dash[data-saring="PVN"] .petak>.k4,#hal-dash[data-saring="TMT ABT"] .petak>.k4{grid-column:span 5}
   th.urut{cursor:pointer;user-select:none;white-space:nowrap}th.urut:hover{color:#1d3fe0}
   tr.jumlah td{font-weight:700;background:#f8fafc;border-top:2px solid #e2e8f0;position:sticky;bottom:0}
   #hal-dash .aksi{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -310,16 +313,16 @@
   </nav>
 
   <section id="hal-dash" class="hal aktif">
-    <div class="atas"><div><div class="dj">Dashboard PVN dan TMT ABT 2026</div><div class="dsub">Satpel PVP Mamuju, BBPVP Makassar • Kementerian Ketenagakerjaan RI • <span id="dPosisi">Data per …</span></div></div>
-      <div class="aksi"><span id="dWaktu"></span><button class="btnD" onclick="window.print()">Cetak / PDF</button><button class="btnD" onclick="muatDash()">Muat ulang</button></div></div>
+    <div class="atas"><div><div class="dj" id="dJudul">Dashboard PVN dan TMT ABT 2026</div><div class="dsub">Satpel PVP Mamuju, BBPVP Makassar • Kementerian Ketenagakerjaan RI • <span id="dPosisi">Data per …</span></div></div>
+      <div class="aksi"><span id="dWaktu"></span><select id="dSaring" class="btnD" aria-label="Saring program pelatihan" onchange="muatDash()"><option value="">Semua program</option><option>PVN</option><option>TMT ABT</option></select><button class="btnD" onclick="window.print()">Cetak / PDF</button><button class="btnD" onclick="muatDash()">Muat ulang</button></div></div>
     <div id="dMuat">Memuat data…</div>
     <div id="dGalat"></div>
     <div id="dIsi" style="display:none">
     <div class="strip" id="strip"></div>
     <div class="petak">
       <div class="pn k4"><h3>Peserta per batch</h3><div id="tSegmen"></div></div>
-      <div class="pn k2"><h3>Porsi program</h3><div class="ch pendek"><canvas id="cPorsi"></canvas></div><div class="kakiP" id="kPorsi"></div></div>
-      <div class="pn k4 merah"><h3>Indikator utama</h3><div class="tiga"><div><div class="ch pendek"><canvas id="cI1"></canvas></div><span>Alumni PVN terserap</span></div><div><div class="ch pendek"><canvas id="cI2"></canvas></div><span>Peserta perempuan</span></div><div><div class="ch pendek"><canvas id="cI3"></canvas></div><span>Usia di bawah 30</span></div></div></div>
+      <div class="pn k2 hanyaSemua"><h3>Porsi program</h3><div class="ch pendek"><canvas id="cPorsi"></canvas></div><div class="kakiP" id="kPorsi"></div></div>
+      <div class="pn k4 merah"><h3>Indikator utama</h3><div class="tiga"><div class="hanyaPvn"><div class="ch pendek"><canvas id="cI1"></canvas></div><span>Alumni PVN terserap</span></div><div><div class="ch pendek"><canvas id="cI2"></canvas></div><span>Peserta perempuan</span></div><div><div class="ch pendek"><canvas id="cI3"></canvas></div><span>Usia di bawah 30</span></div></div></div>
       <div class="pn k2"><h3>Asal Mamuju</h3><div class="ch pendek"><canvas id="cGauge"></canvas></div><div class="kakiP" id="kGauge"></div></div>
 
       <div class="pn k3 merah"><h3>Asal kabupaten</h3><div class="ch"><canvas id="cKab"></canvas></div></div>
@@ -330,10 +333,10 @@
       <div class="pn k6"><h3>10 program dengan peserta terbanyak</h3><div class="ch tinggi"><canvas id="cProg"></canvas></div></div>
       <div class="pn k6 merah"><h3>10 kejuruan terbanyak</h3><div class="ch tinggi"><canvas id="cKej"></canvas></div></div>
 
-      <div class="pn k3 merah"><h3>Kebekerjaan PVN 2026 per batch</h3><div class="ch"><canvas id="cKerja"></canvas></div></div>
-      <div class="pn k3"><h3>Kebekerjaan per tahun</h3><div id="dKerja"></div></div>
-      <div class="pn k3 merah"><h3>Sertifikat BNSP per skema</h3><div class="ch"><canvas id="cBnsp"></canvas></div></div>
-      <div class="pn k3"><h3>Peserta per tahun</h3><div class="ch"><canvas id="cTahun"></canvas></div></div>
+      <div class="pn k3 merah hanyaPvn"><h3>Kebekerjaan PVN 2026 per batch</h3><div class="ch"><canvas id="cKerja"></canvas></div></div>
+      <div class="pn k3 hanyaSemua"><h3>Kebekerjaan per tahun</h3><div id="dKerja"></div></div>
+      <div class="pn k3 merah hanyaSemua"><h3>Sertifikat BNSP per skema</h3><div class="ch"><canvas id="cBnsp"></canvas></div></div>
+      <div class="pn k3 hanyaSemua"><h3>Peserta per tahun</h3><div class="ch"><canvas id="cTahun"></canvas></div></div>
     </div>
     <p class="catatan" id="sumber">Hanya angka agregat. Tidak memuat nama, NIK, nomor HP, email, atau alamat peserta. Terserap = bekerja + wirausaha dari alumni yang sudah terdata.</p>
     </div>
@@ -733,9 +736,15 @@ const api = {
     };
   },
 
-  async getDashboardData() {
-    const h = await Promise.all([bacaSemua_(), ambil_('peserta_profil', 'jenis_kelamin,pendidikan,kelompok_usia,kabupaten_nik', 'id')]);
+  async getDashboardData(saring) {
+    saring = CONFIG.programPelatihan.indexOf(saring) >= 0 ? saring : '';
+    const h = await Promise.all([bacaSemua_(), ambil_('peserta_profil', 'program_pelatihan,jenis_kelamin,pendidikan,kelompok_usia,kabupaten_nik', 'id')]);
     const d = h[0];
+    if (saring) {
+      d.paket = d.paket.filter(r => r.program_pelatihan === saring);
+      d.kerja = d.kerja.filter(r => String(r.segmen || '').indexOf(saring + ' ') === 0);
+      h[1] = h[1].filter(r => r.program_pelatihan === saring);
+    }
     const kerja = d.kerja.map(r => [r.segmen, r.program, kosong_(r.peserta), kosong_(r.bekerja), kosong_(r.wirausaha), kosong_(r.belum), kosong_(r.belum_terisi)]);
     const k26 = kerja2026_(d.kerja);
     const kerjaTahun = d.kerjaTahun.map(r => [r.tahun, r.cakupan, kosong_(r.peserta), kosong_(r.bekerja), kosong_(r.wirausaha), kosong_(r.belum), kosong_(r.belum_terisi)])
@@ -744,6 +753,7 @@ const api = {
     const antar = d.antar.filter(r => r.tahun !== '2026').map(r => [r.tahun, r.peserta, r.paket]).concat([['2026', 0, 0]]);
     const hasil = hitungDashboard_(d.paket, h[1], kerja, kerjaTahun, bnsp, antar);
     hasil.posisiData = d.posisiData;
+    hasil.saring = saring;
     hasil.diperbarui = waktu_(new Date().toISOString(), true);
     return hasil;
   },
@@ -1219,14 +1229,18 @@ function donat(id, nilai, warna, teks, opsi) {
 }
 function tampil(d) {
   const k = d.kpi, p = d.profil;
+  const sr = d.saring || '';
+  document.getElementById('hal-dash').dataset.saring = sr;
+  document.getElementById('dJudul').textContent = 'Dashboard ' + (sr || 'PVN dan TMT ABT') + ' 2026';
   document.getElementById('dPosisi').textContent = 'Data per ' + (d.posisiData || '-');
   document.getElementById('dWaktu').textContent = 'Dimuat ' + d.diperbarui;
   const butir = (ikon, angka, label, warna) => '<div class="butir"><svg viewBox="0 0 24 24" style="fill:' + warna + '" aria-hidden="true"><path d="' + ikon + '"/></svg><div><b>' + angka + '</b><span>' + label + '</span></div></div>';
   document.getElementById('strip').innerHTML =
-    butir(IKON_KOTAK[0], fmtD(k.total), 'Peserta 2026', NAVY) + butir(IKON_KOTAK[1], fmtD(k.paket), 'Paket pelatihan', MERAH) +
-    butir(IKON_KOTAK[0], fmtD(k.pvn), 'Peserta PVN', NAVY) + butir(IKON_KOTAK[0], fmtD(k.tmt), 'Peserta TMT ABT', MERAH) +
-    butir(IKON_KOTAK[2], pct(k.terserapPersen), 'Alumni PVN terserap', NAVY) + butir(IKON_KOTAK[3], fmtD(k.bnsp), 'Sertifikat BNSP', MERAH) +
-    butir(IKON_KOTAK[1], fmtD(k.tigaTahun), 'Dilatih 2024 s.d. 2026', NAVY);
+    butir(IKON_KOTAK[0], fmtD(k.total), 'Peserta ' + (sr ? sr + ' ' : '') + '2026', NAVY) + butir(IKON_KOTAK[1], fmtD(k.paket), 'Paket pelatihan', MERAH) +
+    (sr ? butir(IKON_KOTAK[0], pct(p.perempuan), 'Peserta perempuan', NAVY) + butir(IKON_KOTAK[1], fmtD(d.segmen.length), 'Batch', MERAH) + butir(IKON_KOTAK[1], fmtD(k.paket ? Math.round(k.total / k.paket) : 0), 'Rata-rata peserta per paket', NAVY)
+      : butir(IKON_KOTAK[0], fmtD(k.pvn), 'Peserta PVN', NAVY) + butir(IKON_KOTAK[0], fmtD(k.tmt), 'Peserta TMT ABT', MERAH)) +
+    (sr === 'TMT ABT' ? '' : butir(IKON_KOTAK[2], pct(k.terserapPersen), 'Alumni PVN terserap', NAVY)) +
+    (sr ? '' : butir(IKON_KOTAK[3], fmtD(k.bnsp), 'Sertifikat BNSP', MERAH) + butir(IKON_KOTAK[1], fmtD(k.tigaTahun), 'Dilatih 2024 s.d. 2026', NAVY));
 
   const maks = Math.max.apply(null, d.segmen.map(s => s[1]).concat([1]));
   let t = '<table class="mini"><tr><th>Batch</th><th>Peserta</th><th>Paket</th><th></th></tr>';
@@ -1276,7 +1290,7 @@ function tampil(d) {
 
 function muatDash() {
   document.getElementById('dGalat').style.display = 'none';
-  api.getDashboardData().then(tampil, function (e) {
+  api.getDashboardData(document.getElementById('dSaring').value).then(tampil, function (e) {
     e = galat_(e);
     if (/Sesi habis/.test(e.message)) return;
     document.getElementById('dMuat').style.display = 'none';
