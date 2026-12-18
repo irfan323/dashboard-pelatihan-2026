@@ -262,6 +262,58 @@
   #hal-dash .atas{border-radius:10px;margin-bottom:10px;padding:10px 16px}
   @media (max-width:1250px){#hal-dash .k2,#hal-dash .k3{grid-column:span 6}#hal-dash .k4,#hal-dash .k6{grid-column:span 12}}
   @media (max-width:640px){#hal-dash .k2,#hal-dash .k3{grid-column:span 12}#hal-dash .strip{gap:10px 16px}#hal-dash .strip{grid-template-columns:1fr 1fr}#pengguna{display:none}header .kanan{gap:6px}header a{padding:7px 9px}}
+
+  /* ===== Tampilan lebih halus ===== */
+  html{scroll-behavior:smooth}
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  @keyframes naik{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes muncul{from{opacity:0}to{opacity:1}}
+  @keyframes membesar{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes kilau{from{background-position:200% 0}to{background-position:-200% 0}}
+  .hal.aktif{animation:naik .32s cubic-bezier(.22,.8,.3,1) both}
+  .card{border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -18px rgba(15,23,42,.18)}
+  #hal-dash .petak{gap:14px}
+  #hal-dash .pn{border-radius:16px;border-color:#e8edf5;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 26px -18px rgba(15,23,42,.22);transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .25s;animation:naik .45s cubic-bezier(.22,.8,.3,1) both}
+  #hal-dash .pn:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 18px 36px -18px rgba(15,23,42,.3)}
+  #hal-dash .pn:nth-child(2){animation-delay:.04s}#hal-dash .pn:nth-child(3){animation-delay:.08s}#hal-dash .pn:nth-child(4){animation-delay:.12s}
+  #hal-dash .pn:nth-child(n+5){animation-delay:.16s}#hal-dash .pn:nth-child(n+9){animation-delay:.22s}#hal-dash .pn:nth-child(n+11){animation-delay:.28s}
+  #hal-dash .pn h3{padding:9px 14px;font-size:12.5px;background:linear-gradient(90deg,#1f3864,#2a4a85)}
+  #hal-dash .pn.merah h3{background:linear-gradient(90deg,#c00000,#d83a2e)}
+  #hal-dash .strip{border-radius:16px;border-color:#e8edf5;border-top-width:3px;padding:12px 12px;margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));box-shadow:0 10px 26px -20px rgba(15,23,42,.25);animation:naik .4s cubic-bezier(.22,.8,.3,1) both}
+  #hal-dash .strip .butir{border-radius:12px;padding:4px 2px;transition:background .2s,transform .2s}
+  #hal-dash .strip .butir:hover{background:#f5f8ff;transform:translateY(-1px)}
+  #hal-dash .atas{border-radius:16px;margin-bottom:14px;padding:14px 18px;border-color:#e8edf5}
+  #hal-dash .btnD{border-radius:10px;transition:background .2s,transform .15s,box-shadow .2s}
+  #hal-dash .btnD:hover{background:#e1ebff}
+  #hal-dash table.mini tr{transition:background .15s}
+  nav button{transition:background .22s,color .22s,transform .18s,box-shadow .22s}
+  nav button:hover{transform:translateX(3px)}
+  nav button.aktif:hover{transform:none}
+  nav button svg{transition:transform .22s}
+  nav button:hover svg{transform:scale(1.12)}
+  button.btn{transition:background .2s,transform .15s,box-shadow .2s,opacity .2s}
+  button.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(29,63,224,.5)}
+  button.btn:active:not(:disabled),#hal-dash .btnD:active,nav button:active{transform:scale(.97)}
+  button.btn:disabled{opacity:.6}
+  header a{transition:background .2s,color .2s}
+  input:not([type=checkbox]),select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
+  input:not([type=checkbox]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(29,63,224,.12)}
+  td{transition:background .15s}
+  .tabelwrap{border-radius:16px;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+  .tabelwrap::-webkit-scrollbar{width:8px;height:8px}.tabelwrap::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+  .pesan.ok,.pesan.galat{animation:naik .28s cubic-bezier(.22,.8,.3,1) both}
+  .modal{animation:muncul .2s ease both;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .modal .card{animation:membesar .28s cubic-bezier(.22,.8,.3,1) both;max-height:92vh;overflow:auto}
+  #masuk{animation:muncul .5s ease both}
+  #dMuat{padding:6px 0 30px;text-align:left}
+  #dMuat span{display:block;text-align:center;font-size:12.5px;margin-top:14px}
+  .rangka{height:150px;border-radius:16px;background:linear-gradient(90deg,#eef2f8 25%,#f8fafd 50%,#eef2f8 75%);background-size:200% 100%;animation:kilau 1.4s linear infinite;flex:1}
+  .rangka.r1{height:64px;margin-bottom:14px}
+  .rangka-baris{display:flex;gap:14px;margin-bottom:14px}
+  @media (max-width:899.98px){nav{transition:transform .32s cubic-bezier(.22,.8,.3,1),box-shadow .32s!important}#tirai{animation:muncul .25s ease both}}
+  @media (max-width:640px){.rangka-baris .rangka:nth-child(n+3){display:none}#hal-dash .pn:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  @media print{*,*::before,*::after{animation:none!important;transition:none!important}#hal-dash .pn{box-shadow:none!important}}
 </style>
 </head>
 <body>
@@ -315,7 +367,7 @@
   <section id="hal-dash" class="hal aktif">
     <div class="atas"><div><div class="dj" id="dJudul">Dashboard PVN dan TMT ABT 2026</div><div class="dsub">Satpel PVP Mamuju, BBPVP Makassar • Kementerian Ketenagakerjaan RI • <span id="dPosisi">Data per …</span></div></div>
       <div class="aksi"><span id="dWaktu"></span><select id="dSaring" class="btnD" aria-label="Saring program pelatihan" onchange="muatDash()"><option value="">Semua program</option><option>PVN</option><option>TMT ABT</option></select><button class="btnD" onclick="window.print()">Cetak / PDF</button><button class="btnD" onclick="muatDash()">Muat ulang</button></div></div>
-    <div id="dMuat">Memuat data…</div>
+    <div id="dMuat" aria-label="Memuat data"><div class="rangka r1"></div><div class="rangka-baris"><div class="rangka"></div><div class="rangka"></div><div class="rangka"></div></div><div class="rangka-baris"><div class="rangka"></div><div class="rangka"></div><div class="rangka"></div><div class="rangka"></div></div><span>Memuat data…</span></div>
     <div id="dGalat"></div>
     <div id="dIsi" style="display:none">
     <div class="strip" id="strip"></div>
@@ -1218,6 +1270,7 @@ const tengah = { id: 'tengah', afterDraw(ch) {
 } };
 Chart.register(tengah);
 Chart.defaults.locale = 'id-ID';
+Chart.defaults.animation.duration = 900; Chart.defaults.animation.easing = 'easeOutQuart';
 function donat(id, nilai, warna, teks, opsi) {
   opsi = opsi || {};
   if (grafik[id]) grafik[id].destroy();
