@@ -72,7 +72,8 @@
   #masuk .pemisah:before,#masuk .pemisah:after{content:"";flex:1;border-top:1px solid rgba(255,255,255,.3)}
   #masuk .pesan{border-radius:12px;font-size:12px;margin:14px 0 0}
   #masuk .catatanMasuk{text-align:center;margin:22px 0 0;opacity:.8}
-  body.baca #app .btn,body.baca #sPaket,body.baca #hPaket,body.baca nav button[data-hal="admin"]{display:none}
+  body.baca #app .btn,body.baca #sPaket,body.baca #hPaket,body.baca nav button[data-hal="admin"],body.baca nav button[data-hal="unggah"]{display:none}
+  body.input .hProf{display:none!important}
   body.baca #hal-kerja input,body.baca #hal-bnsp input,body.baca #hal-atur input{pointer-events:none;background:#f4f6fa}
   #modeBaca{display:none;background:#fff8e1;color:#7a5b00;padding:10px 14px;border-radius:6px;margin-bottom:12px}
   body.baca #modeBaca{display:block}
@@ -215,6 +216,16 @@
   body.input nav button[data-hal="admin"],body.input #hPaket,body.input .hProg{display:none!important}
   body.baca #app .btn.tetap{display:inline-block}
   #hal-dash .k12{grid-column:span 12}
+  .kotakAman{background:#eef6ee;border:1px solid #cfe5cd;color:#24561f;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+  .subjudul{font-size:15px;margin:22px 0 8px}
+  .nomKartu{border:1px solid #e3e8f0;border-radius:14px;padding:14px 16px;margin:6px 0 4px;background:#fbfcfe}
+  .nomKartu .judulNom{font-weight:700;font-size:15px;margin-bottom:4px}
+  .nomGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  .nomGrid div{background:#fff;border:1px solid #edf0f5;border-radius:10px;padding:8px 10px;font-size:12.5px}
+  .nomGrid b{display:block;font-size:12px;color:#667382;margin-bottom:4px;font-weight:600}
+  .nomPeringatan{color:#9a5b00;font-size:13px;margin:4px 0}
+  @media (max-width:900px){.nomGrid{grid-template-columns:1fr 1fr}}
+  .lencana.kuning{color:#9a5b00;background:#fff3d6}.lencana.abu{color:#667382;background:#eef1f5}
   #hal-dash .duaKolom{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:10px 14px 12px}
   #hal-dash .duaKolom table.mini td.bt{width:30%}
   #hal-dash .duaKolom table.mini td:first-child{white-space:normal}
@@ -361,6 +372,7 @@
     <div class="merek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.900V17h2V9zM5 13.200V17c0 1.700 3.100 3 7 3s7-1.300 7-3v-3.800l-7 3.800z"/></svg><div><b>DASHBOARD</b><span>PELATIHAN 2026</span></div></div>
     <button data-hal="dash" data-judul="Ringkasan|Kinerja pelatihan sekilas pandang" class="aktif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ringkasan</button>
     <button data-hal="paket" data-judul="Data paket|Paket pelatihan per batch, angkatan dan lembaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg>Data paket</button>
+    <button data-hal="unggah" data-judul="Unggah nominatif|Isi profil peserta per paket dari berkas Excel, tanpa menyimpan data pribadi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3v6h-4V8H7zM5 16h2v3h10v-3h2v5H5z"/></svg>Unggah nominatif</button>
     <button data-hal="program" data-judul="Program|Daftar pilihan program pelatihan dan kejuruan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v3H4zm5 0h11v3H9zM4 10.500h3v3H4zm5 0h11v3H9zM4 16h3v3H4zm5 0h11v3H9z"/></svg>Program</button>
     <button data-hal="kerja" data-judul="Kebekerjaan|Status alumni per batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1zm1 3h4V6h-4z"/></svg>Kebekerjaan</button>
     <button data-hal="bnsp" data-judul="Sertifikat BNSP|Sertifikat kompetensi per skema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 1 3.5 10.9V22l-3.5-2-3.5 2v-9.100A6 6 0 0 1 12 2zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Sertifikat BNSP</button>
@@ -411,6 +423,20 @@
     </div>
     <div class="muted" id="ringkasPaket" style="margin-bottom:8px"></div>
     <div class="tabelwrap"><table id="tPaket"></table></div>
+  </section>
+
+  <section id="hal-unggah" class="hal card">
+    <div class="kotakAman">Berkas dibaca di browser Anda dan tidak dikirim. Yang disimpan hanya jenis kelamin, pendidikan, kelompok usia, dan kabupaten (dari 4 angka awal NIK) per peserta. Nama, NIK, nomor HP, email, dan alamat tidak pernah disimpan.</div>
+    <div class="baris">
+      <div style="min-width:180px"><label>Batch</label><select id="uBatch" onchange="isiUnggah()"></select></div>
+      <div style="flex:2;min-width:260px"><label>Paket</label><select id="uPkt" onchange="hasilNom = null; tampilNom()"></select></div>
+      <div style="flex:2;min-width:240px"><label>Berkas nominatif (.xlsx, .xls, .ods, .csv)</label><input type="file" id="uBerkas" accept=".xlsx,.xls,.xlsm,.ods,.csv" onchange="bacaBerkas()"></div>
+    </div>
+    <div class="pesan" id="pesanUnggah"></div>
+    <div id="uHasil"></div>
+    <h3 class="subjudul">Status profil per paket <span class="muted" id="uRingkas"></span></h3>
+    <div class="tabelwrap"><table id="tUnggah"></table></div>
+    <p class="muted">Berkas Word atau PDF belum bisa dibaca. Buka berkasnya, salin tabel ke Excel, lalu simpan sebagai .xlsx. Google Sheets: File, Download, Microsoft Excel.</p>
   </section>
 
   <section id="hal-program" class="hal card">
@@ -790,7 +816,10 @@ const api = {
     const h = await Promise.all([bacaSemua_(),
       SB.from('log_perubahan').select('waktu,pengguna,aksi,rincian').order('waktu', { ascending: false }).limit(50),
       saya.peran === 'admin' ? SB.from('admin_email').select('email,nama,peran,aktif,pemilik,ditambah_oleh,dibuat').order('dibuat', { ascending: true }) : { data: [] },
-      saya.peran === 'admin' ? SB.from('log_perubahan').select('pengguna,waktu').eq('aksi', 'Masuk').order('waktu', { ascending: false }).limit(300) : { data: [] }]);
+      saya.peran === 'admin' ? SB.from('log_perubahan').select('pengguna,waktu').eq('aksi', 'Masuk').order('waktu', { ascending: false }).limit(300) : { data: [] },
+      ambil_('peserta_profil', 'paket_id,segmen', 'id')]);
+    const profilPaket = {}, segmenLama = {};
+    h[4].forEach(r => { if (r.paket_id) profilPaket[r.paket_id] = (profilPaket[r.paket_id] || 0) + 1; else segmenLama[r.segmen] = (segmenLama[r.segmen] || 0) + 1; });
     const d = h[0];
     const adaBnsp = {};
     d.bnsp.forEach(r => { adaBnsp[r.baris] = r; });
@@ -811,6 +840,8 @@ const api = {
       admin: akun,
       saya: saya.email,
       peran: saya.peran,
+      profilPaket: profilPaket,
+      segmenLama: segmenLama,
       pilihan: { segmen: CONFIG.segmen.concat([...new Set(d.paket.map(p => p.segmen))].filter(s => s && CONFIG.segmen.indexOf(s) < 0).sort()),
         batch: CONFIG.batchBaku.concat([...new Set(d.paket.map(p => p.batch))].filter(s => s && CONFIG.batchBaku.indexOf(s) < 0).sort()),
         program: d.program.map(r => ({ id: r.id, nama: r.nama, kejuruan: r.kejuruan })), programPelatihan: CONFIG.programPelatihan }
@@ -869,6 +900,18 @@ const api = {
     } else {
       periksa_(await SB.from('program').insert({ nama: nama, kejuruan: kejuruan }).select('id'));
     }
+    return api.adminAmbilData();
+  },
+  async adminUnggahProfil(token, paketId, profil) {
+    await wajibTulis_();
+    if (!Array.isArray(profil) || !profil.length) throw new Error('Belum ada peserta yang terbaca dari berkas.');
+    const bersih = profil.map(p => ({ jenis_kelamin: p.jenis_kelamin, pendidikan: p.pendidikan, kelompok_usia: p.kelompok_usia, kabupaten_nik: p.kabupaten_nik }));
+    periksa_(await SB.rpc('unggah_profil', { p_paket: Number(paketId), p_baris: bersih }));
+    return api.adminAmbilData();
+  },
+  async adminHapusProfil(token, paketId) {
+    await wajibAdmin_();
+    periksa_(await SB.rpc('hapus_profil_paket', { p_paket: Number(paketId) }));
     return api.adminAmbilData();
   },
   async adminHapusProgram(token, id) {
@@ -984,6 +1027,118 @@ const api = {
   }
 };
 
+// ===== Pembaca nominatif (berjalan di browser; data pribadi tidak pernah dikirim) =====
+const NOM_KAB = { '7601': 'Pasangkayu', '7602': 'Mamuju', '7603': 'Mamasa', '7604': 'Polewali Mandar', '7605': 'Majene', '7606': 'Mamuju Tengah' };
+function nomTeks_(v) { return v === null || v === undefined ? '' : String(v).replace(/\s+/g, ' ').trim(); }
+function nomKunci_(v) { return nomTeks_(v).toLowerCase().replace(/[^a-z\/]/g, ''); }
+function nomNik_(v) {
+  if (typeof v === 'number') return isFinite(v) ? Math.round(v).toString() : '';
+  let t = nomTeks_(v);
+  if (/^\d(\.\d+)?e\+\d+$/i.test(t.replace(',', '.'))) { const n = Number(t.replace(',', '.')); return isFinite(n) ? Math.round(n).toString() : ''; }
+  return t.replace(/\D/g, '');
+}
+function nomJk_(v, nik) {
+  const t = nomKunci_(v);
+  if (/^(l|lk|laki|lakilaki|pria)$/.test(t) || /laki|pria/.test(t)) return { nilai: 'Laki-laki' };
+  if (/^(p|pr|pr\/|perempuan|wanita)$/.test(t) || /perempuan|wanita/.test(t)) return { nilai: 'Perempuan' };
+  if (nik.length === 16) { const h = Number(nik.slice(6, 8)); if (h >= 41 && h <= 71) return { nilai: 'Perempuan', dariNik: 1 }; if (h >= 1 && h <= 31) return { nilai: 'Laki-laki', dariNik: 1 }; }
+  return { nilai: 'Tidak tercatat' };
+}
+function nomPendidikan_(v) {
+  const t = nomTeks_(v).toUpperCase().replace(/[\s.\-']/g, '');
+  if (!t || t === '-') return 'Tidak tercatat';
+  if (/^(S3|DOKTOR)/.test(t)) return 'S3';
+  if (/^(S2|MAGISTER|PASCA)/.test(t)) return 'S2';
+  if (/^(D4|DIV|DIPLOMAIV|STR)/.test(t)) return 'D4';
+  if (/^(S1|SARJANA|STRATA1)/.test(t) || /^S(PD|E|H|KOM|SOS|T|IP|AK|KM|KEP|FARM|PI|AG|HUT|STP)$/.test(t)) return 'S1';
+  if (/^(D3|DIII|DIPLOMAIII|AMD)/.test(t)) return 'D3';
+  if (/^(D2|DII|DIPLOMAII)/.test(t)) return 'D2';
+  if (/^(D1|DI|DIPLOMAI)$/.test(t)) return 'D1';
+  if (/SMP|MTS|SLTP|PAKETB/.test(t)) return 'SMP';
+  if (/SMA|SMK|SMU|SLTA|STM|SMEA|PAKETC|^MA|^SNK/.test(t)) return 'SMA/SMK/MA';
+  if (/^SD|^MI$|PAKETA|^SR$/.test(t)) return 'SD';
+  return 'Lainnya';
+}
+function nomTahun_(v, nik) {
+  let y = null;
+  if (v instanceof Date && !isNaN(v)) y = v.getFullYear();
+  else if (typeof v === 'number') { if (v >= 1900 && v <= 2100) y = v; else if (v > 3000 && v < 80000) y = new Date(Math.round((v - 25569) * 864e5)).getUTCFullYear(); }
+  else {
+    const t = nomTeks_(v), m = t.match(/(19[2-9]\d|20[0-3]\d)(?!.*(19[2-9]\d|20[0-3]\d))/);
+    if (m) y = Number(m[1]);
+    else { const d = t.match(/\d{1,2}[\/\- ]+(\d{1,2}|[A-Za-z]{3,})[\/\- ]+(\d{2})\s*$/); if (d) { const yy = Number(d[2]); y = yy <= (new Date().getFullYear() % 100) ? 2000 + yy : 1900 + yy; } }
+  }
+  if (y) return { nilai: y };
+  if (nik.length === 16) { const yy = Number(nik.slice(10, 12)); return { nilai: yy <= (new Date().getFullYear() % 100) ? 2000 + yy : 1900 + yy, dariNik: 1 }; }
+  return { nilai: null };
+}
+function nomUsia_(y) {
+  if (!y) return 'Tidak diketahui';
+  const u = new Date().getFullYear() - y;
+  if (u < 10 || u > 90) return 'Tidak diketahui';
+  return u < 20 ? '< 20' : u < 30 ? '20–29' : u < 40 ? '30–39' : u < 50 ? '40–49' : '50+';
+}
+function nomKab_(nik) {
+  if (nik.length < 4) return 'Tidak diketahui';
+  if (NOM_KAB[nik.slice(0, 4)]) return NOM_KAB[nik.slice(0, 4)];
+  return nik.slice(0, 2) === '76' ? 'Tidak diketahui' : 'Luar Sulbar';
+}
+/** Cari tabel nominatif dalam satu lembar (array baris). Mengembalikan null bila tidak ada. */
+function nomLembar_(rows) {
+  let h = -1, kol = {};
+  for (let i = 0; i < Math.min(rows.length, 40) && h < 0; i++) {
+    const r = rows[i] || [], k = r.map(nomKunci_);
+    const nik = k.findIndex(x => x === 'nik' || x === 'noktp' || x === 'nomorindukkependudukan');
+    if (nik < 0) continue;
+    h = i; kol.nik = nik;
+    kol.nama = k.findIndex(x => /^nama/.test(x));
+    kol.jk = k.findIndex(x => /^(l\/p|lp|jk|jeniskelamin|l\/|kelamin)/.test(x));
+    kol.pend = k.findIndex(x => /pendidikan|ijazah|ijasah/.test(x));
+    kol.tgl = k.findIndex(x => /tanggallahir|tgllahir|tgl\/lahir|ttl|lahir/.test(x) && !/^tempatlahir$/.test(x));
+    if (kol.tgl < 0) kol.tgl = k.findIndex(x => /lahir/.test(x));
+    if (kol.jk < 0 || kol.pend < 0) { const r2 = (rows[i + 1] || []).map(nomKunci_); // judul dua baris
+      if (kol.jk < 0) kol.jk = r2.findIndex(x => /^(l\/p|lp|jk|l)$/.test(x));
+      if (kol.pend < 0) kol.pend = r2.findIndex(x => /pendidikan|ijazah/.test(x)); }
+  }
+  if (h < 0) return null;
+  let lembaga = '', program = '';
+  for (let i = 0; i < h; i++) { const r = (rows[i] || []).map(nomTeks_);
+    r.forEach((c, j) => { const isi = () => (r.slice(j + 1).find(x => x && x !== ':') || '').replace(/^:\s*/, '') || c.replace(/^[^:]*:\s*/, '');
+      if (!lembaga && /^lembaga/i.test(c)) lembaga = isi(); if (!program && /^program pelatihan/i.test(c)) program = isi(); }); }
+  const profil = [], catatan = { jkNik: 0, tahunNik: 0, tanpaPend: 0, tanpaUsia: 0, tanpaKab: 0 };
+  for (let i = h + 1; i < rows.length; i++) {
+    const r = rows[i] || [], nama = kol.nama >= 0 ? nomTeks_(r[kol.nama]) : '', nik = nomNik_(r[kol.nik]);
+    if (!nama && nik.length < 4) { if (profil.length && !r.some(x => nomTeks_(x))) break; if (profil.length) break; continue; }
+    if (/^(nama|keterangan|jumlah|mengetahui)/i.test(nama) || /^keterangan/i.test(nomTeks_(r[0]) + nomTeks_(r[1]))) { if (profil.length) break; continue; }
+    if (/^\d{1,2}$/.test(nama) && !nik) continue; // baris nomor kolom
+    const jk = nomJk_(kol.jk >= 0 ? r[kol.jk] : '', nik), th = nomTahun_(kol.tgl >= 0 ? r[kol.tgl] : '', nik);
+    const pend = kol.pend >= 0 ? nomPendidikan_(r[kol.pend]) : 'Tidak tercatat';
+    const p = { jenis_kelamin: jk.nilai, pendidikan: pend, kelompok_usia: nomUsia_(th.nilai), kabupaten_nik: nomKab_(nik) };
+    catatan.jkNik += jk.dariNik || 0; catatan.tahunNik += th.dariNik || 0;
+    if (pend === 'Tidak tercatat') catatan.tanpaPend++; if (p.kelompok_usia === 'Tidak diketahui') catatan.tanpaUsia++; if (p.kabupaten_nik === 'Tidak diketahui') catatan.tanpaKab++;
+    profil.push(p);
+  }
+  return profil.length ? { profil: profil, catatan: catatan, lembaga: lembaga.slice(0, 120), program: program.slice(0, 120), kolomPend: kol.pend >= 0 } : null;
+}
+/** Baca buku kerja SheetJS: pilih lembar bernama "nominatif" bila ada, selain itu lembar pertama yang berisi tabel. */
+function bacaNominatif(wb) {
+  const nama = wb.SheetNames.slice().sort((a, b) => (/nominatif/i.test(b) ? 1 : 0) - (/nominatif/i.test(a) ? 1 : 0));
+  for (const n of nama) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' });
+    const h = nomLembar_(rows);
+    if (h) { h.lembar = n; return h; }
+  }
+  throw new Error('Tabel nominatif tidak ditemukan. Pastikan ada kolom berjudul NIK di salah satu lembar.');
+}
+let xlsxSiap_ = null;
+function muatXlsx_() {
+  if (window.XLSX) return Promise.resolve();
+  if (!xlsxSiap_) xlsxSiap_ = new Promise((ok, gagal) => { const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = () => { xlsxSiap_ = null; gagal(new Error('Pustaka pembaca Excel gagal dimuat. Periksa koneksi internet.')); };
+    document.head.appendChild(s); });
+  return xlsxSiap_;
+}
+
 // ---------- Halaman ----------
 let token = '';
 let data = null, idEdit = null;
@@ -1064,7 +1219,7 @@ function terima(d) {
   $('pengguna').textContent = d.saya + ' (' + ({ admin: 'admin', input: 'input data' }[d.peran] || 'pengguna') + ')';
   document.body.classList.toggle('baca', d.peran === 'pengguna');
   document.body.classList.toggle('input', d.peran === 'input');
-  isiPaket(); isiProgram(); isiKerja(); isiBnsp(); isiAdmin(); isiLog();
+  isiPaket(); isiProgram(); isiUnggah(); isiKerja(); isiBnsp(); isiAdmin(); isiLog();
 }
 
 let urutPaket = { k: 'id', naik: true }, barisPaket = [];
@@ -1253,6 +1408,74 @@ function hapusAdmin(e) {
   panggil('adminHapusAdmin', [token, e], h => { terima(h); pesan(e + ' dihapus dari daftar akun.', 'ok'); });
 }
 
+let hasilNom = null;
+function isiUnggah() {
+  const segs = data.pilihan.segmen.filter(sg => data.paket.some(p => p.segmen === sg));
+  const pilih = $('uBatch').value || 'TMT ABT Batch IV';
+  $('uBatch').innerHTML = segs.map(sg => '<option>' + esc(sg) + '</option>').join('');
+  $('uBatch').value = segs.indexOf(pilih) >= 0 ? pilih : segs[0] || '';
+  const sg = $('uBatch').value, pkt = data.paket.filter(p => p.segmen === sg), lama = data.segmenLama[sg] || 0;
+  const pPilih = $('uPkt').value;
+  $('uPkt').innerHTML = pkt.map(p => '<option value="' + Number(p.id) + '">#' + Number(p.id) + ' ' + esc(p.lembaga) + ', ' + esc(p.program) + ' (' + fmt(p.peserta) + ' peserta' + (data.profilPaket[p.id] ? ', profil ' + data.profilPaket[p.id] : ', belum ada profil') + ')</option>').join('');
+  if (pkt.some(p => String(p.id) === pPilih)) $('uPkt').value = pPilih;
+  let h = '<tr><th>ID</th><th>Lembaga</th><th>Program</th><th class="r">Peserta</th><th class="r">Profil</th><th></th></tr>', isi = 0, prof = 0;
+  pkt.forEach(p => { const n = data.profilPaket[p.id] || 0; if (n) isi++; prof += n;
+    h += '<tr><td>' + Number(p.id) + '</td><td>' + esc(p.lembaga) + '</td><td>' + esc(p.program) + '</td><td class="r">' + fmt(p.peserta) + '</td><td class="r">' +
+      (n ? fmt(n) + (Number(p.peserta) && n !== Number(p.peserta) ? ' <span class="lencana kuning">beda</span>' : '') : (lama ? '<span class="muted">rekap batch</span>' : '<span class="lencana abu">belum</span>')) + '</td><td>' +
+      (lama ? '' : '<button class="btn sek" onclick="pilihPaketUnggah(' + Number(p.id) + ')">Unggah</button>' + (n ? ' <button class="btn sek hProf" onclick="hapusProfil(' + Number(p.id) + ')">Hapus profil</button>' : '')) + '</td></tr>'; });
+  $('tUnggah').innerHTML = h;
+  $('uRingkas').textContent = lama ? '(profil ' + sg + ' sudah terisi ' + fmt(lama) + ' orang dari rekap lama per batch, jadi tidak diisi per paket)' : '(' + isi + ' dari ' + pkt.length + ' paket terisi, ' + fmt(prof) + ' profil)';
+  $('uPkt').disabled = !!lama; $('uBerkas').disabled = !!lama;
+  tampilNom();
+}
+function pilihPaketUnggah(id) { $('uPkt').value = String(id); hasilNom = null; tampilNom(); $('uBerkas').value = ''; $('uBerkas').click(); }
+function bacaBerkas() {
+  const f = $('uBerkas').files[0]; hasilNom = null; $('pesanUnggah').className = 'pesan';
+  if (!f) { tampilNom(); return; }
+  if (/\.(docx?|pdf)$/i.test(f.name)) { pesan('Berkas Word atau PDF belum bisa dibaca. Salin tabelnya ke Excel lalu simpan sebagai .xlsx.', 'galat', 'pesanUnggah'); tampilNom(); return; }
+  if (f.size > 5 * 1024 * 1024) { pesan('Berkas terlalu besar (lebih dari 5 MB).', 'galat', 'pesanUnggah'); return; }
+  muatXlsx_().then(() => f.arrayBuffer()).then(buf => {
+    hasilNom = bacaNominatif(XLSX.read(buf, { type: 'array', cellDates: true }));
+    hasilNom.berkas = f.name; hasilNom.paket = $('uPkt').value;
+    tampilNom();
+  }).catch(e => { hasilNom = null; tampilNom(); pesan(e.message, 'galat', 'pesanUnggah'); });
+}
+function hitungNom_(arr, k, urut) { const c = {}; arr.forEach(p => { c[p[k]] = (c[p[k]] || 0) + 1; });
+  return Object.keys(c).sort((a, b) => (urut ? (urut.indexOf(a) < 0 ? 99 : urut.indexOf(a)) - (urut.indexOf(b) < 0 ? 99 : urut.indexOf(b)) : 0) || c[b] - c[a]).map(x => esc(x) + ' <b style="display:inline;color:#1D273B">' + c[x] + '</b>').join('<br>'); }
+function tampilNom() {
+  const el = $('uHasil');
+  if (!hasilNom || hasilNom.paket !== $('uPkt').value) { el.innerHTML = ''; return; }
+  const r = hasilNom, pr = r.profil, pk = data.paket.find(p => String(p.id) === r.paket) || {}, n = pr.length, c = r.catatan, ada = data.profilPaket[pk.id] || 0;
+  const per = [];
+  if (Number(pk.peserta) && n !== Number(pk.peserta)) per.push('Jumlah terbaca (' + n + ') berbeda dengan peserta paket (' + fmt(pk.peserta) + '). Periksa apakah ada baris yang terlewat atau tabel lain di lembar yang sama.');
+  if (r.lembaga && pk.lembaga && !kataSama_(r.lembaga, pk.lembaga)) per.push('Lembaga di berkas tertulis "' + r.lembaga + '", paket terpilih "' + pk.lembaga + '". Pastikan paketnya benar.');
+  if (c.jkNik) per.push(c.jkNik + ' jenis kelamin diambil dari NIK karena kolom L/P kosong atau tidak ada.');
+  if (c.tahunNik) per.push(c.tahunNik + ' tahun lahir diambil dari NIK.');
+  if (!r.kolomPend) per.push('Kolom pendidikan tidak ditemukan, jadi pendidikan dicatat "Tidak tercatat".');
+  else if (c.tanpaPend) per.push(c.tanpaPend + ' pendidikan kosong, dicatat "Tidak tercatat".');
+  if (c.tanpaUsia) per.push(c.tanpaUsia + ' usia tidak bisa dihitung.');
+  if (c.tanpaKab) per.push(c.tanpaKab + ' kabupaten tidak dikenali dari NIK.');
+  if (ada) per.push('Paket ini sudah punya ' + ada + ' profil. Menyimpan akan menggantinya.');
+  el.innerHTML = '<div class="nomKartu"><div class="judulNom">' + n + ' peserta terbaca dari ' + esc(r.berkas) + ' (lembar ' + esc(r.lembar) + ')</div>' +
+    '<div class="muted">Untuk paket #' + Number(pk.id) + ' ' + esc(pk.lembaga) + ', ' + esc(pk.program) + (r.program ? '. Program di berkas: ' + esc(r.program) : '') + '</div>' +
+    '<div class="nomGrid"><div><b>Jenis kelamin</b>' + hitungNom_(pr, 'jenis_kelamin') + '</div><div><b>Pendidikan</b>' + hitungNom_(pr, 'pendidikan', ['SD', 'SMP', 'SMA/SMK/MA', 'D1', 'D2', 'D3', 'D4', 'S1', 'S2', 'S3', 'Lainnya', 'Tidak tercatat']) +
+    '</div><div><b>Kelompok usia</b>' + hitungNom_(pr, 'kelompok_usia', CONFIG.urutanUsia) + '</div><div><b>Kabupaten (NIK)</b>' + hitungNom_(pr, 'kabupaten_nik') + '</div></div>' +
+    per.map(t => '<div class="nomPeringatan">• ' + esc(t) + '</div>').join('') +
+    '<div style="margin-top:12px"><button class="btn" id="sUnggah" onclick="simpanUnggah()">' + (ada ? 'Ganti profil paket ini' : 'Simpan profil') + '</button> <button class="btn sek" onclick="batalUnggah()">Batal</button></div></div>';
+}
+function kataSama_(a, b) { const k = t => String(t).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !/^(kelompok|masyarakat|yayasan|lembaga|kabupaten|provinsi)$/.test(w));
+  const x = k(a), y = k(b); return !x.length || !y.length || x.some(w => y.indexOf(w) >= 0); }
+function batalUnggah() { hasilNom = null; $('uBerkas').value = ''; tampilNom(); }
+function simpanUnggah() {
+  if (!hasilNom) return;
+  const id = Number(hasilNom.paket), n = hasilNom.profil.length;
+  if (data.profilPaket[id] && !confirm('Ganti ' + data.profilPaket[id] + ' profil lama paket #' + id + ' dengan ' + n + ' profil dari berkas ini?')) return;
+  panggil('adminUnggahProfil', [token, id, hasilNom.profil], h => { batalUnggah(); terima(h); pesan(n + ' profil tersimpan untuk paket #' + id + '. Ringkasan dashboard ikut berubah.', 'ok', 'pesanUnggah'); muatDash(); }, 'sUnggah', 'pesanUnggah');
+}
+function hapusProfil(id) {
+  if (!confirm('Hapus ' + (data.profilPaket[id] || 0) + ' profil paket #' + id + '? Data paket tidak berubah.')) return;
+  panggil('adminHapusProfil', [token, id], h => { terima(h); pesan('Profil paket #' + id + ' dihapus.', 'ok', 'pesanUnggah'); muatDash(); }, null, 'pesanUnggah');
+}
 function isiLog() {
   let h = '<tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Rincian</th></tr>';
   data.log.forEach(r => { h += '<tr><td style="white-space:nowrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
