@@ -214,7 +214,13 @@
   }
   body.input nav button[data-hal="admin"],body.input #hPaket,body.input .hProg{display:none!important}
   body.baca #app .btn.tetap{display:inline-block}
-  #hal-dash[data-saring="PVN"] .hanyaSemua,#hal-dash[data-saring="TMT ABT"] .hanyaSemua,#hal-dash[data-saring="TMT ABT"] .hanyaPvn{display:none!important}
+  #hal-dash .k12{grid-column:span 12}
+  #hal-dash .duaKolom{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:10px 14px 12px}
+  #hal-dash .duaKolom table.mini td.bt{width:30%}
+  #hal-dash .duaKolom table.mini td:first-child{white-space:normal}
+  @media (max-width:900px){#hal-dash .duaKolom{grid-template-columns:1fr}}
+  .lencana{display:inline-block;font-size:10.5px;font-weight:700;color:#1d3fe0;background:#e7edff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+  #hal-dash[data-saring="PVN"] .hanyaSemua,#hal-dash[data-saring="TMT ABT"] .hanyaSemua,#hal-dash[data-saring="TMT ABT"]:not([data-kerja="ada"]) .hanyaPvn{display:none!important}
   #hal-dash select.btnD{appearance:auto;padding:6px 8px;width:auto;flex:none}
   #hal-dash[data-saring="PVN"] .petak>.k4,#hal-dash[data-saring="TMT ABT"] .petak>.k4{grid-column:span 5}
   th.urut{cursor:pointer;user-select:none;white-space:nowrap}th.urut:hover{color:#1d3fe0}
@@ -374,7 +380,7 @@
     <div class="petak">
       <div class="pn k4"><h3>Peserta per batch</h3><div id="tSegmen"></div></div>
       <div class="pn k2 hanyaSemua"><h3>Porsi program</h3><div class="ch pendek"><canvas id="cPorsi"></canvas></div><div class="kakiP" id="kPorsi"></div></div>
-      <div class="pn k4 merah"><h3>Indikator utama</h3><div class="tiga"><div class="hanyaPvn"><div class="ch pendek"><canvas id="cI1"></canvas></div><span>Alumni PVN terserap</span></div><div><div class="ch pendek"><canvas id="cI2"></canvas></div><span>Peserta perempuan</span></div><div><div class="ch pendek"><canvas id="cI3"></canvas></div><span>Usia di bawah 30</span></div></div></div>
+      <div class="pn k4 merah"><h3>Indikator utama</h3><div class="tiga"><div class="hanyaPvn"><div class="ch pendek"><canvas id="cI1"></canvas></div><span id="lI1">Alumni PVN terserap</span></div><div><div class="ch pendek"><canvas id="cI2"></canvas></div><span>Peserta perempuan</span></div><div><div class="ch pendek"><canvas id="cI3"></canvas></div><span>Usia di bawah 30</span></div></div></div>
       <div class="pn k2"><h3>Asal Mamuju</h3><div class="ch pendek"><canvas id="cGauge"></canvas></div><div class="kakiP" id="kGauge"></div></div>
 
       <div class="pn k3 merah"><h3>Asal kabupaten</h3><div class="ch"><canvas id="cKab"></canvas></div></div>
@@ -385,10 +391,12 @@
       <div class="pn k6"><h3>10 program dengan peserta terbanyak</h3><div class="ch tinggi"><canvas id="cProg"></canvas></div></div>
       <div class="pn k6 merah"><h3>10 kejuruan terbanyak</h3><div class="ch tinggi"><canvas id="cKej"></canvas></div></div>
 
-      <div class="pn k3 merah hanyaPvn"><h3>Kebekerjaan PVN 2026 per batch</h3><div class="ch"><canvas id="cKerja"></canvas></div></div>
+      <div class="pn k3 merah hanyaPvn"><h3 id="jKerja">Kebekerjaan PVN 2026 per batch</h3><div class="ch"><canvas id="cKerja"></canvas></div></div>
       <div class="pn k3 hanyaSemua"><h3>Kebekerjaan per tahun</h3><div id="dKerja"></div></div>
       <div class="pn k3 merah hanyaSemua"><h3>Sertifikat BNSP per skema</h3><div class="ch"><canvas id="cBnsp"></canvas></div></div>
       <div class="pn k3 hanyaSemua"><h3>Peserta per tahun</h3><div class="ch"><canvas id="cTahun"></canvas></div></div>
+
+      <div class="pn k12"><h3 id="jLembaga">10 lembaga dengan peserta terbanyak</h3><div id="tLembaga" class="duaKolom"></div></div>
     </div>
     <p class="catatan" id="sumber">Hanya angka agregat. Tidak memuat nama, NIK, nomor HP, email, atau alamat peserta. Terserap = bekerja + wirausaha dari alumni yang sudah terdata.</p>
     </div>
@@ -418,7 +426,7 @@
   </section>
 
   <section id="hal-kerja" class="hal card">
-    <p class="muted" style="margin-top:0">Isi jumlah alumni per status. Bekerja + wirausaha + belum bekerja + belum terisi harus sama dengan jumlah peserta. Kosongkan semua kolom bila data kebekerjaan belum ada.</p>
+    <p class="muted" style="margin-top:0">Isi jumlah alumni per status. Bekerja + wirausaha + belum bekerja + belum terisi harus sama dengan jumlah peserta. Kosongkan semua kolom bila data kebekerjaan belum ada. Batch yang baru punya paket otomatis muncul di sini dengan tanda "baru".</p>
     <div class="tabelwrap"><table id="tKerja"></table></div>
     <div style="margin-top:12px"><button class="btn" id="sKerja" onclick="simpanKerja()">Simpan kebekerjaan</button></div>
   </section>
@@ -573,6 +581,16 @@ async function bacaSemua_() {
   return { paket: paket, kerja: kerja, kerjaTahun: h[3], bnsp: h[4], antar: h[5], program: h[6], posisiData: pengaturan.posisi_data || '' };
 }
 
+/** Baris kebekerjaan + baris calon untuk batch yang sudah punya paket tetapi belum punya baris. */
+function kerjaLengkap_(d) {
+  const ada = {}, jml = {}, urut = [];
+  d.kerja.forEach(r => { ada[r.segmen] = 1; });
+  d.paket.forEach(p => { if (!p.segmen) return; if (jml[p.segmen] === undefined) { jml[p.segmen] = 0; urut.push(p.segmen); } jml[p.segmen] += Number(p.peserta) || 0; });
+  const calon = urut.filter(s => !ada[s]).sort((a, b) => { const x = CONFIG.segmen.indexOf(a), y = CONFIG.segmen.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b); })
+    .map(s => ({ baris: null, baru: true, segmen: s, program: 'Semua program', peserta: jml[s], peserta_dari_paket: true, bekerja: null, wirausaha: null, belum: null, belum_terisi: null }));
+  return d.kerja.concat(calon);
+}
+
 function kerja2026_(kerja) {
   const t = { peserta: 0, bekerja: 0, wirausaha: 0, belum: 0, belum_terisi: 0 };
   kerja.forEach(r => {
@@ -602,6 +620,16 @@ function hitungDashboard_(paket, peserta, kerja, kerjaTahun, bnsp, antar) {
   const bukanCek = (r, k) => String(r[k] || '').indexOf('PERLU CEK') < 0;
   const kejuruan = urut(hitung(paketBersih.filter(r => bukanCek(r, 'kejuruan')), 'kejuruan', 'peserta'), 10);
   const program = urut(hitung(paketBersih.filter(r => bukanCek(r, 'program')), 'program', 'peserta'), 10);
+
+  // Rekap per lembaga: nama disatukan tanpa membedakan huruf besar/kecil dan spasi ganda.
+  const lemb = {};
+  paketBersih.forEach(r => {
+    const nama = String(r.lembaga || '').trim().replace(/\s+/g, ' '); if (!nama) return;
+    const o = lemb[nama.toLowerCase()] || (lemb[nama.toLowerCase()] = [nama, 0, 0]);
+    o[1] += n(r.peserta); o[2] += 1;
+  });
+  const jumlahLembaga = Object.keys(lemb).length;
+  const lembaga = Object.keys(lemb).map(k => lemb[k]).sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[0].localeCompare(b[0])).slice(0, 10);
 
   const jk = hitung(peserta, 'jenis_kelamin');
   const usiaM = hitung(peserta, 'kelompok_usia');
@@ -648,6 +676,7 @@ function hitungDashboard_(paket, peserta, kerja, kerjaTahun, bnsp, antar) {
       terserapJml: tot.terserapJml, terdata: tot.terdata, bnsp: totalBnsp, skemaBnsp: skema.length, tigaTahun: totalTigaTahun, paketTigaTahun: paketTigaTahun },
     segmen: segmen,
     profil: { jumlahData: peserta.length, perempuan: persen(jk['Perempuan'] || 0, peserta.length), jenisKelamin: urut(jk), usia: usia, kabupaten: kab, pendidikan: pendidikan },
+    lembaga: lembaga, jumlahLembaga: jumlahLembaga,
     kejuruan: kejuruan, program: program, kebekerjaan: kebekerjaan, kerjaPerTahun: kerjaPerTahun, bnsp: skema, tahun: tahun
   };
 }
@@ -774,7 +803,7 @@ const api = {
     akun.sort((a, b) => (b.pemilik ? 1 : 0) - (a.pemilik ? 1 : 0));
     return {
       paket: d.paket.map(p => { const o = {}; CONFIG.kolomPaket.forEach(k => { o[k] = kosong_(p[k]); }); return o; }),
-      kerja: d.kerja.map(r => ({ baris: r.baris, segmen: r.segmen, program: r.program, peserta: kosong_(r.peserta), pesertaRumus: !!r.peserta_dari_paket,
+      kerja: kerjaLengkap_(d).map(r => ({ baris: r.baris, baru: !!r.baru, segmen: r.segmen, program: r.program, peserta: kosong_(r.peserta), pesertaRumus: !!r.peserta_dari_paket,
         bekerja: kosong_(r.bekerja), wirausaha: kosong_(r.wirausaha), belum: kosong_(r.belum), belumTerisi: kosong_(r.belum_terisi) })),
       bnsp: bnsp,
       posisiData: d.posisiData,
@@ -797,6 +826,8 @@ const api = {
       d.kerja = d.kerja.filter(r => String(r.segmen || '').indexOf(saring + ' ') === 0);
       h[1] = h[1].filter(r => r.program_pelatihan === saring);
     }
+    // Indikator dan grafik kebekerjaan berlabel PVN, jadi tanpa saringan hanya baris PVN yang dihitung.
+    if (!saring) d.kerja = d.kerja.filter(r => String(r.segmen || '').indexOf('PVN ') === 0);
     const kerja = d.kerja.map(r => [r.segmen, r.program, kosong_(r.peserta), kosong_(r.bekerja), kosong_(r.wirausaha), kosong_(r.belum), kosong_(r.belum_terisi)]);
     const k26 = kerja2026_(d.kerja);
     const kerjaTahun = d.kerjaTahun.map(r => [r.tahun, r.cakupan, kosong_(r.peserta), kosong_(r.bekerja), kosong_(r.wirausaha), kosong_(r.belum), kosong_(r.belum_terisi)])
@@ -857,9 +888,10 @@ const api = {
     const d = await bacaSemua_();
     const per = {};
     d.kerja.forEach(r => { per[r.baris] = r; });
-    const ubah = [];
+    const ubah = [], calon = {};
+    kerjaLengkap_(d).forEach(r => { if (r.baru) calon[r.segmen] = r; });
     rows.forEach(r => {
-      const b = Number(r.baris), lama = per[b];
+      const b = r.baris === null || r.baris === undefined || r.baris === '' ? null : Number(r.baris), lama = b === null ? calon[String(r.segmen || '')] : per[b];
       if (!lama) throw new Error('Baris kebekerjaan tidak sah.');
       const nil = ['bekerja', 'wirausaha', 'belum', 'belumTerisi'].map(k => angkaAtauKosong_(r[k], k));
       let peserta = Number(lama.peserta) || 0;
@@ -869,9 +901,14 @@ const api = {
       const jml = terisi.reduce((s, v) => s + v, 0);
       if (terisi.length && jml !== peserta) throw new Error(lama.segmen + ' (' + lama.program + '): bekerja + wirausaha + belum bekerja + belum terisi = ' + jml + ', harus sama dengan jumlah peserta ' + peserta + '.');
       const lamaStr = [lama.bekerja, lama.wirausaha, lama.belum, lama.belum_terisi].map(kosong_).join('/');
-      if (lamaStr !== nil.join('/') || isi.peserta !== undefined && isi.peserta !== lama.peserta) ubah.push([b, isi]);
+      if (lamaStr !== nil.join('/') || isi.peserta !== undefined && isi.peserta !== lama.peserta) ubah.push([b, isi, lama.segmen]);
     });
     for (const u of ubah) {
+      if (u[0] === null) {
+        const t = periksa_(await SB.from('kebekerjaan').insert({ segmen: u[2] }).select('baris'));
+        if (!t.length) throw new Error('Baris kebekerjaan ' + u[2] + ' tidak bisa dibuat.');
+        u[0] = t[0].baris;
+      }
       const r = periksa_(await SB.from('kebekerjaan').update(u[1]).eq('baris', u[0]).select('baris'));
       if (!r.length) throw new Error('Baris kebekerjaan ' + u[0] + ' tidak tersimpan.');
     }
@@ -1136,7 +1173,7 @@ function isiKerja() {
   data.kerja.forEach((r, i) => {
     if (!r.segmen) return;
     const inp = (k, v) => '<input class="angka" type="number" min="0" data-i="' + i + '" data-k="' + k + '" value="' + esc(v) + '" oninput="cekKerja(' + i + ')">';
-    h += '<tr id="kr' + i + '"><td>' + esc(r.segmen) + '</td><td>' + esc(r.program) + '</td><td class="r">' +
+    h += '<tr id="kr' + i + '"><td>' + esc(r.segmen) + (r.baru ? ' <span class="lencana">baru</span>' : '') + '</td><td>' + esc(r.program) + '</td><td class="r">' +
       (r.pesertaRumus ? fmt(r.peserta) + ' <span class="muted">(dari Data Paket)</span>' : inp('peserta', r.peserta)) + '</td><td class="r">' +
       inp('bekerja', r.bekerja) + '</td><td class="r">' + inp('wirausaha', r.wirausaha) + '</td><td class="r">' + inp('belum', r.belum) +
       '</td><td class="r">' + inp('belumTerisi', r.belumTerisi) + '</td><td class="r" id="ks' + i + '"></td></tr>';
@@ -1145,7 +1182,7 @@ function isiKerja() {
   data.kerja.forEach((r, i) => r.segmen && cekKerja(i));
 }
 function nilaiKerja(i) {
-  const o = { baris: data.kerja[i].baris };
+  const o = { baris: data.kerja[i].baris, segmen: data.kerja[i].segmen };
   document.querySelectorAll('#tKerja input[data-i="' + i + '"]').forEach(el => o[el.dataset.k] = el.value);
   return o;
 }
@@ -1284,6 +1321,9 @@ function tampil(d) {
   const k = d.kpi, p = d.profil;
   const sr = d.saring || '';
   document.getElementById('hal-dash').dataset.saring = sr;
+  document.getElementById('hal-dash').dataset.kerja = k.terdata > 0 ? 'ada' : '';
+  document.getElementById('lI1').textContent = 'Alumni ' + (sr || 'PVN') + ' terserap';
+  document.getElementById('jKerja').textContent = 'Kebekerjaan ' + (sr || 'PVN') + ' 2026 per batch';
   document.getElementById('dJudul').textContent = 'Dashboard ' + (sr || 'PVN dan TMT ABT') + ' 2026';
   document.getElementById('dPosisi').textContent = 'Data per ' + (d.posisiData || '-');
   document.getElementById('dWaktu').textContent = 'Dimuat ' + d.diperbarui;
@@ -1292,7 +1332,7 @@ function tampil(d) {
     butir(IKON_KOTAK[0], fmtD(k.total), 'Peserta ' + (sr ? sr + ' ' : '') + '2026', NAVY) + butir(IKON_KOTAK[1], fmtD(k.paket), 'Paket pelatihan', MERAH) +
     (sr ? butir(IKON_KOTAK[0], pct(p.perempuan), 'Peserta perempuan', NAVY) + butir(IKON_KOTAK[1], fmtD(d.segmen.length), 'Batch', MERAH) + butir(IKON_KOTAK[1], fmtD(k.paket ? Math.round(k.total / k.paket) : 0), 'Rata-rata peserta per paket', NAVY)
       : butir(IKON_KOTAK[0], fmtD(k.pvn), 'Peserta PVN', NAVY) + butir(IKON_KOTAK[0], fmtD(k.tmt), 'Peserta TMT ABT', MERAH)) +
-    (sr === 'TMT ABT' ? '' : butir(IKON_KOTAK[2], pct(k.terserapPersen), 'Alumni PVN terserap', NAVY)) +
+    (sr === 'TMT ABT' && !(k.terdata > 0) ? '' : butir(IKON_KOTAK[2], pct(k.terserapPersen), 'Alumni ' + (sr || 'PVN') + ' terserap', NAVY)) +
     (sr ? '' : butir(IKON_KOTAK[3], fmtD(k.bnsp), 'Sertifikat BNSP', MERAH) + butir(IKON_KOTAK[1], fmtD(k.tigaTahun), 'Dilatih 2024 s.d. 2026', NAVY));
 
   const maks = Math.max.apply(null, d.segmen.map(s => s[1]).concat([1]));
@@ -1320,6 +1360,14 @@ function tampil(d) {
   batang('cKej', d.kejuruan.map(x => x[0].length > 30 ? x[0].slice(0, 29) + '…' : x[0]), d.kejuruan.map(x => x[1]), { warna: NAVY });
   batang('cBnsp', d.bnsp.map(x => x[0].length > 24 ? x[0].slice(0, 23) + '…' : x[0]), d.bnsp.map(x => x[1]), { warna: EMAS });
 
+  {
+    const ml = Math.max.apply(null, d.lembaga.map(x => x[1]).concat([1]));
+    const tabel = (rows, mulai) => '<table class="mini"><tr><th>Lembaga</th><th>Peserta</th><th>Paket</th><th></th></tr>' + rows.map((x, i) => '<tr><td title="' + esc(x[0]) + '">' + (mulai + i) + '. ' + esc(x[0].length > 42 ? x[0].slice(0, 41) + '…' : x[0]) +
+      '</td><td>' + fmtD(x[1]) + '</td><td>' + x[2] + '</td><td class="bt"><i style="width:' + Math.max(2, x[1] / ml * 100) + '%;background:' + (mulai + i <= 3 ? MERAH : NAVY) + '"></i></td></tr>').join('') + '</table>';
+    const separuh = Math.ceil(d.lembaga.length / 2);
+    document.getElementById('tLembaga').innerHTML = tabel(d.lembaga.slice(0, separuh), 1) + (d.lembaga.length > separuh ? tabel(d.lembaga.slice(separuh), separuh + 1) : '');
+    document.getElementById('jLembaga').textContent = Math.min(10, d.lembaga.length) + ' lembaga dengan peserta terbanyak dari ' + fmtD(d.jumlahLembaga) + ' lembaga';
+  }
   if (grafik.cTahun) grafik.cTahun.destroy();
   grafik.cTahun = new Chart(document.getElementById('cTahun'), { type: 'line',
     data: { labels: d.tahun.map(x => x[0]), datasets: [{ data: d.tahun.map(x => x[1]), borderColor: NAVY, backgroundColor: 'rgba(31,56,100,.12)', fill: true, tension: .3, pointRadius: 5, pointBackgroundColor: MERAH }] },
@@ -1330,7 +1378,7 @@ function tampil(d) {
   const kb = d.kebekerjaan;
   const ds = (label, key, warna) => ({ label: label, data: kb.map(o => o[key] || null), backgroundColor: warna });
   grafik.cKerja = new Chart(document.getElementById('cKerja'), { type: 'bar',
-    data: { labels: kb.map(o => o.segmen.replace('PVN ', '')), datasets: [ds('Bekerja', 'bekerja', NAVY), ds('Wirausaha', 'wirausaha', BIRU), ds('Belum bekerja', 'belum', MERAH)] },
+    data: { labels: kb.map(o => o.segmen.replace(/^(PVN|TMT ABT) /, '')), datasets: [ds('Bekerja', 'bekerja', NAVY), ds('Wirausaha', 'wirausaha', BIRU), ds('Belum bekerja', 'belum', MERAH)] },
     options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, datalabels: { color: '#fff', font: { weight: 'bold', size: 11 }, formatter: v => v ? v : '' } },
       scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: '#eef1f6' } } } } });
   let h = '<table class="mini"><tr><th>Tahun</th><th>Peserta</th><th>Terserap</th></tr>';
